@@ -1,18 +1,19 @@
 <script lang="ts">
   import { findProblems } from './emojis.ts'
-  import { initialGame, MENU_ITEMS, shuffledIndices, step } from './game.ts'
+  import { deal, initialGame, MENU_ITEMS, step } from './game.ts'
   import { keepScreenAwake, listen } from './input.ts'
   import RoundView from './RoundView.svelte'
   import { rounds } from './songs.ts'
 
   let game = $state.raw(initialGame)
+  const slot = $derived(game.order[game.position])
   const shown = $derived(game.shown[game.position])
 
   const problems = import.meta.env.DEV ? findProblems(rounds) : []
 
   $effect(() =>
     listen(
-      (input) => (game = step(game, input, () => shuffledIndices(rounds.length))),
+      (input) => (game = step(game, input, () => deal(rounds.length))),
       () => game.screen === 'start',
     ),
   )
@@ -35,7 +36,7 @@
     <dl class="controls">
       <div><dt>A</dt><dd>Reveal, then next</dd></div>
       <div><dt>B</dt><dd>Back</dd></div>
-      <div><dt>↑</dt><dd>Hints</dd></div>
+      <div><dt>↑</dt><dd>Next hint</dd></div>
       <div><dt>↓</dt><dd>Menu</dd></div>
       <div><dt>← →</dt><dd>Skip</dd></div>
     </dl>
@@ -44,7 +45,12 @@
   <main>
     <p class="counter">{game.position + 1} / {game.order.length}</p>
     {#key game.position}
-      <RoundView round={rounds[game.order[game.position]]} hints={shown.hints} answer={shown.answer} />
+      <RoundView
+        round={rounds[slot.song]}
+        yearFirst={slot.yearFirst}
+        hints={shown.hints}
+        answer={shown.answer}
+      />
     {/key}
   </main>
   {#if game.menu !== null}

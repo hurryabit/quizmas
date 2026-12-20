@@ -2,7 +2,15 @@
   import { splitEmojis } from './emojis.ts'
   import type { Round } from './types.ts'
 
-  let { round, hints, answer }: { round: Round; hints: boolean; answer: boolean } = $props()
+  interface Props {
+    round: Round
+    yearFirst: boolean
+    /** How many hints to show. */
+    hints: number
+    answer: boolean
+  }
+
+  let { round, yearFirst, hints, answer }: Props = $props()
 
   const clues = $derived(
     round.songs
@@ -16,12 +24,26 @@
           { label: 'Song', emojis: round.song.emojis, answer: round.song.title },
         ],
   )
-  const years = $derived([...new Set((round.songs ?? [round.song]).map((song) => song.year))])
+  const years = $derived(
+    [...new Set((round.songs ?? [round.song]).map((song) => song.year))].join(' & '),
+  )
+  const hintTexts = $derived([
+    round.genre,
+    ...(yearFirst ? [years, round.country] : [round.country, years]),
+  ])
 </script>
 
 <!-- Hidden parts keep their space, so revealing them never moves the clues. -->
 <div class={['clues', { two: round.songs }]}>
-  {#each clues as clue}
+  {#each clues as clue, i}
+    {#if i > 0}
+      <!-- Built like a clue, so that the sign lines up with the emojis. -->
+      <div aria-hidden="true">
+        <div class="label">&nbsp;</div>
+        <div class="emojis"><span class="sign">{round.songs ? '+' : '–'}</span></div>
+        <p class="answer"></p>
+      </div>
+    {/if}
     <section>
       <h2>{clue.label}</h2>
       <div class="emojis">
@@ -36,10 +58,10 @@
 {#if round.songs}
   <p class={['artist', { hidden: !answer }]}>{round.artist}</p>
 {/if}
-<p class={['hints', { hidden: !hints && !answer }]}>
-  <span>{round.country}</span>
-  <span>{round.genre}</span>
-  <span>{years.join(' & ')}</span>
+<p class="hints">
+  {#each hintTexts as text, i}
+    <span class={{ hidden: i >= hints && !answer }}>{text}</span>
+  {/each}
 </p>
 
 <style>
@@ -47,8 +69,8 @@
     flex: 1;
     min-height: 0;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3vw;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1vw;
     align-items: center;
   }
 
@@ -57,19 +79,29 @@
     min-width: 0;
   }
 
-  h2 {
+  h2,
+  .label {
     margin: 0;
     font-size: min(3.4vw, 6vh);
     color: var(--gold);
   }
 
   .emojis {
+    height: 1.15em;
     display: flex;
+    align-items: center;
     justify-content: center;
     gap: 1.5vw;
     font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
     font-size: min(17vw, 31vh);
     line-height: 1.15;
+  }
+
+  .sign {
+    font-family: system-ui, sans-serif;
+    font-size: 0.4em;
+    font-weight: 800;
+    color: var(--gold);
   }
 
   /* Leaves room for the artist line. */
@@ -122,13 +154,22 @@
   }
 
   .hints span {
+    transition:
+      opacity 0.25s,
+      scale 0.25s;
     padding: 0.15em 0.7em;
     border: 0.08em solid currentColor;
     border-radius: 2em;
   }
 
+  .hints .hidden {
+    scale: 0.6;
+    transition: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    p {
+    p,
+    .hints span {
       transition: none;
     }
   }

@@ -15,6 +15,6 @@ Edit the songs in [src/songs.ts](src/songs.ts).
 | --- | --- | --- |
 | Reveal, then next round | A | Enter |
 | Undo a step | B | Backspace / Esc |
-| Show hints | D-pad ↑ | ↑ |
+| Show the next hint | D-pad ↑ | ↑ |
 | Menu (resume, shuffle and restart) | D-pad ↓ | ↓ |
 | Previous / next round | D-pad ← / → | ← / → |

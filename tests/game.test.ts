@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { findProblems, splitEmojis } from '../src/emojis.ts'
-import { initialGame, shuffledIndices, step, type Input } from '../src/game.ts'
+import { deal, initialGame, step, type Input } from '../src/game.ts'
 import { readPads } from '../src/input.ts'
 import { rounds } from '../src/songs.ts'
 
+const slots = [2, 0, 1].map((song) => ({ song, yearFirst: false }))
+
 const play = (...inputs: Input[]) =>
-  inputs.reduce((game, input) => step(game, input, () => [2, 0, 1]), initialGame)
+  inputs.reduce((game, input) => step(game, input, () => slots), initialGame)
 
 test('the song list is valid', () => {
   assert.deepEqual(findProblems(rounds), [])
@@ -25,7 +27,9 @@ test('too many or missing emojis are reported', () => {
 
 test('shuffling keeps every song', () => {
   assert.deepEqual(
-    shuffledIndices(50).sort((a, b) => a - b),
+    deal(50)
+      .map((slot) => slot.song)
+      .sort((a, b) => a - b),
     Array.from({ length: 50 }, (_, i) => i),
   )
 })
@@ -41,8 +45,10 @@ test('confirm reveals, then advances', () => {
   assert.equal(game.shown[1].answer, false)
 })
 
-test('hints do not reveal the answer', () => {
-  assert.deepEqual(play('other', 'up').shown[0], { hints: true, answer: false })
+test('hints appear one by one without revealing the answer', () => {
+  assert.deepEqual(play('other', 'up').shown[0], { hints: 1, answer: false })
+  assert.deepEqual(play('other', 'up', 'up').shown[0], { hints: 2, answer: false })
+  assert.deepEqual(play('other', 'up', 'up', 'up', 'up').shown[0], { hints: 3, answer: false })
 })
 
 test('back undoes one step at a time', () => {
