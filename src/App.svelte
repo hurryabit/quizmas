@@ -1,6 +1,6 @@
 <script lang="ts">
   import { findProblems } from './emojis.ts'
-  import { deal, initialGame, MENU_ITEMS, step } from './game.ts'
+  import { deal, initialGame, isPaused, step } from './game.ts'
   import { keepScreenAwake, listen } from './input.ts'
   import RoundView from './RoundView.svelte'
   import { rounds } from './songs.ts'
@@ -14,7 +14,7 @@
   $effect(() =>
     listen(
       (input) => (game = step(game, input, () => deal(rounds.length))),
-      () => game.screen === 'start',
+      () => game.screen === 'start' && !isPaused(game),
     ),
   )
   $effect(keepScreenAwake)
@@ -32,14 +32,21 @@
         {#each problems as problem}<li>{problem}</li>{/each}
       </ul>
     {/if}
-    <p class="prompt">Press any button to start</p>
-    <dl class="controls">
-      <div><dt>A</dt><dd>Reveal, then next</dd></div>
-      <div><dt>B</dt><dd>Back</dd></div>
-      <div><dt>↑</dt><dd>Next hint</dd></div>
-      <div><dt>↓</dt><dd>Menu</dd></div>
-      <div><dt>← →</dt><dd>Skip</dd></div>
-    </dl>
+    {#if isPaused(game)}
+      <dl class="controls choices">
+        <div><dt>A</dt><dd>New game</dd></div>
+        <div><dt>B</dt><dd>Resume</dd></div>
+      </dl>
+    {:else}
+      <p class="prompt">Press any button to start</p>
+      <dl class="controls">
+        <div><dt>A</dt><dd>Reveal, then next</dd></div>
+        <div><dt>B</dt><dd>Back</dd></div>
+        <div><dt>↓ ↑</dt><dd>Hints</dd></div>
+        <div><dt>← →</dt><dd>Skip</dd></div>
+        <div><dt>Select</dt><dd>Start screen</dd></div>
+      </dl>
+    {/if}
   </main>
 {:else if game.screen === 'round'}
   <main>
@@ -53,13 +60,6 @@
       />
     {/key}
   </main>
-  {#if game.menu !== null}
-    <div class="menu">
-      {#each MENU_ITEMS as item, i}
-        <div class={{ selected: i === game.menu }}>{item}</div>
-      {/each}
-    </div>
-  {/if}
 {:else}
   <main class="center">
     <h1>That’s all!</h1>
@@ -127,6 +127,12 @@
     margin: 0;
   }
 
+  .controls.choices {
+    gap: 4vh 6vw;
+    font-size: min(5vw, 9vh);
+    font-weight: 700;
+  }
+
   .problems {
     margin: 0;
     padding: 1em 2em;
@@ -141,29 +147,6 @@
     font-size: min(3vw, 5.4vh);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-  }
-
-  .menu {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4vh;
-    background: rgb(4 24 18 / 94%);
-    font-size: min(6vw, 11vh);
-    font-weight: 800;
-  }
-
-  .menu div {
-    padding: 0.2em 0.8em;
-    border-radius: 0.3em;
-  }
-
-  .menu .selected {
-    background: var(--gold);
-    color: var(--background);
   }
 
   .lights {

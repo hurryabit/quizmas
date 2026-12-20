@@ -4,6 +4,7 @@ import type { Input } from './game.ts'
 const BUTTONS: Record<number, Input> = {
   0: 'confirm', // A
   1: 'back', // B
+  8: 'home', // View, formerly Select
   12: 'up',
   13: 'down',
   14: 'left',
@@ -13,7 +14,7 @@ const BUTTONS: Record<number, Input> = {
 const KEYS: Record<string, Input> = {
   Enter: 'confirm',
   Backspace: 'back',
-  Escape: 'back',
+  Escape: 'home',
   ArrowUp: 'up',
   ArrowDown: 'down',
   ArrowLeft: 'left',
@@ -56,13 +57,17 @@ export function readPads(
 }
 
 /** Sends controller and keyboard presses to `onInput`. Returns a stop function. */
-export function listen(onInput: (input: Input) => void, isStartScreen: () => boolean): () => void {
+export function listen(
+  onInput: (input: Input) => void,
+  countFirstPress: () => boolean,
+): () => void {
   const held = new Map<number, Set<number>>()
   let frame = 0
 
   function poll() {
     frame = requestAnimationFrame(poll)
-    for (const input of readPads(navigator.getGamepads(), held, isStartScreen())) onInput(input)
+    const inputs = readPads(navigator.getGamepads(), held, countFirstPress())
+    for (const input of inputs) onInput(input)
   }
 
   function onKeydown(event: KeyboardEvent) {

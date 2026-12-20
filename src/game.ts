@@ -1,9 +1,7 @@
-export type Action = 'confirm' | 'back' | 'up' | 'down' | 'left' | 'right'
+export type Action = 'confirm' | 'back' | 'up' | 'down' | 'left' | 'right' | 'home'
 
 /** `other` is any remaining button or key. It only matters on the start screen. */
 export type Input = Action | 'other'
-
-export const MENU_ITEMS = ['Resume', 'Shuffle and restart'] as const
 
 export const HINT_COUNT = 3
 
@@ -17,13 +15,11 @@ export interface Slot {
 
 export interface Game {
   screen: 'start' | 'round' | 'end'
-  /** The rounds in playing order. */
+  /** The rounds in playing order. Empty until the first game starts. */
   order: Slot[]
   position: number
   /** What has been shown so far, per position, so going back undoes a step. */
   shown: { hints: number; answer: boolean }[]
-  /** Selected menu item, or null while the menu is closed. */
-  menu: number | null
 }
 
 export const initialGame: Game = {
@@ -31,7 +27,11 @@ export const initialGame: Game = {
   order: [],
   position: 0,
   shown: [],
-  menu: null,
+}
+
+/** Whether the start screen was opened mid-game, so that the game can resume. */
+export function isPaused(game: Game): boolean {
+  return game.screen === 'start' && game.order.length > 0
 }
 
 export function deal(count: number): Slot[] {
@@ -52,7 +52,6 @@ function newGame(order: Slot[]): Game {
     order,
     position: 0,
     shown: order.map(() => ({ hints: 0, answer: false })),
-    menu: null,
   }
 }
 
@@ -74,27 +73,17 @@ function previous(game: Game): Game {
 }
 
 export function step(game: Game, input: Input, shuffle: () => Slot[]): Game {
-  if (game.screen === 'start') return newGame(shuffle())
+  if (game.screen === 'start') {
+    if (!isPaused(game) || input === 'confirm') return newGame(shuffle())
+    if (input === 'back' || input === 'home') return { ...game, screen: 'round' }
+    return game
+  }
 
   if (game.screen === 'end') {
     if (input === 'confirm') return newGame(shuffle())
     if (input === 'back' || input === 'left') return { ...game, screen: 'round' }
+    if (input === 'home') return initialGame
     return game
-  }
-
-  if (game.menu !== null) {
-    switch (input) {
-      case 'up':
-        return { ...game, menu: Math.max(0, game.menu - 1) }
-      case 'down':
-        return { ...game, menu: Math.min(MENU_ITEMS.length - 1, game.menu + 1) }
-      case 'confirm':
-        return game.menu === 0 ? { ...game, menu: null } : newGame(shuffle())
-      case 'back':
-        return { ...game, menu: null }
-      default:
-        return game
-    }
   }
 
   const { hints, answer } = game.shown[game.position]
@@ -103,14 +92,17 @@ export function step(game: Game, input: Input, shuffle: () => Slot[]): Game {
       return answer ? next(game) : show(game, { answer: true })
     case 'back':
       return answer ? show(game, { answer: false }) : previous(game)
-    case 'up':
-      return show(game, { hints: Math.min(HINT_COUNT, hints + 1) })
+    // All hints are visible next to the answer, so leave them alone then.
     case 'down':
-      return { ...game, menu: 0 }
+      return answer ? game : show(game, { hints: Math.min(HINT_COUNT, hints + 1) })
+    case 'up':
+      return answer ? game : show(game, { hints: Math.max(0, hints - 1) })
     case 'left':
       return previous(game)
     case 'right':
       return next(game)
+    case 'home':
+      return { ...game, screen: 'start' }
     default:
       return game
   }

@@ -46,9 +46,17 @@ test('confirm reveals, then advances', () => {
 })
 
 test('hints appear one by one without revealing the answer', () => {
-  assert.deepEqual(play('other', 'up').shown[0], { hints: 1, answer: false })
-  assert.deepEqual(play('other', 'up', 'up').shown[0], { hints: 2, answer: false })
-  assert.deepEqual(play('other', 'up', 'up', 'up', 'up').shown[0], { hints: 3, answer: false })
+  assert.deepEqual(play('other', 'down').shown[0], { hints: 1, answer: false })
+  assert.deepEqual(play('other', 'down', 'down').shown[0], { hints: 2, answer: false })
+  const all: Input[] = ['other', 'down', 'down', 'down', 'down']
+  assert.deepEqual(play(...all).shown[0], { hints: 3, answer: false })
+})
+
+test('hints can be removed again, but not while the answer is showing', () => {
+  assert.equal(play('other', 'down', 'down', 'up').shown[0].hints, 1)
+  assert.equal(play('other', 'up').shown[0].hints, 0)
+  assert.equal(play('other', 'down', 'confirm', 'up').shown[0].hints, 1)
+  assert.equal(play('other', 'down', 'confirm', 'down').shown[0].hints, 1)
 })
 
 test('back undoes one step at a time', () => {
@@ -67,10 +75,18 @@ test('the game ends after the last round, and can go back or restart', () => {
   assert.equal(play(...skip, 'confirm').position, 0)
 })
 
-test('the menu resumes or restarts', () => {
-  assert.equal(play('other', 'right', 'down', 'confirm').position, 1)
-  assert.equal(play('other', 'right', 'down', 'down', 'back').position, 1)
-  assert.equal(play('other', 'right', 'down', 'down', 'confirm').position, 0)
+test('the start screen resumes or starts a new game', () => {
+  const pause: Input[] = ['other', 'right', 'down', 'home']
+  const playing = play('other', 'right', 'down')
+  assert.equal(play(...pause).screen, 'start')
+  assert.deepEqual(play(...pause, 'back'), playing)
+  assert.deepEqual(play(...pause, 'home'), playing)
+  assert.deepEqual(play(...pause, 'right', 'other'), play(...pause))
+  assert.deepEqual(play(...pause, 'confirm'), play('other'))
+})
+
+test('home after the last round goes to a fresh start screen', () => {
+  assert.deepEqual(play('other', 'right', 'right', 'right', 'home'), initialGame)
 })
 
 const pad = (...pressed: number[]) => [

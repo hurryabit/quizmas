@@ -14,7 +14,7 @@ Edit the songs in [src/songs.ts](src/songs.ts).
 | Action | Xbox | Keyboard |
 | --- | --- | --- |
 | Reveal, then next round | A | Enter |
-| Undo a step | B | Backspace / Esc |
-| Show the next hint | D-pad ↑ | ↑ |
-| Menu (resume, shuffle and restart) | D-pad ↓ | ↓ |
+| Undo a step | B | Backspace |
+| Add / remove a hint | D-pad ↓ / ↑ | ↓ / ↑ |
 | Previous / next round | D-pad ← / → | ← / → |
+| Start screen (new game or resume) | View (Select) | Esc |
