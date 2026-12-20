@@ -84,6 +84,34 @@ export const groups: Group[] = [
         artist: 'Scorpions', artistEmojis: '🦂', country: 'Germany', genre: 'Rock',
         song: { title: 'Wind of Change', emojis: '🌬️🔄', year: 1990 },
       },
+      {
+        artist: 'Simon & Garfunkel', country: 'USA', genre: 'Folk rock',
+        songs: [
+          { title: 'The Sound of Silence', emojis: '🔊🤫', year: 1965 },
+          { title: 'Bridge over Troubled Water', emojis: '🌉🌊', year: 1970 },
+        ],
+      },
+      {
+        artist: 'Creedence Clearwater Revival', country: 'USA', genre: 'Rock',
+        songs: [
+          { title: 'Bad Moon Rising', emojis: '😈🌙', year: 1969 },
+          { title: 'Have You Ever Seen the Rain', emojis: '👀🌧️', year: 1971 },
+        ],
+      },
+      {
+        artist: 'Led Zeppelin', country: 'UK', genre: 'Hard rock',
+        songs: [
+          { title: 'Immigrant Song', emojis: '🧳🎵', year: 1970 },
+          { title: 'Stairway to Heaven', emojis: '🪜😇', year: 1971 },
+        ],
+      },
+      {
+        artist: 'Elton John', country: 'UK', genre: 'Pop rock',
+        songs: [
+          { title: 'Tiny Dancer', emojis: '🤏💃', year: 1971 },
+          { title: 'Rocket Man', emojis: '🚀👨', year: 1972 },
+        ],
+      },
     ],
   },
   {
@@ -122,6 +150,86 @@ export const groups: Group[] = [
         artist: 'Prince', artistEmojis: '🤴', country: 'USA', genre: 'Pop',
         song: { title: 'Purple Rain', emojis: '🟣🌧️', year: 1984 },
       },
+      {
+        artist: 'Aretha Franklin', country: 'USA', genre: 'Soul',
+        songs: [
+          { title: 'Respect', emojis: '🫡', year: 1967 },
+          { title: 'Think', emojis: '🤔', year: 1968 },
+        ],
+      },
+      {
+        artist: 'Bill Withers', country: 'USA', genre: 'Soul',
+        songs: [
+          { title: 'Ain’t No Sunshine', emojis: '🚫☀️', year: 1971 },
+          { title: 'Lean on Me', emojis: '🫂', year: 1972 },
+        ],
+      },
+      {
+        artist: 'Stevie Wonder', country: 'USA', genre: 'Soul',
+        songs: [
+          { title: 'Superstition', emojis: '🐈‍⬛🪜', year: 1972 },
+          { title: 'I Just Called to Say I Love You', emojis: '📞❤️', year: 1984 },
+        ],
+      },
+      {
+        artist: 'Gloria Gaynor', country: 'USA', genre: 'Disco',
+        songs: [
+          { title: 'Never Can Say Goodbye', emojis: '🚫👋', year: 1974 },
+          { title: 'I Will Survive', emojis: '🏝️💪', year: 1978 },
+        ],
+      },
+      {
+        artist: 'Bee Gees', artistEmojis: '🐝🐝', country: 'UK', genre: 'Disco',
+        song: { title: 'Stayin’ Alive', emojis: '🫀🕺', year: 1977 },
+      },
+      {
+        artist: 'Village People', artistEmojis: '👷🤠', country: 'USA', genre: 'Disco',
+        song: { title: 'In the Navy', emojis: '⚓🚢', year: 1979 },
+      },
+      {
+        artist: 'Kool & the Gang', artistEmojis: '😎👥', country: 'USA', genre: 'Funk',
+        song: { title: 'Celebration', emojis: '🎉🥳', year: 1980 },
+      },
+      {
+        artist: 'Survivor', artistEmojis: '🏝️🏆', country: 'USA', genre: 'Rock',
+        song: { title: 'Eye of the Tiger', emojis: '👁️🐯', year: 1982 },
+      },
+      {
+        artist: 'The Weather Girls', artistEmojis: '🌦️👯‍♀️', country: 'USA', genre: 'Disco',
+        song: { title: 'It’s Raining Men', emojis: '🌧️👨', year: 1982 },
+      },
+      {
+        artist: 'Toto', artistEmojis: '🐶🌪️', country: 'USA', genre: 'Pop rock',
+        song: { title: 'Africa', emojis: '🌍🦁', year: 1982 },
+      },
+      {
+        artist: 'Eurythmics', country: 'UK', genre: 'Synth-pop',
+        songs: [
+          { title: 'Sweet Dreams (Are Made of This)', emojis: '🍬💭', year: 1983 },
+          { title: 'There Must Be an Angel', emojis: '👼', year: 1985 },
+        ],
+      },
+      {
+        artist: 'Madonna', country: 'USA', genre: 'Pop',
+        songs: [
+          { title: 'Material Girl', emojis: '💰👧', year: 1984 },
+          { title: 'Like a Prayer', emojis: '👍🙏', year: 1989 },
+        ],
+      },
+      {
+        artist: 'Tina Turner', country: 'USA', genre: 'Pop',
+        songs: [
+          { title: 'What’s Love Got to Do with It', emojis: '❓❤️', year: 1984 },
+          { title: 'The Best', emojis: '🥇', year: 1989 },
+        ],
+      },
+      {
+        artist: 'Whitney Houston', country: 'USA', genre: 'Pop',
+        songs: [
+          { title: 'I Wanna Dance with Somebody', emojis: '💃👤', year: 1987 },
+          { title: 'I Will Always Love You', emojis: '♾️❤️', year: 1992 },
+        ],
+      },
     ],
   },
   {
@@ -157,6 +265,64 @@ export const groups: Group[] = [
       {
         artist: 'Imagine Dragons', artistEmojis: '💭🐉', country: 'USA', genre: 'Pop rock',
         song: { title: 'Thunder', emojis: '🌩️', year: 2017 },
+      },
+      {
+        artist: 'Nirvana', country: 'USA', genre: 'Grunge',
+        songs: [
+          { title: 'Smells Like Teen Spirit', emojis: '👃👻', year: 1991 },
+          { title: 'Heart-Shaped Box', emojis: '❤️📦', year: 1993 },
+        ],
+      },
+      {
+        artist: 'R.E.M.', artistEmojis: '😴👁️', country: 'USA', genre: 'Alternative rock',
+        song: { title: 'Losing My Religion', emojis: '❌⛪', year: 1991 },
+      },
+      {
+        artist: 'The Cure', artistEmojis: '💊', country: 'UK', genre: 'Alternative rock',
+        song: { title: 'Friday I’m in Love', emojis: '📅😍', year: 1992 },
+      },
+      {
+        artist: 'The Cranberries', country: 'Ireland', genre: 'Alternative rock',
+        songs: [
+          { title: 'Dreams', emojis: '💤💭', year: 1992 },
+          { title: 'Zombie', emojis: '🧟', year: 1994 },
+        ],
+      },
+      {
+        artist: 'Oasis', artistEmojis: '🏜️🌴', country: 'UK', genre: 'Britpop',
+        song: { title: 'Wonderwall', emojis: '😮🧱', year: 1995 },
+      },
+      {
+        artist: 'The Smashing Pumpkins', artistEmojis: '🔨🎃', country: 'USA', genre: 'Alternative rock',
+        song: { title: 'Bullet with Butterfly Wings', emojis: '🔫🦋', year: 1995 },
+      },
+      {
+        artist: 'Blur', artistEmojis: '🌫️', country: 'UK', genre: 'Britpop',
+        song: { title: 'Song 2', emojis: '🎵2️⃣', year: 1997 },
+      },
+      {
+        artist: 'Radiohead', artistEmojis: '📻👤', country: 'UK', genre: 'Alternative rock',
+        song: { title: 'Karma Police', emojis: '☯️👮', year: 1997 },
+      },
+      {
+        artist: 'Linkin Park', artistEmojis: '🔗🏞️', country: 'USA', genre: 'Nu metal',
+        song: { title: 'In the End', emojis: '👉🔚', year: 2000 },
+      },
+      {
+        artist: 'The White Stripes', artistEmojis: '⬜🦓', country: 'USA', genre: 'Garage rock',
+        song: { title: 'Seven Nation Army', emojis: '7️⃣🪖', year: 2003 },
+      },
+      {
+        artist: 'Green Day', artistEmojis: '🟢📅', country: 'USA', genre: 'Punk rock',
+        song: { title: 'Boulevard of Broken Dreams', emojis: '🛣️💔', year: 2004 },
+      },
+      {
+        artist: 'Florence + the Machine', artistEmojis: '👩⚙️', country: 'UK', genre: 'Indie pop',
+        song: { title: 'Dog Days Are Over', emojis: '🐶🔚', year: 2008 },
+      },
+      {
+        artist: 'The Black Keys', artistEmojis: '⚫🔑', country: 'USA', genre: 'Blues rock',
+        song: { title: 'Lonely Boy', emojis: '😔👦', year: 2011 },
       },
     ],
   },
@@ -239,6 +405,46 @@ export const groups: Group[] = [
           { title: 'Birds of a Feather', emojis: '🐦🪶', year: 2024 },
         ],
       },
+      {
+        artist: 'Black Eyed Peas', artistEmojis: '👀🫛', country: 'USA', genre: 'Hip-hop',
+        song: { title: 'Where Is the Love?', emojis: '❓❤️', year: 2003 },
+      },
+      {
+        artist: 'Justin Bieber', country: 'Canada', genre: 'Pop',
+        songs: [
+          { title: 'Baby', emojis: '👶👶', year: 2010 },
+          { title: 'Sorry', emojis: '🙇', year: 2015 },
+        ],
+      },
+      {
+        artist: 'Miley Cyrus', country: 'USA', genre: 'Pop',
+        songs: [
+          { title: 'Wrecking Ball', emojis: '🏗️⚫', year: 2013 },
+          { title: 'Flowers', emojis: '💐', year: 2023 },
+        ],
+      },
+      {
+        artist: 'Harry Styles', country: 'UK', genre: 'Pop',
+        songs: [
+          { title: 'Sign of the Times', emojis: '🪧⏰', year: 2017 },
+          { title: 'Watermelon Sugar', emojis: '🍉🍬', year: 2019 },
+        ],
+      },
+      {
+        artist: 'Dua Lipa', country: 'UK', genre: 'Pop',
+        songs: [
+          { title: 'New Rules', emojis: '🆕📏', year: 2017 },
+          { title: 'Levitating', emojis: '🧘☁️', year: 2020 },
+        ],
+      },
+      {
+        artist: 'The Weeknd', artistEmojis: '📅🛋️', country: 'Canada', genre: 'Synth-pop',
+        song: { title: 'Blinding Lights', emojis: '😎💡', year: 2019 },
+      },
+      {
+        artist: 'Sabrina Carpenter', artistEmojis: '👩🪚', country: 'USA', genre: 'Pop',
+        song: { title: 'Espresso', emojis: '☕', year: 2024 },
+      },
     ],
   },
   {
@@ -290,6 +496,17 @@ export const groups: Group[] = [
           { title: 'Hero', emojis: '🦸‍♀️', year: 1993 },
           { title: 'All I Want for Christmas Is You', emojis: '🎄🫵', year: 1994 },
         ],
+      },
+      {
+        artist: 'Gene Autry', country: 'USA', genre: 'Country',
+        songs: [
+          { title: 'Rudolph the Red-Nosed Reindeer', emojis: '🔴🦌', year: 1949 },
+          { title: 'Frosty the Snowman', emojis: '🥶⛄', year: 1950 },
+        ],
+      },
+      {
+        artist: 'Elvis Presley', artistEmojis: '👑🎸', country: 'USA', genre: 'Rock ’n’ roll',
+        song: { title: 'Blue Christmas', emojis: '🔵🎄', year: 1957 },
       },
     ],
   },
