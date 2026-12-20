@@ -94,7 +94,7 @@
 
   h2,
   .label {
-    margin: 0;
+    margin: 0 0 1.5vh;
     font-size: min(3.4vw, 6vh);
     color: var(--gold);
   }
