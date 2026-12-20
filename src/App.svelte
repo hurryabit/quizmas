@@ -67,6 +67,10 @@
         ]}
       />
     {/if}
+    <!-- Out of the flow, so it doesn't push the rest of the screen around. -->
+    <a class="repo" href="https://github.com/hurryabit/quizmas" target="_blank" rel="noreferrer">
+      github.com/hurryabit/quizmas
+    </a>
   </main>
 {:else if game.screen === 'pick'}
   <main class="center pick">
@@ -152,6 +156,20 @@
 
   .hidden {
     visibility: hidden;
+  }
+
+  .repo {
+    position: fixed;
+    inset: auto 0 2.5vh;
+    font-size: min(1.8vw, 3.2vh);
+    color: inherit;
+    opacity: 0.55;
+    text-decoration: none;
+  }
+
+  .repo:hover {
+    opacity: 1;
+    text-decoration: underline;
   }
 
   .problems {
