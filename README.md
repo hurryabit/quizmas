@@ -29,3 +29,7 @@ detect it.
 | Add / remove a hint | D-pad ↓ / ↑ | ↓ / ↑ |
 | Previous / next round | D-pad ← / → | ← / → |
 | Start screen (new game or resume) | View (Select) | Esc |
+
+## License
+
+[MIT](LICENSE). Song titles and artist names belong to their respective owners.
