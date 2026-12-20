@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Controls from './Controls.svelte'
   import { findProblems } from './emojis.ts'
   import { deal, initialGame, isPaused, step } from './game.ts'
   import { keepScreenAwake, listen } from './input.ts'
@@ -36,19 +37,24 @@
       </ul>
     {/if}
     {#if isPaused(game)}
-      <dl class="controls choices">
-        <div><dt>A</dt><dd>New game</dd></div>
-        <div><dt>B</dt><dd>Resume</dd></div>
-      </dl>
+      <Controls
+        large
+        controls={[
+          { action: 'New game', xbox: 'A', keyboard: 'Enter' },
+          { action: 'Resume', xbox: 'B', keyboard: 'Backspace' },
+        ]}
+      />
     {:else}
       <p class="prompt">Press any button to start</p>
-      <dl class="controls">
-        <div><dt>A</dt><dd>Reveal, then next</dd></div>
-        <div><dt>B</dt><dd>Back</dd></div>
-        <div><dt>↓ ↑</dt><dd>Hints</dd></div>
-        <div><dt>← →</dt><dd>Skip</dd></div>
-        <div><dt>Select</dt><dd>Start screen</dd></div>
-      </dl>
+      <Controls
+        controls={[
+          { action: 'Reveal, then next', xbox: 'A', keyboard: 'Enter' },
+          { action: 'Back', xbox: 'B', keyboard: 'Backspace' },
+          { action: 'Hints', xbox: '↓ ↑', keyboard: '↓ ↑' },
+          { action: 'Skip', xbox: '← →', keyboard: '← →' },
+          { action: 'Start screen', xbox: 'Select', keyboard: 'Esc' },
+        ]}
+      />
     {/if}
   </main>
 {:else if game.screen === 'pick'}
@@ -150,12 +156,6 @@
 
   .controls dd {
     margin: 0;
-  }
-
-  .controls.choices {
-    gap: 4vh 6vw;
-    font-size: min(5vw, 9vh);
-    font-weight: 700;
   }
 
   .problems {
