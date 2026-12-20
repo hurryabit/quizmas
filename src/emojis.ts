@@ -25,11 +25,17 @@ function findClueProblems(rounds: Round[]): string[] {
           ['artist', round.artistEmojis],
           [round.song.title, round.song.emojis],
         ]
-    return clues.flatMap(([name, emojis]) => {
-      const count = splitEmojis(emojis).length
-      return count === 1 || count === 2
+    const difficulty =
+      Number.isInteger(round.difficulty) && round.difficulty >= 3 && round.difficulty <= 9
         ? []
-        : [`${round.artist} (${name}): needs 1 or 2 emojis, has ${count}`]
-    })
+        : [`${round.artist}: difficulty must be a whole number from 3 to 9, is ${round.difficulty}`]
+    return difficulty.concat(
+      clues.flatMap(([name, emojis]) => {
+        const count = splitEmojis(emojis).length
+        return count === 1 || count === 2
+          ? []
+          : [`${round.artist} (${name}): needs 1 or 2 emojis, has ${count}`]
+      }),
+    )
   })
 }

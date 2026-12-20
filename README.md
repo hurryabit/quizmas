@@ -12,7 +12,8 @@ npm run build    # static site in dist/
 Edit the songs in [src/songs.ts](src/songs.ts).
 
 The songs are divided into groups. At the start of a game you pick which groups
-to play, and their rounds are shuffled into one deck.
+to play, and their rounds are dealt into one deck, roughly from easy to hard by
+each round's `difficulty` (3 to 9).
 
 Hints appear in this order: group, genre, country and year (shuffled), then the
 artist's name.

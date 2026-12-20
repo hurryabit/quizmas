@@ -8,7 +8,7 @@
   import RoundView from './RoundView.svelte'
   import { groups } from './songs.ts'
 
-  const groupSizes = groups.map((group) => group.rounds.length)
+  const difficulties = groups.map((group) => group.rounds.map((round) => round.difficulty))
 
   let game = $state.raw(initialGame(groups.length))
   /** The device used last, which decides the labels on screen. */
@@ -22,7 +22,7 @@
   $effect(() =>
     listen((press) => {
       device = press.device
-      if (press.input) game = step(game, press.input, (picked) => deal(groupSizes, picked))
+      if (press.input) game = step(game, press.input, (picked) => deal(difficulties, picked))
     }),
   )
   $effect(keepScreenAwake)

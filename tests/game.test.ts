@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { identifyController } from '../src/devices.ts'
 import { findProblems, splitEmojis } from '../src/emojis.ts'
-import { deal, initialGame, step, type Input } from '../src/game.ts'
+import { DIFFICULTY_SPREAD, deal, initialGame, step, type Input } from '../src/game.ts'
 import { readPads } from '../src/input.ts'
 import { groups } from '../src/songs.ts'
 
@@ -25,13 +25,13 @@ test('composite emojis count as one', () => {
 
 test('too many or missing emojis are reported', () => {
   const song = { title: 'T', emojis: '🎄🎄🎄', year: 2000 }
-  const round = { artist: 'A', artistEmojis: '', country: 'C', genre: 'G', song }
-  assert.equal(findProblems([{ name: 'N', rounds: [round] }]).length, 2)
+  const round = { artist: 'A', artistEmojis: '', country: 'C', genre: 'G', difficulty: 10, song }
+  assert.equal(findProblems([{ name: 'N', rounds: [round] }]).length, 3)
   assert.equal(findProblems([{ name: 'N', rounds: [] }]).length, 1)
 })
 
 test('the deck has every round of the picked groups once', () => {
-  const deck = deal([2, 5, 3], [true, false, true])
+  const deck = deal([[3, 9], [3, 4, 5, 6, 7], [5, 5, 5]], [true, false, true])
   assert.deepEqual(deck.map((slot) => `${slot.group}:${slot.round}`).sort(), [
     '0:0',
     '0:1',
@@ -39,6 +39,19 @@ test('the deck has every round of the picked groups once', () => {
     '2:1',
     '2:2',
   ])
+})
+
+test('easier rounds come earlier, give or take the spread', () => {
+  const levels = [3, 4, 5, 6, 7, 8, 9]
+  for (let run = 0; run < 20; run++) {
+    const deck = deal([levels.flatMap((level) => [level, level, level])], [true])
+    const seen = deck.map((slot) => levels[Math.floor(slot.round / 3)])
+    for (let i = 0; i < seen.length; i++) {
+      for (let j = i + 1; j < seen.length; j++) {
+        assert.ok(seen[i] - seen[j] < DIFFICULTY_SPREAD, `${seen[i]} before ${seen[j]}`)
+      }
+    }
+  }
 })
 
 test('any input opens the picker with every group ticked', () => {

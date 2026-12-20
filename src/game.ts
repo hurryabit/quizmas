@@ -48,20 +48,28 @@ export function isPaused(game: Game): boolean {
   return game.screen === 'start' && game.order.length > 0
 }
 
-/** Shuffles the rounds of all picked groups into one deck. */
-export function deal(groupSizes: number[], picked: boolean[]): Slot[] {
-  const order = groupSizes.flatMap((size, group) =>
-    Array.from({ length: picked[group] ? size : 0 }, (_, round) => ({
-      group,
-      round,
-      yearFirst: Math.random() < 0.5,
-    })),
-  )
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[order[i], order[j]] = [order[j], order[i]]
-  }
-  return order
+/**
+ * How far a round can move away from strict difficulty order: a round can swap
+ * places with rounds up to this much harder or easier.
+ */
+export const DIFFICULTY_SPREAD = 3
+
+/**
+ * Deals the rounds of all picked groups into one deck, roughly from easy to hard.
+ * `difficulties` holds the difficulty of every round, per group.
+ */
+export function deal(difficulties: number[][], picked: boolean[]): Slot[] {
+  return difficulties
+    .flatMap((rounds, group) =>
+      picked[group]
+        ? rounds.map((difficulty, round) => ({
+            slot: { group, round, yearFirst: Math.random() < 0.5 },
+            key: difficulty + Math.random() * DIFFICULTY_SPREAD,
+          }))
+        : [],
+    )
+    .sort((a, b) => a.key - b.key)
+    .map(({ slot }) => slot)
 }
 
 function newGame(game: Game, order: Slot[]): Game {
