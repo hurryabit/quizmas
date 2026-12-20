@@ -2,18 +2,21 @@
   import { findProblems } from './emojis.ts'
   import { deal, initialGame, isPaused, step } from './game.ts'
   import { keepScreenAwake, listen } from './input.ts'
+  import Picker from './Picker.svelte'
   import RoundView from './RoundView.svelte'
-  import { rounds } from './songs.ts'
+  import { groups } from './songs.ts'
 
-  let game = $state.raw(initialGame)
+  const groupSizes = groups.map((group) => group.rounds.length)
+
+  let game = $state.raw(initialGame(groups.length))
   const slot = $derived(game.order[game.position])
   const shown = $derived(game.shown[game.position])
 
-  const problems = import.meta.env.DEV ? findProblems(rounds) : []
+  const problems = import.meta.env.DEV ? findProblems(groups) : []
 
   $effect(() =>
     listen(
-      (input) => (game = step(game, input, () => deal(rounds.length))),
+      (input) => (game = step(game, input, (picked) => deal(groupSizes, picked))),
       () => game.screen === 'start' && !isPaused(game),
     ),
   )
@@ -48,12 +51,23 @@
       </dl>
     {/if}
   </main>
+{:else if game.screen === 'pick'}
+  <main class="center pick">
+    <h2>Pick your groups</h2>
+    <Picker {groups} picked={game.picked} cursor={game.cursor} />
+    <dl class="controls">
+      <div><dt>↓ ↑</dt><dd>Move</dd></div>
+      <div><dt>A</dt><dd>Tick or start</dd></div>
+      <div><dt>B</dt><dd>Back</dd></div>
+    </dl>
+  </main>
 {:else if game.screen === 'round'}
   <main>
     <p class="counter">{game.position + 1} / {game.order.length}</p>
     {#key game.position}
       <RoundView
-        round={rounds[slot.song]}
+        group={groups[slot.group].name}
+        round={groups[slot.group].rounds[slot.round]}
         yearFirst={slot.yearFirst}
         hints={shown.hints}
         answer={shown.answer}
@@ -63,7 +77,7 @@
 {:else}
   <main class="center">
     <h1>That’s all!</h1>
-    <p class="prompt">Press A to shuffle and play again</p>
+    <p class="prompt">Press A to play again</p>
   </main>
 {/if}
 
@@ -88,6 +102,17 @@
     font-size: min(16vw, 30vh);
     line-height: 1;
     letter-spacing: -0.03em;
+    color: var(--gold);
+  }
+
+  .pick {
+    gap: 3vh;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: min(5.5vw, 9vh);
+    line-height: 1.1;
     color: var(--gold);
   }
 

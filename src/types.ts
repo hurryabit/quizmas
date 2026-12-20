@@ -23,3 +23,8 @@ export interface TwoSongsRound extends RoundBase {
 }
 
 export type Round = ArtistAndSongRound | TwoSongsRound
+
+export interface Group {
+  name: string
+  rounds: Round[]
+}

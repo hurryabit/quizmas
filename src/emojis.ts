@@ -1,4 +1,4 @@
-import type { Round } from './types.ts'
+import type { Group, Round } from './types.ts'
 
 const segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' })
 
@@ -9,9 +9,15 @@ export function splitEmojis(text: string): string[] {
     .filter((s) => s.trim() !== '')
 }
 
-/** Describes every clue that does not have one or two emojis. */
-export function findProblems(rounds: Round[]): string[] {
-  if (rounds.length === 0) return ['The song list is empty']
+/** Describes empty groups and every clue that does not have one or two emojis. */
+export function findProblems(groups: Group[]): string[] {
+  if (groups.length === 0) return ['The song list is empty']
+  return groups.flatMap((group) =>
+    group.rounds.length === 0 ? [`${group.name}: has no songs`] : findClueProblems(group.rounds),
+  )
+}
+
+function findClueProblems(rounds: Round[]): string[] {
   return rounds.flatMap((round) => {
     const clues: [string, string][] = round.songs
       ? round.songs.map((song) => [song.title, song.emojis])

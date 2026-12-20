@@ -3,19 +3,25 @@ export type Action = 'confirm' | 'back' | 'up' | 'down' | 'left' | 'right' | 'ho
 /** `other` is any remaining button or key. It only matters on the start screen. */
 export type Input = Action | 'other'
 
-/** Genre, then country and year in either order, then the artist's name. */
-export const HINT_COUNT = 4
+/** Group, genre, country and year in either order, then the artist's name. */
+export const HINT_COUNT = 5
 
 /** One round as dealt for this game. */
 export interface Slot {
-  /** Index into the song list. */
-  song: number
+  /** Index into the groups. */
+  group: number
+  /** Index into the rounds of that group. */
+  round: number
   /** Whether the year hint comes before the country hint. */
   yearFirst: boolean
 }
 
 export interface Game {
-  screen: 'start' | 'round' | 'end'
+  screen: 'start' | 'pick' | 'round' | 'end'
+  /** Which groups are ticked. */
+  picked: boolean[]
+  /** Focused row while picking groups. The start button comes after the last group. */
+  cursor: number
   /** The rounds in playing order. Empty until the first game starts. */
   order: Slot[]
   position: number
@@ -23,11 +29,15 @@ export interface Game {
   shown: { hints: number; answer: boolean }[]
 }
 
-export const initialGame: Game = {
-  screen: 'start',
-  order: [],
-  position: 0,
-  shown: [],
+export function initialGame(groupCount: number): Game {
+  return {
+    screen: 'start',
+    picked: Array.from({ length: groupCount }, () => true),
+    cursor: 0,
+    order: [],
+    position: 0,
+    shown: [],
+  }
 }
 
 /** Whether the start screen was opened mid-game, so that the game can resume. */
@@ -35,20 +45,25 @@ export function isPaused(game: Game): boolean {
   return game.screen === 'start' && game.order.length > 0
 }
 
-export function deal(count: number): Slot[] {
-  const order = Array.from({ length: count }, (_, i) => ({
-    song: i,
-    yearFirst: Math.random() < 0.5,
-  }))
-  for (let i = count - 1; i > 0; i--) {
+/** Shuffles the rounds of all picked groups into one deck. */
+export function deal(groupSizes: number[], picked: boolean[]): Slot[] {
+  const order = groupSizes.flatMap((size, group) =>
+    Array.from({ length: picked[group] ? size : 0 }, (_, round) => ({
+      group,
+      round,
+      yearFirst: Math.random() < 0.5,
+    })),
+  )
+  for (let i = order.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
     ;[order[i], order[j]] = [order[j], order[i]]
   }
   return order
 }
 
-function newGame(order: Slot[]): Game {
+function newGame(game: Game, order: Slot[]): Game {
   return {
+    ...game,
     screen: 'round',
     order,
     position: 0,
@@ -73,17 +88,42 @@ function previous(game: Game): Game {
   return { ...game, position: Math.max(0, game.position - 1) }
 }
 
-export function step(game: Game, input: Input, shuffle: () => Slot[]): Game {
+function pick(game: Game, input: Input, deal: (picked: boolean[]) => Slot[]): Game {
+  const { picked, cursor } = game
+  const rows = picked.length + 1
+  switch (input) {
+    case 'up':
+      return { ...game, cursor: (cursor + rows - 1) % rows }
+    case 'down':
+      return { ...game, cursor: (cursor + 1) % rows }
+    case 'confirm':
+      if (cursor < picked.length) {
+        return { ...game, picked: picked.map((p, i) => (i === cursor ? !p : p)) }
+      }
+      return picked.includes(true) ? newGame(game, deal(picked)) : game
+    case 'back':
+    case 'home':
+      return { ...game, screen: 'start' }
+    default:
+      return game
+  }
+}
+
+export function step(game: Game, input: Input, deal: (picked: boolean[]) => Slot[]): Game {
   if (game.screen === 'start') {
-    if (!isPaused(game) || input === 'confirm') return newGame(shuffle())
+    if (!isPaused(game) || input === 'confirm') return { ...game, screen: 'pick', cursor: 0 }
     if (input === 'back' || input === 'home') return { ...game, screen: 'round' }
     return game
   }
 
+  if (game.screen === 'pick') return pick(game, input, deal)
+
   if (game.screen === 'end') {
-    if (input === 'confirm') return newGame(shuffle())
+    // The game is over, so there is nothing left to resume from here on.
+    const finished = { ...initialGame(game.picked.length), picked: game.picked }
+    if (input === 'confirm') return { ...finished, screen: 'pick' }
     if (input === 'back' || input === 'left') return { ...game, screen: 'round' }
-    if (input === 'home') return initialGame
+    if (input === 'home') return finished
     return game
   }
 

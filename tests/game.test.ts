@@ -3,15 +3,18 @@ import { test } from 'node:test'
 import { findProblems, splitEmojis } from '../src/emojis.ts'
 import { deal, initialGame, step, type Input } from '../src/game.ts'
 import { readPads } from '../src/input.ts'
-import { rounds } from '../src/songs.ts'
+import { groups } from '../src/songs.ts'
 
-const slots = [2, 0, 1].map((song) => ({ song, yearFirst: false }))
+const slots = [2, 0, 1].map((round) => ({ group: 0, round, yearFirst: false }))
+
+/** Opens the picker with all groups ticked, wraps up to the start button and presses it. */
+const start: Input[] = ['other', 'up', 'confirm']
 
 const play = (...inputs: Input[]) =>
-  inputs.reduce((game, input) => step(game, input, () => slots), initialGame)
+  inputs.reduce((game, input) => step(game, input, () => slots), initialGame(3))
 
 test('the song list is valid', () => {
-  assert.deepEqual(findProblems(rounds), [])
+  assert.deepEqual(findProblems(groups), [])
 })
 
 test('composite emojis count as one', () => {
@@ -22,71 +25,97 @@ test('composite emojis count as one', () => {
 test('too many or missing emojis are reported', () => {
   const song = { title: 'T', emojis: '🎄🎄🎄', year: 2000 }
   const round = { artist: 'A', artistEmojis: '', country: 'C', genre: 'G', song }
-  assert.equal(findProblems([round]).length, 2)
+  assert.equal(findProblems([{ name: 'N', rounds: [round] }]).length, 2)
+  assert.equal(findProblems([{ name: 'N', rounds: [] }]).length, 1)
 })
 
-test('shuffling keeps every song', () => {
-  assert.deepEqual(
-    deal(50)
-      .map((slot) => slot.song)
-      .sort((a, b) => a - b),
-    Array.from({ length: 50 }, (_, i) => i),
-  )
+test('the deck has every round of the picked groups once', () => {
+  const deck = deal([2, 5, 3], [true, false, true])
+  assert.deepEqual(deck.map((slot) => `${slot.group}:${slot.round}`).sort(), [
+    '0:0',
+    '0:1',
+    '2:0',
+    '2:1',
+    '2:2',
+  ])
 })
 
-test('any input starts the game', () => {
-  assert.equal(play('other').screen, 'round')
+test('any input opens the picker with every group ticked', () => {
+  assert.equal(play('other').screen, 'pick')
+  assert.deepEqual(play('other').picked, [true, true, true])
+  assert.equal(play(...start).screen, 'round')
+})
+
+test('groups can be ticked and unticked', () => {
+  assert.deepEqual(play('other', 'confirm', 'down', 'confirm').picked, [false, false, true])
+  assert.deepEqual(play('other', 'confirm', 'confirm').picked, [true, true, true])
+})
+
+test('a game needs at least one group', () => {
+  const none: Input[] = ['other', 'confirm', 'down', 'confirm', 'down', 'confirm', 'down']
+  assert.equal(play(...none, 'confirm').screen, 'pick')
+  assert.equal(play(...none, 'up', 'confirm', 'down', 'confirm').screen, 'round')
+})
+
+test('the choice of groups is kept for the next game', () => {
+  const game = play('other', 'confirm', 'up', 'confirm', 'right', 'right', 'right', 'confirm')
+  assert.equal(game.screen, 'pick')
+  assert.deepEqual(game.picked, [false, true, true])
 })
 
 test('confirm reveals, then advances', () => {
-  assert.equal(play('other', 'confirm').shown[0].answer, true)
-  const game = play('other', 'confirm', 'confirm')
+  assert.equal(play(...start, 'confirm').shown[0].answer, true)
+  const game = play(...start, 'confirm', 'confirm')
   assert.equal(game.position, 1)
   assert.equal(game.shown[1].answer, false)
 })
 
 test('hints appear one by one without revealing the answer', () => {
-  assert.deepEqual(play('other', 'down').shown[0], { hints: 1, answer: false })
-  assert.deepEqual(play('other', 'down', 'down').shown[0], { hints: 2, answer: false })
-  const all: Input[] = ['other', 'down', 'down', 'down', 'down', 'down']
-  assert.deepEqual(play(...all).shown[0], { hints: 4, answer: false })
+  assert.deepEqual(play(...start, 'down').shown[0], { hints: 1, answer: false })
+  assert.deepEqual(play(...start, 'down', 'down').shown[0], { hints: 2, answer: false })
+  const all: Input[] = [...start, 'down', 'down', 'down', 'down', 'down', 'down']
+  assert.deepEqual(play(...all).shown[0], { hints: 5, answer: false })
+  assert.deepEqual(play(...all, 'up', 'up').shown[0], { hints: 3, answer: false })
 })
 
 test('hints can be removed again, but not while the answer is showing', () => {
-  assert.equal(play('other', 'down', 'down', 'up').shown[0].hints, 1)
-  assert.equal(play('other', 'up').shown[0].hints, 0)
-  assert.equal(play('other', 'down', 'confirm', 'up').shown[0].hints, 1)
-  assert.equal(play('other', 'down', 'confirm', 'down').shown[0].hints, 1)
+  assert.equal(play(...start, 'down', 'down', 'up').shown[0].hints, 1)
+  assert.equal(play(...start, 'up').shown[0].hints, 0)
+  assert.equal(play(...start, 'down', 'confirm', 'up').shown[0].hints, 1)
+  assert.equal(play(...start, 'down', 'confirm', 'down').shown[0].hints, 1)
 })
 
 test('back undoes one step at a time', () => {
-  const back = play('other', 'confirm', 'confirm', 'back')
+  const back = play(...start, 'confirm', 'confirm', 'back')
   assert.equal(back.position, 0)
   assert.equal(back.shown[0].answer, true)
-  assert.equal(play('other', 'confirm', 'confirm', 'back', 'back').shown[0].answer, false)
-  assert.equal(play('other', 'back').position, 0)
+  assert.equal(play(...start, 'confirm', 'confirm', 'back', 'back').shown[0].answer, false)
+  assert.equal(play(...start, 'back').position, 0)
 })
 
 test('the game ends after the last round, and can go back or restart', () => {
-  const skip: Input[] = ['other', 'right', 'right', 'right']
+  const skip: Input[] = [...start, 'right', 'right', 'right']
   assert.equal(play(...skip).screen, 'end')
   assert.equal(play(...skip, 'back').screen, 'round')
   assert.equal(play(...skip, 'back').position, 2)
-  assert.equal(play(...skip, 'confirm').position, 0)
+  assert.equal(play(...skip, 'confirm').screen, 'pick')
+  assert.deepEqual(play(...skip, 'confirm', 'back'), initialGame(3))
 })
 
 test('the start screen resumes or starts a new game', () => {
-  const pause: Input[] = ['other', 'right', 'down', 'home']
-  const playing = play('other', 'right', 'down')
+  const pause: Input[] = [...start, 'right', 'down', 'home']
+  const playing = play(...start, 'right', 'down')
   assert.equal(play(...pause).screen, 'start')
   assert.deepEqual(play(...pause, 'back'), playing)
   assert.deepEqual(play(...pause, 'home'), playing)
   assert.deepEqual(play(...pause, 'right', 'other'), play(...pause))
-  assert.deepEqual(play(...pause, 'confirm'), play('other'))
+  assert.equal(play(...pause, 'confirm').screen, 'pick')
+  assert.deepEqual(play(...pause, 'confirm', 'back', 'back'), { ...playing, cursor: 0 })
+  assert.deepEqual(play(...pause, 'confirm', 'up', 'confirm').shown, play(...start).shown)
 })
 
 test('home after the last round goes to a fresh start screen', () => {
-  assert.deepEqual(play('other', 'right', 'right', 'right', 'home'), initialGame)
+  assert.deepEqual(play(...start, 'right', 'right', 'right', 'home'), initialGame(3))
 })
 
 const pad = (...pressed: number[]) => [

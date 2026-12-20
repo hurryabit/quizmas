@@ -4,6 +4,8 @@
   import type { Round } from './types.ts'
 
   interface Props {
+    /** Name of the group that the round belongs to. */
+    group: string
     round: Round
     yearFirst: boolean
     /** How many hints to show. */
@@ -11,7 +13,7 @@
     answer: boolean
   }
 
-  let { round, yearFirst, hints, answer }: Props = $props()
+  let { group, round, yearFirst, hints, answer }: Props = $props()
 
   const showArtist = $derived(answer || hints >= HINT_COUNT)
   const clues = $derived(
@@ -41,6 +43,7 @@
     [...new Set((round.songs ?? [round.song]).map((song) => song.year))].join(' & '),
   )
   const hintTexts = $derived([
+    group,
     round.genre,
     ...(yearFirst ? [years, round.country] : [round.country, years]),
   ])
@@ -161,9 +164,10 @@
     margin-top: 1.5vh;
     display: flex;
     justify-content: center;
-    gap: 2vw;
-    font-size: min(3.6vw, 6.4vh);
+    gap: 1.5vw;
+    font-size: min(2.7vw, 4.8vh);
     font-weight: 700;
+    white-space: nowrap;
   }
 
   .hints span {

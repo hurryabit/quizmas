@@ -11,7 +11,10 @@ npm run build    # static site in dist/
 
 Edit the songs in [src/songs.ts](src/songs.ts).
 
-Hints appear in this order: genre, then country and year (shuffled), then the
+The songs are divided into groups. At the start of a game you pick which groups
+to play, and their rounds are shuffled into one deck.
+
+Hints appear in this order: group, genre, country and year (shuffled), then the
 artist's name.
 
 | Action | Xbox | Keyboard |
