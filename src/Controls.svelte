@@ -1,65 +1,59 @@
 <script lang="ts">
-  interface Control {
-    action: string
-    xbox: string
-    keyboard: string
+  interface Props {
+    controls: { key: string; action: string }[]
+    /** Puts the actions below the keys, so that more fit next to each other. */
+    stacked?: boolean
+    large?: boolean
   }
 
-  let { controls, large = false }: { controls: Control[]; large?: boolean } = $props()
+  let { controls, stacked = false, large = false }: Props = $props()
 </script>
 
-<table class={{ large }}>
-  <thead>
-    <tr>
-      <td></td>
-      {#each controls as { action }}<th scope="col">{action}</th>{/each}
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th scope="row">Xbox</th>
-      {#each controls as { xbox }}<td><kbd>{xbox}</kbd></td>{/each}
-    </tr>
-    <tr>
-      <th scope="row">Keyboard</th>
-      {#each controls as { keyboard }}<td><kbd>{keyboard}</kbd></td>{/each}
-    </tr>
-  </tbody>
-</table>
+<dl class={['controls', { stacked, large }]}>
+  {#each controls as { key, action }}
+    <div><dt>{key}</dt><dd>{action}</dd></div>
+  {/each}
+</dl>
 
 <style>
-  table {
-    border-spacing: 1.6em 0.5em;
+  dl {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    gap: 1.25em;
     font-size: min(2.4vw, 4.4vh);
     line-height: 1.2;
     white-space: nowrap;
   }
 
   .large {
-    font-size: min(3.6vw, 6.5vh);
+    font-size: min(4vw, 7vh);
+    font-weight: 700;
   }
 
-  th,
-  td {
-    padding: 0;
+  div {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
   }
 
-  th {
-    font-weight: 600;
+  .stacked {
+    gap: 2em;
   }
 
-  th[scope='row'] {
-    text-align: left;
-    color: var(--gold);
+  .stacked div {
+    flex-direction: column;
   }
 
-  kbd {
-    display: inline-block;
+  dt {
     padding: 0.1em 0.6em;
     border-radius: 0.4em;
     background: var(--text);
     color: var(--background);
-    font-family: inherit;
     font-weight: 800;
+  }
+
+  dd {
+    margin: 0;
   }
 </style>

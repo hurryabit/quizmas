@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { identifyController } from '../src/devices.ts'
 import { findProblems, splitEmojis } from '../src/emojis.ts'
 import { deal, initialGame, step, type Input } from '../src/game.ts'
 import { readPads } from '../src/input.ts'
@@ -118,24 +119,51 @@ test('home after the last round goes to a fresh start screen', () => {
   assert.deepEqual(play(...start, 'right', 'right', 'right', 'home'), initialGame(3))
 })
 
-const pad = (...pressed: number[]) => [
-  null,
-  { index: 1, buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: pressed.includes(i) })) },
-]
+const XBOX = 'Xbox Wireless Controller (STANDARD GAMEPAD Vendor: 045e Product: 02fd)'
+const PS3 = 'PLAYSTATION(R)3 Controller (STANDARD GAMEPAD Vendor: 054c Product: 0268)'
 
-test('holding a button counts once', () => {
-  const held = new Map()
-  assert.deepEqual(readPads(pad(0), held, true), ['confirm'])
-  assert.deepEqual(readPads(pad(0), held, false), [])
-  assert.deepEqual(readPads(pad(), held, false), [])
-  assert.deepEqual(readPads(pad(0, 12), held, false), ['confirm', 'up'])
+const pad = (index: number, id: string, ...pressed: number[]) => ({
+  id,
+  index,
+  buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: pressed.includes(i) })),
 })
 
-test('the press that reconnects a controller mid-game is ignored', () => {
+test('the first press only detects the controller, and holding counts once', () => {
   const held = new Map()
-  readPads(pad(), held, true)
-  readPads([null, null], held, false)
-  assert.deepEqual(readPads(pad(0), held, false), [])
-  assert.deepEqual(readPads(pad(), held, false), [])
-  assert.deepEqual(readPads(pad(0), held, false), ['confirm'])
+  assert.deepEqual(readPads([null, pad(1, XBOX, 0)], held), [{ device: 'xbox', input: null }])
+  assert.deepEqual(readPads([null, pad(1, XBOX, 0)], held), [])
+  assert.deepEqual(readPads([null, pad(1, XBOX)], held), [])
+  assert.deepEqual(readPads([null, pad(1, XBOX, 0, 12)], held), [
+    { device: 'xbox', input: 'confirm' },
+    { device: 'xbox', input: 'up' },
+  ])
+})
+
+test('the press that reconnects a controller is ignored', () => {
+  const held = new Map()
+  readPads([pad(0, XBOX)], held)
+  readPads([null], held)
+  assert.deepEqual(readPads([pad(0, XBOX, 0)], held), [{ device: 'xbox', input: null }])
+  assert.deepEqual(readPads([pad(0, XBOX)], held), [])
+  assert.deepEqual(readPads([pad(0, XBOX, 0)], held), [{ device: 'xbox', input: 'confirm' }])
+})
+
+test('when several controllers show up, the one in use comes last', () => {
+  assert.equal(readPads([pad(0, PS3, 3), pad(1, XBOX)], new Map()).at(-1)?.device, 'ps3')
+  assert.equal(readPads([pad(0, PS3), pad(1, XBOX, 3)], new Map()).at(-1)?.device, 'xbox')
+})
+
+test('controllers are identified by number or name', () => {
+  const ids = {
+    [XBOX]: 'xbox',
+    [PS3]: 'ps3',
+    '54c-268-PLAYSTATION(R)3 Controller': 'ps3',
+    'PLAYSTATION(R)3 Controller': 'ps3',
+    'Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 09cc)': 'playstation',
+    '054c-0ce6-DualSense Wireless Controller': 'playstation',
+    'Pro Controller (STANDARD GAMEPAD Vendor: 057e Product: 2009)': 'nintendo',
+    'Some Other Gamepad (Vendor: 1234 Product: 0268)': 'xbox',
+    '': 'xbox',
+  }
+  for (const [id, device] of Object.entries(ids)) assert.equal(identifyController(id), device, id)
 })

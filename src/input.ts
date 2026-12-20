@@ -1,10 +1,11 @@
+import { identifyController, type Device } from './devices.ts'
 import type { Input } from './game.ts'
 
 // Button indices of the W3C "Standard Gamepad" layout.
 const BUTTONS: Record<number, Input> = {
-  0: 'confirm', // A
-  1: 'back', // B
-  8: 'home', // View, formerly Select
+  0: 'confirm', // bottom, A on Xbox
+  1: 'back', // right, B on Xbox
+  8: 'home', // centre left, View (formerly Select) on Xbox
   12: 'up',
   13: 'down',
   14: 'left',
@@ -23,51 +24,63 @@ const KEYS: Record<string, Input> = {
 
 const MODIFIERS = ['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Fn']
 
-type Pad = { index: number; buttons: readonly { pressed: boolean }[] }
+interface Pad {
+  id: string
+  index: number
+  buttons: readonly { pressed: boolean }[]
+}
+
+interface Press {
+  device: Device
+  /** Null when a controller has just shown up, which only tells us the device. */
+  input: Input | null
+}
 
 /**
  * Returns the buttons that went down since the last call. `held` carries the
  * pressed buttons per controller between calls.
  *
  * A controller only becomes visible to the page once a button is pressed. That
- * press starts the game, but mid-game (after a controller reconnects) it must
- * not reveal an answer, hence `countFirstPress`.
+ * press has no effect in the game. It lets the start screen show the right
+ * labels first, and a controller that reconnects mid-game can't reveal an answer.
  */
 export function readPads(
   pads: readonly (Pad | null)[],
   held: Map<number, Set<number>>,
-  countFirstPress: boolean,
-): Input[] {
-  const inputs: Input[] = []
+): Press[] {
+  const presses: Press[] = []
   const connected = new Set<number>()
   for (const pad of pads) {
     if (!pad) continue
     connected.add(pad.index)
+    const device = identifyController(pad.id)
     const pressed = new Set(pad.buttons.flatMap((b, i) => (b.pressed ? [i] : [])))
-    const before = held.get(pad.index) ?? (countFirstPress ? new Set<number>() : pressed)
-    for (const button of pressed) {
-      if (!before.has(button)) inputs.push(BUTTONS[button] ?? 'other')
-    }
+    const before = held.get(pad.index)
     held.set(pad.index, pressed)
+    if (!before) {
+      // Several can show up at once. The one in use has a button down and goes last.
+      if (pressed.size > 0) presses.push({ device, input: null })
+      else presses.unshift({ device, input: null })
+      continue
+    }
+    for (const button of pressed) {
+      if (!before.has(button)) presses.push({ device, input: BUTTONS[button] ?? 'other' })
+    }
   }
   for (const index of [...held.keys()]) {
     if (!connected.has(index)) held.delete(index)
   }
-  return inputs
+  return presses
 }
 
-/** Sends controller and keyboard presses to `onInput`. Returns a stop function. */
-export function listen(
-  onInput: (input: Input) => void,
-  countFirstPress: () => boolean,
-): () => void {
+/** Sends controller and keyboard presses to `onPress`. Returns a stop function. */
+export function listen(onPress: (press: Press) => void): () => void {
   const held = new Map<number, Set<number>>()
   let frame = 0
 
   function poll() {
     frame = requestAnimationFrame(poll)
-    const inputs = readPads(navigator.getGamepads(), held, countFirstPress())
-    for (const input of inputs) onInput(input)
+    for (const press of readPads(navigator.getGamepads(), held)) onPress(press)
   }
 
   function onKeydown(event: KeyboardEvent) {
@@ -76,7 +89,7 @@ export function listen(
     if (MODIFIERS.includes(event.key)) return
     const input = KEYS[event.key] ?? 'other'
     if (input !== 'other') event.preventDefault()
-    if (!event.repeat) onInput(input)
+    if (!event.repeat) onPress({ device: 'keyboard', input })
   }
 
   frame = requestAnimationFrame(poll)

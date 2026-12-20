@@ -17,6 +17,10 @@ to play, and their rounds are shuffled into one deck.
 Hints appear in this order: group, genre, country and year (shuffled), then the
 artist's name.
 
+The screen shows the controls of the device you used last: keyboard, Xbox,
+PlayStation or Nintendo. The first press of a controller only makes the browser
+detect it.
+
 | Action | Xbox | Keyboard |
 | --- | --- | --- |
 | Reveal, then next round | A | Enter |

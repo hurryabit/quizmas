@@ -1,5 +1,6 @@
 <script lang="ts">
   import Controls from './Controls.svelte'
+  import { LABELS, type Device } from './devices.ts'
   import { findProblems } from './emojis.ts'
   import { deal, initialGame, isPaused, step } from './game.ts'
   import { keepScreenAwake, listen } from './input.ts'
@@ -10,16 +11,19 @@
   const groupSizes = groups.map((group) => group.rounds.length)
 
   let game = $state.raw(initialGame(groups.length))
+  /** The device used last, which decides the labels on screen. */
+  let device = $state<Device>('keyboard')
+  const labels = $derived(LABELS[device])
   const slot = $derived(game.order[game.position])
   const shown = $derived(game.shown[game.position])
 
   const problems = import.meta.env.DEV ? findProblems(groups) : []
 
   $effect(() =>
-    listen(
-      (input) => (game = step(game, input, (picked) => deal(groupSizes, picked))),
-      () => game.screen === 'start' && !isPaused(game),
-    ),
+    listen((press) => {
+      device = press.device
+      if (press.input) game = step(game, press.input, (picked) => deal(groupSizes, picked))
+    }),
   )
   $effect(keepScreenAwake)
 </script>
@@ -40,19 +44,26 @@
       <Controls
         large
         controls={[
-          { action: 'New game', xbox: 'A', keyboard: 'Enter' },
-          { action: 'Resume', xbox: 'B', keyboard: 'Backspace' },
+          { key: labels.confirm, action: 'New game' },
+          { key: labels.back, action: 'Resume' },
         ]}
       />
     {:else}
-      <p class="prompt">Press any button to start</p>
+      <div>
+        <p class="prompt">Press any {device === 'keyboard' ? 'key' : 'button'} to start</p>
+        <!-- Keeps its space, so nothing moves when a controller is detected. -->
+        <p class={['controller', { hidden: device !== 'keyboard' }]}>
+          Using a controller? Press any button on it.
+        </p>
+      </div>
       <Controls
+        stacked
         controls={[
-          { action: 'Reveal, then next', xbox: 'A', keyboard: 'Enter' },
-          { action: 'Back', xbox: 'B', keyboard: 'Backspace' },
-          { action: 'Hints', xbox: '↓ ↑', keyboard: '↓ ↑' },
-          { action: 'Skip', xbox: '← →', keyboard: '← →' },
-          { action: 'Start screen', xbox: 'Select', keyboard: 'Esc' },
+          { key: labels.confirm, action: 'Reveal, then next' },
+          { key: labels.back, action: 'Back' },
+          { key: '↓ ↑', action: 'Hints' },
+          { key: '← →', action: 'Skip' },
+          { key: labels.home, action: 'Start screen' },
         ]}
       />
     {/if}
@@ -61,11 +72,13 @@
   <main class="center pick">
     <h2>Pick your groups</h2>
     <Picker {groups} picked={game.picked} cursor={game.cursor} />
-    <dl class="controls">
-      <div><dt>↓ ↑</dt><dd>Move</dd></div>
-      <div><dt>A</dt><dd>Tick or start</dd></div>
-      <div><dt>B</dt><dd>Back</dd></div>
-    </dl>
+    <Controls
+      controls={[
+        { key: '↓ ↑', action: 'Move' },
+        { key: labels.confirm, action: 'Tick or start' },
+        { key: labels.back, action: 'Back' },
+      ]}
+    />
   </main>
 {:else if game.screen === 'round'}
   <main>
@@ -83,7 +96,7 @@
 {:else}
   <main class="center">
     <h1>That’s all!</h1>
-    <p class="prompt">Press A to play again</p>
+    <p class="prompt">Press {labels.confirm} to play again</p>
   </main>
 {/if}
 
@@ -131,31 +144,13 @@
     font-weight: 700;
   }
 
-  .controls {
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 2vh 3vw;
-    font-size: min(2.4vw, 4.4vh);
+  .controller {
+    margin-top: 1.5vh;
+    font-size: min(2.8vw, 5vh);
   }
 
-  .controls div {
-    display: flex;
-    align-items: center;
-    gap: 0.5em;
-  }
-
-  .controls dt {
-    padding: 0.1em 0.6em;
-    border-radius: 0.4em;
-    background: var(--text);
-    color: var(--background);
-    font-weight: 800;
-  }
-
-  .controls dd {
-    margin: 0;
+  .hidden {
+    visibility: hidden;
   }
 
   .problems {
