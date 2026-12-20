@@ -18,8 +18,8 @@
   const showArtist = $derived(answer || hints >= HINT_COUNT)
   const clues = $derived(
     round.songs
-      ? round.songs.map((song, i) => ({
-          label: `Song ${i + 1}`,
+      ? round.songs.map((song) => ({
+          label: null,
           emojis: song.emojis,
           answer: song.title,
           shown: answer,
@@ -51,17 +51,21 @@
 
 <!-- Hidden parts keep their space, so revealing them never moves the clues. -->
 <div class={['clues', { two: round.songs }]}>
+  {#if round.songs}
+    <!-- One label across both songs, so it's clear they share an artist. -->
+    <h2 class="shared">Two songs by the same artist</h2>
+  {/if}
   {#each clues as clue, i}
     {#if i > 0}
       <!-- Built like a clue, so that the sign lines up with the emojis. -->
       <div aria-hidden="true">
-        <div class="label">&nbsp;</div>
+        {#if !round.songs}<div class="label">&nbsp;</div>{/if}
         <div class="emojis"><span class="sign">{round.songs ? '+' : '–'}</span></div>
         <p class="answer"></p>
       </div>
     {/if}
     <section>
-      <h2>{clue.label}</h2>
+      {#if clue.label}<h2>{clue.label}</h2>{/if}
       <div class="emojis">
         {#each splitEmojis(clue.emojis) as emoji}<span>{emoji}</span>{/each}
       </div>
@@ -86,8 +90,14 @@
     min-height: 0;
     display: grid;
     grid-template-columns: 1fr auto 1fr;
-    gap: 1vw;
+    column-gap: 1vw;
     align-items: center;
+    align-content: center;
+  }
+
+  .shared {
+    grid-column: 1 / -1;
+    text-align: center;
   }
 
   section {
