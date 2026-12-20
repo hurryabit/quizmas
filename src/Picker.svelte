@@ -4,7 +4,7 @@
   interface Props {
     groups: Group[]
     picked: boolean[]
-    /** The focused row. The start button comes after the last group. */
+    /** The focused row: 0 is all groups, then each group, then the start button. */
     cursor: number
   }
 
@@ -13,8 +13,20 @@
   /** How many rows fit on screen at a comfortable size. Longer lists scroll. */
   const MAX_VISIBLE = 7
 
-  const visible = $derived(Math.min(groups.length, MAX_VISIBLE))
-  const lastTop = $derived(groups.length - visible)
+  const rows = $derived([
+    {
+      name: 'All groups',
+      mark: picked.includes(false) ? (picked.includes(true) ? '–' : '') : '✓',
+      count: groups.reduce((sum, group) => sum + group.rounds.length, 0),
+    },
+    ...groups.map((group, i) => ({
+      name: group.name,
+      mark: picked[i] ? '✓' : '',
+      count: group.rounds.length,
+    })),
+  ])
+  const visible = $derived(Math.min(rows.length, MAX_VISIBLE))
+  const lastTop = $derived(rows.length - visible)
   /** The first visible row. Keeps the focused row in the middle where possible. */
   const top = $derived(Math.max(0, Math.min(lastTop, cursor - Math.floor(visible / 2))))
 
@@ -26,18 +38,18 @@
 <div class="picker" style:--visible={visible} style:--top={top}>
   <div class="window">
     <div class="list">
-      {#each groups as group, i}
+      {#each rows as { name, mark, count }, i}
         <div class={['row', { focused: i === cursor }]}>
-          <span class="box">{picked[i] ? '✓' : ''}</span>
-          <span class="name">{group.name}</span>
-          <span>{group.rounds.length}</span>
+          <span class="box">{mark}</span>
+          <span class="name">{name}</span>
+          <span>{count}</span>
         </div>
       {/each}
     </div>
   </div>
   <span class={['more', 'above', { hidden: top === 0 }]}>▲</span>
   <span class={['more', 'below', { hidden: top === lastTop }]}>▼</span>
-  <div class={['row', 'start', { focused: cursor === groups.length, disabled: total === 0 }]}>
+  <div class={['row', 'start', { focused: cursor === rows.length, disabled: total === 0 }]}>
     {total === 0 ? 'Pick at least one group' : `Start: ${total} rounds`}
   </div>
 </div>

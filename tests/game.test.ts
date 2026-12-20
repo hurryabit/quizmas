@@ -48,18 +48,29 @@ test('any input opens the picker with every group ticked', () => {
 })
 
 test('groups can be ticked and unticked', () => {
-  assert.deepEqual(play('other', 'confirm', 'down', 'confirm').picked, [false, false, true])
+  const first: Input[] = ['other', 'down', 'confirm']
+  assert.deepEqual(play(...first, 'down', 'confirm').picked, [false, false, true])
+  assert.deepEqual(play(...first, 'confirm').picked, [true, true, true])
+})
+
+test('the first row ticks or unticks all groups', () => {
+  assert.deepEqual(play('other', 'confirm').picked, [false, false, false])
   assert.deepEqual(play('other', 'confirm', 'confirm').picked, [true, true, true])
+  const some: Input[] = ['other', 'down', 'confirm', 'up']
+  assert.deepEqual(play(...some, 'confirm').picked, [true, true, true])
 })
 
 test('a game needs at least one group', () => {
-  const none: Input[] = ['other', 'confirm', 'down', 'confirm', 'down', 'confirm', 'down']
+  const none: Input[] = ['other', 'confirm', 'up']
   assert.equal(play(...none, 'confirm').screen, 'pick')
   assert.equal(play(...none, 'up', 'confirm', 'down', 'confirm').screen, 'round')
 })
 
 test('the choice of groups is kept for the next game', () => {
-  const game = play('other', 'confirm', 'up', 'confirm', 'right', 'right', 'right', 'confirm')
+  const game = play(
+    ...(['other', 'down', 'confirm', 'up', 'up', 'confirm'] as const),
+    ...(['right', 'right', 'right', 'confirm'] as const),
+  )
   assert.equal(game.screen, 'pick')
   assert.deepEqual(game.picked, [false, true, true])
 })

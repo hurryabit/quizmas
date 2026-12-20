@@ -20,7 +20,7 @@ export interface Game {
   screen: 'start' | 'pick' | 'round' | 'end'
   /** Which groups are ticked. */
   picked: boolean[]
-  /** Focused row while picking groups. The start button comes after the last group. */
+  /** Focused row while picking: 0 is all groups, then each group, then the start button. */
   cursor: number
   /** The rounds in playing order. Empty until the first game starts. */
   order: Slot[]
@@ -90,15 +90,19 @@ function previous(game: Game): Game {
 
 function pick(game: Game, input: Input, deal: (picked: boolean[]) => Slot[]): Game {
   const { picked, cursor } = game
-  const rows = picked.length + 1
+  const rows = picked.length + 2
   switch (input) {
     case 'up':
       return { ...game, cursor: (cursor + rows - 1) % rows }
     case 'down':
       return { ...game, cursor: (cursor + 1) % rows }
     case 'confirm':
-      if (cursor < picked.length) {
-        return { ...game, picked: picked.map((p, i) => (i === cursor ? !p : p)) }
+      if (cursor === 0) {
+        const all = !picked.includes(false)
+        return { ...game, picked: picked.map(() => !all) }
+      }
+      if (cursor <= picked.length) {
+        return { ...game, picked: picked.map((p, i) => (i === cursor - 1 ? !p : p)) }
       }
       return picked.includes(true) ? newGame(game, deal(picked)) : game
     case 'back':
