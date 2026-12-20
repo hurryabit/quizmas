@@ -3,7 +3,8 @@ export type Action = 'confirm' | 'back' | 'up' | 'down' | 'left' | 'right' | 'ho
 /** `other` is any remaining button or key. It only matters on the start screen. */
 export type Input = Action | 'other'
 
-export const HINT_COUNT = 3
+/** Genre, then country and year in either order, then the artist's name. */
+export const HINT_COUNT = 4
 
 /** One round as dealt for this game. */
 export interface Slot {
@@ -92,7 +93,7 @@ export function step(game: Game, input: Input, shuffle: () => Slot[]): Game {
       return answer ? next(game) : show(game, { answer: true })
     case 'back':
       return answer ? show(game, { answer: false }) : previous(game)
-    // All hints are visible next to the answer, so leave them alone then.
+    // The answer includes everything the hints show, so leave them alone then.
     case 'down':
       return answer ? game : show(game, { hints: Math.min(HINT_COUNT, hints + 1) })
     case 'up':

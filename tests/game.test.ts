@@ -48,8 +48,8 @@ test('confirm reveals, then advances', () => {
 test('hints appear one by one without revealing the answer', () => {
   assert.deepEqual(play('other', 'down').shown[0], { hints: 1, answer: false })
   assert.deepEqual(play('other', 'down', 'down').shown[0], { hints: 2, answer: false })
-  const all: Input[] = ['other', 'down', 'down', 'down', 'down']
-  assert.deepEqual(play(...all).shown[0], { hints: 3, answer: false })
+  const all: Input[] = ['other', 'down', 'down', 'down', 'down', 'down']
+  assert.deepEqual(play(...all).shown[0], { hints: 4, answer: false })
 })
 
 test('hints can be removed again, but not while the answer is showing', () => {

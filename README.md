@@ -11,6 +11,9 @@ npm run build    # static site in dist/
 
 Edit the songs in [src/songs.ts](src/songs.ts).
 
+Hints appear in this order: genre, then country and year (shuffled), then the
+artist's name.
+
 | Action | Xbox | Keyboard |
 | --- | --- | --- |
 | Reveal, then next round | A | Enter |

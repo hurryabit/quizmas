@@ -1,5 +1,6 @@
 <script lang="ts">
   import { splitEmojis } from './emojis.ts'
+  import { HINT_COUNT } from './game.ts'
   import type { Round } from './types.ts'
 
   interface Props {
@@ -12,16 +13,28 @@
 
   let { round, yearFirst, hints, answer }: Props = $props()
 
+  const showArtist = $derived(answer || hints >= HINT_COUNT)
   const clues = $derived(
     round.songs
       ? round.songs.map((song, i) => ({
           label: `Song ${i + 1}`,
           emojis: song.emojis,
           answer: song.title,
+          shown: answer,
         }))
       : [
-          { label: 'Artist', emojis: round.artistEmojis, answer: round.artist },
-          { label: 'Song', emojis: round.song.emojis, answer: round.song.title },
+          {
+            label: 'Artist',
+            emojis: round.artistEmojis,
+            answer: round.artist,
+            shown: showArtist,
+          },
+          {
+            label: 'Song',
+            emojis: round.song.emojis,
+            answer: round.song.title,
+            shown: answer,
+          },
         ],
   )
   const years = $derived(
@@ -49,14 +62,14 @@
       <div class="emojis">
         {#each splitEmojis(clue.emojis) as emoji}<span>{emoji}</span>{/each}
       </div>
-      <p class={['answer', { long: clue.answer.length > 32, hidden: !answer }]}>
+      <p class={['answer', { long: clue.answer.length > 32, hidden: !clue.shown }]}>
         {clue.answer}
       </p>
     </section>
   {/each}
 </div>
 {#if round.songs}
-  <p class={['artist', { hidden: !answer }]}>{round.artist}</p>
+  <p class={['artist', { hidden: !showArtist }]}>{round.artist}</p>
 {/if}
 <p class="hints">
   {#each hintTexts as text, i}
