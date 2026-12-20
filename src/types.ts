@@ -8,7 +8,7 @@ interface RoundBase {
   artist: string
   country: string
   genre: string
-  /** From 3 (easy) to 9 (hard). Easier rounds tend to come first. */
+  /** From 1 (easy) to 9 (hard). Easier rounds tend to come first. */
   difficulty: number
 }
 

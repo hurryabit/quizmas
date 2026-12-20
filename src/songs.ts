@@ -8,7 +8,7 @@ import type { Group } from './types.ts'
 //
 // Every `emojis` / `artistEmojis` field takes one or two emojis.
 // The group name, genre, country and year are the extra hints.
-// `difficulty` runs from 3 (easy) to 9 (hard): easier rounds tend to come first.
+// `difficulty` runs from 1 (easy) to 9 (hard): easier rounds tend to come first.
 // Run `npm test` after editing to check the list.
 
 export const groups: Group[] = [

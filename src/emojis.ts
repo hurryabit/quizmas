@@ -26,9 +26,9 @@ function findClueProblems(rounds: Round[]): string[] {
           [round.song.title, round.song.emojis],
         ]
     const difficulty =
-      Number.isInteger(round.difficulty) && round.difficulty >= 3 && round.difficulty <= 9
+      Number.isInteger(round.difficulty) && round.difficulty >= 1 && round.difficulty <= 9
         ? []
-        : [`${round.artist}: difficulty must be a whole number from 3 to 9, is ${round.difficulty}`]
+        : [`${round.artist}: difficulty must be a whole number from 1 to 9, is ${round.difficulty}`]
     return difficulty.concat(
       clues.flatMap(([name, emojis]) => {
         const count = splitEmojis(emojis).length

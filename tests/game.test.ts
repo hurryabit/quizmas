@@ -28,6 +28,9 @@ test('too many or missing emojis are reported', () => {
   const round = { artist: 'A', artistEmojis: '', country: 'C', genre: 'G', difficulty: 10, song }
   assert.equal(findProblems([{ name: 'N', rounds: [round] }]).length, 3)
   assert.equal(findProblems([{ name: 'N', rounds: [] }]).length, 1)
+  const fine = { ...round, artistEmojis: '🎄', song: { ...song, emojis: '🎄' } }
+  assert.deepEqual(findProblems([{ name: 'N', rounds: [{ ...fine, difficulty: 1 }] }]), [])
+  assert.equal(findProblems([{ name: 'N', rounds: [{ ...fine, difficulty: 0 }] }]).length, 1)
 })
 
 test('the deck has every round of the picked groups once', () => {
