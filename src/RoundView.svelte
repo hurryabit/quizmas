@@ -1,0 +1,135 @@
+<script lang="ts">
+  import { splitEmojis } from './emojis.ts'
+  import type { Round } from './types.ts'
+
+  let { round, hints, answer }: { round: Round; hints: boolean; answer: boolean } = $props()
+
+  const clues = $derived(
+    round.songs
+      ? round.songs.map((song, i) => ({
+          label: `Song ${i + 1}`,
+          emojis: song.emojis,
+          answer: song.title,
+        }))
+      : [
+          { label: 'Artist', emojis: round.artistEmojis, answer: round.artist },
+          { label: 'Song', emojis: round.song.emojis, answer: round.song.title },
+        ],
+  )
+  const years = $derived([...new Set((round.songs ?? [round.song]).map((song) => song.year))])
+</script>
+
+<!-- Hidden parts keep their space, so revealing them never moves the clues. -->
+<div class={['clues', { two: round.songs }]}>
+  {#each clues as clue}
+    <section>
+      <h2>{clue.label}</h2>
+      <div class="emojis">
+        {#each splitEmojis(clue.emojis) as emoji}<span>{emoji}</span>{/each}
+      </div>
+      <p class={['answer', { long: clue.answer.length > 32, hidden: !answer }]}>
+        {clue.answer}
+      </p>
+    </section>
+  {/each}
+</div>
+{#if round.songs}
+  <p class={['artist', { hidden: !answer }]}>{round.artist}</p>
+{/if}
+<p class={['hints', { hidden: !hints && !answer }]}>
+  <span>{round.country}</span>
+  <span>{round.genre}</span>
+  <span>{years.join(' & ')}</span>
+</p>
+
+<style>
+  .clues {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3vw;
+    align-items: center;
+  }
+
+  section {
+    text-align: center;
+    min-width: 0;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: min(3.4vw, 6vh);
+    color: var(--gold);
+  }
+
+  .emojis {
+    display: flex;
+    justify-content: center;
+    gap: 1.5vw;
+    font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+    font-size: min(17vw, 31vh);
+    line-height: 1.15;
+  }
+
+  /* Leaves room for the artist line. */
+  .two .emojis {
+    font-size: min(17vw, 26vh);
+  }
+
+  p {
+    margin: 0;
+    transition: opacity 0.25s;
+  }
+
+  .hidden {
+    visibility: hidden;
+    opacity: 0;
+    transition: none;
+  }
+
+  .answer {
+    height: 2.2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: min(4.8vw, 8.5vh);
+    font-weight: 800;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .answer.long {
+    height: 3.3em;
+    font-size: min(3.2vw, 5.67vh);
+  }
+
+  .artist {
+    text-align: center;
+    font-size: min(6vw, 10.5vh);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--gold);
+  }
+
+  .hints {
+    margin-top: 1.5vh;
+    display: flex;
+    justify-content: center;
+    gap: 2vw;
+    font-size: min(3.6vw, 6.4vh);
+    font-weight: 700;
+  }
+
+  .hints span {
+    padding: 0.15em 0.7em;
+    border: 0.08em solid currentColor;
+    border-radius: 2em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    p {
+      transition: none;
+    }
+  }
+</style>

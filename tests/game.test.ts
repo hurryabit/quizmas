@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { findProblems, splitEmojis } from '../src/emojis.ts'
+import { initialGame, shuffledIndices, step, type Input } from '../src/game.ts'
+import { readPads } from '../src/input.ts'
+import { rounds } from '../src/songs.ts'
+
+const play = (...inputs: Input[]) =>
+  inputs.reduce((game, input) => step(game, input, () => [2, 0, 1]), initialGame)
+
+test('the song list is valid', () => {
+  assert.deepEqual(findProblems(rounds), [])
+})
+
+test('composite emojis count as one', () => {
+  assert.equal(splitEmojis('👨‍👩‍👧 ☀️').length, 2)
+  assert.equal(splitEmojis('🇬🇧7️⃣👍🏽').length, 3)
+})
+
+test('too many or missing emojis are reported', () => {
+  const song = { title: 'T', emojis: '🎄🎄🎄', year: 2000 }
+  const round = { artist: 'A', artistEmojis: '', country: 'C', genre: 'G', song }
+  assert.equal(findProblems([round]).length, 2)
+})
+
+test('shuffling keeps every song', () => {
+  assert.deepEqual(
+    shuffledIndices(50).sort((a, b) => a - b),
+    Array.from({ length: 50 }, (_, i) => i),
+  )
+})
+
+test('any input starts the game', () => {
+  assert.equal(play('other').screen, 'round')
+})
+
+test('confirm reveals, then advances', () => {
+  assert.equal(play('other', 'confirm').shown[0].answer, true)
+  const game = play('other', 'confirm', 'confirm')
+  assert.equal(game.position, 1)
+  assert.equal(game.shown[1].answer, false)
+})
+
+test('hints do not reveal the answer', () => {
+  assert.deepEqual(play('other', 'up').shown[0], { hints: true, answer: false })
+})
+
+test('back undoes one step at a time', () => {
+  const back = play('other', 'confirm', 'confirm', 'back')
+  assert.equal(back.position, 0)
+  assert.equal(back.shown[0].answer, true)
+  assert.equal(play('other', 'confirm', 'confirm', 'back', 'back').shown[0].answer, false)
+  assert.equal(play('other', 'back').position, 0)
+})
+
+test('the game ends after the last round, and can go back or restart', () => {
+  const skip: Input[] = ['other', 'right', 'right', 'right']
+  assert.equal(play(...skip).screen, 'end')
+  assert.equal(play(...skip, 'back').screen, 'round')
+  assert.equal(play(...skip, 'back').position, 2)
+  assert.equal(play(...skip, 'confirm').position, 0)
+})
+
+test('the menu resumes or restarts', () => {
+  assert.equal(play('other', 'right', 'down', 'confirm').position, 1)
+  assert.equal(play('other', 'right', 'down', 'down', 'back').position, 1)
+  assert.equal(play('other', 'right', 'down', 'down', 'confirm').position, 0)
+})
+
+const pad = (...pressed: number[]) => [
+  null,
+  { index: 1, buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: pressed.includes(i) })) },
+]
+
+test('holding a button counts once', () => {
+  const held = new Map()
+  assert.deepEqual(readPads(pad(0), held, true), ['confirm'])
+  assert.deepEqual(readPads(pad(0), held, false), [])
+  assert.deepEqual(readPads(pad(), held, false), [])
+  assert.deepEqual(readPads(pad(0, 12), held, false), ['confirm', 'up'])
+})
+
+test('the press that reconnects a controller mid-game is ignored', () => {
+  const held = new Map()
+  readPads(pad(), held, true)
+  readPads([null, null], held, false)
+  assert.deepEqual(readPads(pad(0), held, false), [])
+  assert.deepEqual(readPads(pad(), held, false), [])
+  assert.deepEqual(readPads(pad(0), held, false), ['confirm'])
+})

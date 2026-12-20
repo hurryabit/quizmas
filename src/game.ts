@@ -1,0 +1,104 @@
+export type Action = 'confirm' | 'back' | 'up' | 'down' | 'left' | 'right'
+
+/** `other` is any remaining button or key. It only matters on the start screen. */
+export type Input = Action | 'other'
+
+export const MENU_ITEMS = ['Resume', 'Shuffle and restart'] as const
+
+export interface Game {
+  screen: 'start' | 'round' | 'end'
+  /** Indices into the song list, in playing order. */
+  order: number[]
+  position: number
+  /** What has been shown so far, per position, so going back undoes a step. */
+  shown: { hints: boolean; answer: boolean }[]
+  /** Selected menu item, or null while the menu is closed. */
+  menu: number | null
+}
+
+export const initialGame: Game = {
+  screen: 'start',
+  order: [],
+  position: 0,
+  shown: [],
+  menu: null,
+}
+
+export function shuffledIndices(count: number): number[] {
+  const order = Array.from({ length: count }, (_, i) => i)
+  for (let i = count - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[order[i], order[j]] = [order[j], order[i]]
+  }
+  return order
+}
+
+function newGame(order: number[]): Game {
+  return {
+    screen: 'round',
+    order,
+    position: 0,
+    shown: order.map(() => ({ hints: false, answer: false })),
+    menu: null,
+  }
+}
+
+function show(game: Game, change: Partial<Game['shown'][number]>): Game {
+  return {
+    ...game,
+    shown: game.shown.map((s, i) => (i === game.position ? { ...s, ...change } : s)),
+  }
+}
+
+function next(game: Game): Game {
+  return game.position + 1 < game.order.length
+    ? { ...game, position: game.position + 1 }
+    : { ...game, screen: 'end' }
+}
+
+function previous(game: Game): Game {
+  return { ...game, position: Math.max(0, game.position - 1) }
+}
+
+export function step(game: Game, input: Input, shuffle: () => number[]): Game {
+  if (game.screen === 'start') return newGame(shuffle())
+
+  if (game.screen === 'end') {
+    if (input === 'confirm') return newGame(shuffle())
+    if (input === 'back' || input === 'left') return { ...game, screen: 'round' }
+    return game
+  }
+
+  if (game.menu !== null) {
+    switch (input) {
+      case 'up':
+        return { ...game, menu: Math.max(0, game.menu - 1) }
+      case 'down':
+        return { ...game, menu: Math.min(MENU_ITEMS.length - 1, game.menu + 1) }
+      case 'confirm':
+        return game.menu === 0 ? { ...game, menu: null } : newGame(shuffle())
+      case 'back':
+        return { ...game, menu: null }
+      default:
+        return game
+    }
+  }
+
+  const { answer } = game.shown[game.position]
+  switch (input) {
+    case 'confirm':
+      return answer ? next(game) : show(game, { answer: true })
+    case 'back':
+      return answer ? show(game, { answer: false }) : previous(game)
+    case 'up':
+      return show(game, { hints: true })
+    case 'down':
+      return { ...game, menu: 0 }
+    case 'left':
+      return previous(game)
+    case 'right':
+      return next(game)
+    default:
+      return game
+  }
+}

@@ -1,0 +1,25 @@
+export interface Song {
+  title: string
+  emojis: string
+  year: number
+}
+
+interface RoundBase {
+  artist: string
+  country: string
+  genre: string
+}
+
+export interface ArtistAndSongRound extends RoundBase {
+  artistEmojis: string
+  song: Song
+  songs?: never
+}
+
+export interface TwoSongsRound extends RoundBase {
+  songs: [Song, Song]
+  artistEmojis?: never
+  song?: never
+}
+
+export type Round = ArtistAndSongRound | TwoSongsRound
