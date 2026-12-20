@@ -60,6 +60,15 @@ test('the first row ticks or unticks all groups', () => {
   assert.deepEqual(play(...some, 'confirm').picked, [true, true, true])
 })
 
+test('right jumps to the start button, and left goes back', () => {
+  const jump: Input[] = ['other', 'down', 'down', 'right']
+  assert.equal(play(...jump).cursor, 4)
+  assert.equal(play(...jump, 'right', 'left').cursor, 2)
+  assert.equal(play(...jump, 'left', 'left').cursor, 2)
+  assert.equal(play(...jump, 'confirm').screen, 'round')
+  assert.equal(play('other', 'up', 'left').cursor, 0)
+})
+
 test('a game needs at least one group', () => {
   const none: Input[] = ['other', 'confirm', 'up']
   assert.equal(play(...none, 'confirm').screen, 'pick')

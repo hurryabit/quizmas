@@ -6,9 +6,11 @@
     picked: boolean[]
     /** The focused row: 0 is all groups, then each group, then the start button. */
     cursor: number
+    /** The row that was focused before the start button. */
+    returnTo: number
   }
 
-  let { groups, picked, cursor }: Props = $props()
+  let { groups, picked, cursor, returnTo }: Props = $props()
 
   /** How many rows fit on screen at a comfortable size. Longer lists scroll. */
   const MAX_VISIBLE = 7
@@ -27,8 +29,10 @@
   ])
   const visible = $derived(Math.min(rows.length, MAX_VISIBLE))
   const lastTop = $derived(rows.length - visible)
-  /** The first visible row. Keeps the focused row in the middle where possible. */
-  const top = $derived(Math.max(0, Math.min(lastTop, cursor - Math.floor(visible / 2))))
+  /** The row to keep in view. The list stays put while the start button is focused. */
+  const current = $derived(cursor === rows.length ? returnTo : cursor)
+  /** The first visible row. Keeps the current row in the middle where possible. */
+  const top = $derived(Math.max(0, Math.min(lastTop, current - Math.floor(visible / 2))))
 
   const total = $derived(
     groups.reduce((sum, group, i) => sum + (picked[i] ? group.rounds.length : 0), 0),

@@ -22,6 +22,8 @@ export interface Game {
   picked: boolean[]
   /** Focused row while picking: 0 is all groups, then each group, then the start button. */
   cursor: number
+  /** The row that was focused before the start button. */
+  returnTo: number
   /** The rounds in playing order. Empty until the first game starts. */
   order: Slot[]
   position: number
@@ -34,6 +36,7 @@ export function initialGame(groupCount: number): Game {
     screen: 'start',
     picked: Array.from({ length: groupCount }, () => true),
     cursor: 0,
+    returnTo: 0,
     order: [],
     position: 0,
     shown: [],
@@ -89,13 +92,23 @@ function previous(game: Game): Game {
 }
 
 function pick(game: Game, input: Input, deal: (picked: boolean[]) => Slot[]): Game {
-  const { picked, cursor } = game
-  const rows = picked.length + 2
+  const { picked, cursor, returnTo } = game
+  const start = picked.length + 1
+  const rows = start + 1
+  const focus = (row: number) => ({
+    ...game,
+    cursor: row,
+    returnTo: row === start ? cursor : returnTo,
+  })
   switch (input) {
     case 'up':
-      return { ...game, cursor: (cursor + rows - 1) % rows }
+      return focus((cursor + rows - 1) % rows)
     case 'down':
-      return { ...game, cursor: (cursor + 1) % rows }
+      return focus((cursor + 1) % rows)
+    case 'right':
+      return cursor === start ? game : focus(start)
+    case 'left':
+      return cursor === start ? focus(returnTo) : game
     case 'confirm':
       if (cursor === 0) {
         const all = !picked.includes(false)

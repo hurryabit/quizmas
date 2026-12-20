@@ -71,11 +71,12 @@
 {:else if game.screen === 'pick'}
   <main class="center pick">
     <h2>Pick your groups</h2>
-    <Picker {groups} picked={game.picked} cursor={game.cursor} />
+    <Picker {groups} picked={game.picked} cursor={game.cursor} returnTo={game.returnTo} />
     <Controls
       controls={[
         { key: '↓ ↑', action: 'Move' },
         { key: labels.confirm, action: 'Tick or start' },
+        { key: '→', action: 'Go to start' },
         { key: labels.back, action: 'Back' },
       ]}
     />
