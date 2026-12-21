@@ -43,7 +43,6 @@
     [...new Set((round.songs ?? [round.song]).map((song) => song.year))].join(' & '),
   )
   const hintTexts = $derived([
-    group,
     round.genre,
     ...(yearFirst ? [years, round.country] : [round.country, years]),
   ])
@@ -82,6 +81,8 @@
   {#each hintTexts as text, i}
     <span class={{ hidden: i >= hints && !answer }}>{text}</span>
   {/each}
+  <!-- Not a hint: shows where the round came from once it is solved. -->
+  <span class={['group', { hidden: !answer }]}>{group}</span>
 </p>
 
 <style>
@@ -187,6 +188,10 @@
     padding: 0.15em 0.7em;
     border: 0.08em solid currentColor;
     border-radius: 2em;
+  }
+
+  .hints .group {
+    color: var(--gold);
   }
 
   .hints .hidden {

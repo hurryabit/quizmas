@@ -111,8 +111,8 @@ test('hints appear one by one without revealing the answer', () => {
   assert.deepEqual(play(...start, 'down').shown[0], { hints: 1, answer: false })
   assert.deepEqual(play(...start, 'down', 'down').shown[0], { hints: 2, answer: false })
   const all: Input[] = [...start, 'down', 'down', 'down', 'down', 'down', 'down']
-  assert.deepEqual(play(...all).shown[0], { hints: 5, answer: false })
-  assert.deepEqual(play(...all, 'up', 'up').shown[0], { hints: 3, answer: false })
+  assert.deepEqual(play(...all).shown[0], { hints: 4, answer: false })
+  assert.deepEqual(play(...all, 'up', 'up').shown[0], { hints: 2, answer: false })
 })
 
 test('hints can be removed again, but not while the answer is showing', () => {

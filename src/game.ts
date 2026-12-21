@@ -3,8 +3,8 @@ export type Action = 'confirm' | 'back' | 'up' | 'down' | 'left' | 'right' | 'ho
 /** `other` is any remaining button or key. It only matters on the start screen. */
 export type Input = Action | 'other'
 
-/** Group, genre, country and year in either order, then the artist's name. */
-export const HINT_COUNT = 5
+/** Genre, country and year in either order, then the artist's name. */
+export const HINT_COUNT = 4
 
 /** One round as dealt for this game. */
 export interface Slot {
