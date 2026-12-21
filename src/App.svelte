@@ -13,6 +13,7 @@
   } from './input.ts'
   import Picker from './Picker.svelte'
   import RoundView from './RoundView.svelte'
+  import TitleRound from './TitleRound.svelte'
   import TouchButtons from './TouchButtons.svelte'
   import { groups as allGroups, songFile } from './songs.ts'
   import { readUnlocks, visibleGroups } from './unlock.ts'
@@ -69,7 +70,7 @@
 {#if game.screen === 'start'}
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
   <main class="center" onclick={() => isPaused(game) || apply('other')}>
-    <h1>Quizmas</h1>
+    <TitleRound />
     {#if problems.length > 0}
       <ul class="problems">
         {#each problems as problem}<li>{problem}</li>{/each}
