@@ -6008,7 +6008,7 @@
         },
         {
           "artist": "Toto Cutugno",
-          "difficulty": 3,
+          "difficulty": 6,
           "hints": [
             "IT",
             "Pop",
@@ -6057,7 +6057,7 @@
             },
             {
               "title": "L’anno che verrà",
-              "emojis": "📅🔜"
+              "emojis": "🗓️🔜"
             }
           ]
         },
