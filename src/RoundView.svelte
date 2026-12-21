@@ -1,5 +1,6 @@
 <script lang="ts">
   import { splitEmojis } from './emojis.ts'
+  import { fitText, rowSize, textSize } from './fit.ts'
   import type { Round } from './types.ts'
 
   interface Props {
@@ -14,26 +15,6 @@
   let { group, round, hints, answer }: Props = $props()
 
   const showArtist = $derived(answer || hints > round.hints.length)
-
-  let row: HTMLElement
-  /** Shrinks the hints so that they fit on one line. */
-  let fit = $state(1)
-  $effect(() => {
-    const measure = () => {
-      // Hidden pills keep their space, so this stays the same for the whole round.
-      const current = row.style.getPropertyValue('--fit')
-      row.style.setProperty('--fit', '1')
-      const pills = [...row.children] as HTMLElement[]
-      const gaps = parseFloat(getComputedStyle(row).columnGap) * (pills.length - 1)
-      const width = pills.reduce((sum, pill) => sum + pill.offsetWidth, 0)
-      row.style.setProperty('--fit', current)
-      // offsetWidth rounds, so allow a pixel per pill.
-      fit = Math.min(1, (row.clientWidth - gaps - pills.length) / width)
-    }
-    const observer = new ResizeObserver(measure)
-    observer.observe(row)
-    return () => observer.disconnect()
-  })
   const clues = $derived(
     round.songs
       ? round.songs.map((song) => ({
@@ -79,16 +60,21 @@
       <div class="emojis">
         {#each splitEmojis(clue.emojis) as emoji}<span>{emoji}</span>{/each}
       </div>
-      <p class={['answer', { long: clue.answer.length > 32, hidden: !clue.shown }]}>
-        {clue.answer}
+      <p
+        class={['answer', { long: clue.answer.length > 32, hidden: !clue.shown }]}
+        {@attach fitText(textSize)}
+      >
+        <!-- Only the text shrinks, so that the clues stay lined up. -->
+        <span class="fit">{clue.answer}</span>
       </p>
     </section>
   {/each}
 </div>
 {#if round.songs}
-  <p class={['artist', { hidden: !showArtist }]}>{round.artist}</p>
+  <p class={['artist', { hidden: !showArtist }]} {@attach fitText(textSize)}>{round.artist}</p>
 {/if}
-<p class="hints" bind:this={row} style:--fit={fit}>
+<!-- Shrinks rather than wraps, so that the hints always take one line. -->
+<p class="hints" {@attach fitText(rowSize)}>
   {#each round.hints as text, i}
     <span class={{ hidden: i >= hints && !answer }}>{text}</span>
   {/each}
@@ -174,11 +160,17 @@
     font-size: min(3.2vw, calc(5.67vh * var(--scale, 1)));
   }
 
+  .fit {
+    font-size: calc(1em * var(--fit, 1));
+  }
+
   .artist {
     text-align: center;
-    font-size: min(6vw, calc(10.5vh * var(--scale, 1)));
+    font-size: calc(min(6vw, calc(10.5vh * var(--scale, 1))) * var(--fit, 1));
     font-weight: 800;
     line-height: 1.15;
+    /* The clues need the room, so a long name shrinks instead. */
+    white-space: nowrap;
   }
 
   .hints {
@@ -186,7 +178,7 @@
     display: flex;
     justify-content: center;
     gap: 1.5vw;
-    font-size: calc(min(2.7vw, calc(4.8vh * var(--scale, 1))) * var(--fit));
+    font-size: calc(min(2.7vw, calc(4.8vh * var(--scale, 1))) * var(--fit, 1));
     font-weight: 700;
     white-space: nowrap;
   }
