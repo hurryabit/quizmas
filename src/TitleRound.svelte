@@ -47,27 +47,27 @@
     justify-content: center;
     gap: 1vw;
     font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
-    font-size: min(7vw, 12vh);
+    font-size: min(6vw, 10vh);
     line-height: 1.15;
   }
 
   /* Level with the emojis, as in a round. */
   .sign {
-    font-size: min(2.8vw, 4.8vh);
-    line-height: calc(min(7vw, 12vh) * 1.15);
+    font-size: min(2.4vw, 4vh);
+    line-height: calc(min(6vw, 10vh) * 1.15);
     font-weight: 800;
     color: var(--gold);
   }
 
   .answer {
     margin: 0;
-    font-size: min(2.6vw, 4.6vh);
+    font-size: min(2.2vw, 3.8vh);
     font-weight: 800;
   }
 
   h1 {
     margin: 0;
-    font-size: min(10.5vw, 18vh);
+    font-size: min(13vw, 22vh);
     line-height: 1;
     letter-spacing: -0.03em;
     color: var(--gold);
