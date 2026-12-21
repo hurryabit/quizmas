@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Full bleed: the home screen rounds the corners itself. -->
+  <rect width="512" height="512" fill="#06291f" />
+  <rect x="234" y="380" width="44" height="64" rx="6" fill="#8a5a2b" />
+  <path d="M256 196 L392 400 H120 Z" fill="#1f8a4c" />
+  <path d="M256 150 L366 316 H146 Z" fill="#26a35a" />
+  <path d="M256 104 L336 232 H176 Z" fill="#2fbf6a" />
+  <circle cx="214" cy="290" r="13" fill="#ff5a4f" />
+  <circle cx="300" cy="270" r="13" fill="#5fd3ff" />
+  <circle cx="256" cy="352" r="13" fill="#ffd166" />
+  <circle cx="330" cy="372" r="13" fill="#ff5a4f" />
+  <circle cx="182" cy="374" r="13" fill="#5fd3ff" />
+  <circle cx="256" cy="210" r="11" fill="#ff5a4f" />
+  <path
+    d="M256 52 l14.1 28.6 31.5 4.6 -22.8 22.2 5.4 31.4 -28.2 -14.8 -28.2 14.8 5.4 -31.4 -22.8 -22.2 31.5 -4.6 Z"
+    fill="#ffd166"
+  />
+</svg>

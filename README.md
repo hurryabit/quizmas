@@ -33,6 +33,10 @@ detect it.
 On a tablet, tap the screen to start: buttons appear at the bottom of each round,
 and groups are picked by tapping them. A key or controller press switches back.
 
+After one visit the game also works offline. On an iPad, use Share → Add to Home
+Screen to open it full-screen like an app. A new version is picked up on the next
+visit with a connection, and shows after the next reload.
+
 ## License
 
 [MIT](LICENSE). Song titles and artist names belong to their respective owners.
