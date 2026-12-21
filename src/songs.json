@@ -2,6 +2,266 @@
   "$schema": "./songs.schema.json",
   "groups": [
     {
+      "name": "Christmas with Claude",
+      "rounds": [
+        {
+          "artist": "Bing Crosby",
+          "artistEmojis": "🎩🏌️",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "Pop",
+            "1942",
+            "USA"
+          ],
+          "song": {
+            "title": "White Christmas",
+            "emojis": "⬜🎄"
+          }
+        },
+        {
+          "artist": "Elvis Presley",
+          "artistEmojis": "🕺👑",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "R’n’R",
+            "1957",
+            "USA"
+          ],
+          "song": {
+            "title": "Blue Christmas",
+            "emojis": "🔵🎄"
+          }
+        },
+        {
+          "artist": "Brenda Lee",
+          "artistEmojis": "🧨👧",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "R’n’R",
+            "1958",
+            "USA"
+          ],
+          "song": {
+            "title": "Rockin’ Around the Christmas Tree",
+            "emojis": "🎸🎄"
+          }
+        },
+        {
+          "artist": "Dean Martin",
+          "artistEmojis": "🍸🇮🇹",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "Jazz / Pop",
+            "1959",
+            "USA"
+          ],
+          "song": {
+            "title": "Let It Snow! Let It Snow! Let It Snow!",
+            "emojis": "❄️🔁"
+          }
+        },
+        {
+          "artist": "Stevie Wonder",
+          "artistEmojis": "🕶️🎹",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "Soul",
+            "1967",
+            "USA"
+          ],
+          "song": {
+            "title": "Someday at Christmas",
+            "emojis": "🤞🎄"
+          }
+        },
+        {
+          "artist": "John Lennon",
+          "artistEmojis": "👓☮️",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "Rock",
+            "1971",
+            "UK"
+          ],
+          "song": {
+            "title": "Happy Xmas (War Is Over)",
+            "emojis": "🕊️🎄"
+          }
+        },
+        {
+          "artist": "Slade",
+          "artistEmojis": "🎩🪞",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "Rock",
+            "1973",
+            "UK"
+          ],
+          "song": {
+            "title": "Merry Xmas Everybody",
+            "emojis": "🎅👥"
+          }
+        },
+        {
+          "artist": "Wizzard",
+          "artistEmojis": "🧙🎶",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "Rock",
+            "1973",
+            "UK"
+          ],
+          "song": {
+            "title": "I Wish It Could Be Christmas Everyday",
+            "emojis": "📅🎄"
+          }
+        },
+        {
+          "artist": "Greg Lake",
+          "artistEmojis": "3️⃣🎹",
+          "difficulty": 7,
+          "hints": [
+            "EN",
+            "Prog Rock",
+            "1975",
+            "UK"
+          ],
+          "song": {
+            "title": "I Believe in Father Christmas",
+            "emojis": "🙏🎅"
+          }
+        },
+        {
+          "artist": "Boney M.",
+          "artistEmojis": "🪩🌴",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "Disco",
+            "1978",
+            "Germany"
+          ],
+          "song": {
+            "title": "Mary’s Boy Child / Oh My Lord",
+            "emojis": "👩👶"
+          }
+        },
+        {
+          "artist": "Wham!",
+          "artistEmojis": "💥👬",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "Pop",
+            "1984",
+            "UK"
+          ],
+          "song": {
+            "title": "Last Christmas",
+            "emojis": "🔚🎄"
+          }
+        },
+        {
+          "artist": "Band Aid",
+          "artistEmojis": "🩹🎵",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "Pop",
+            "1984",
+            "UK"
+          ],
+          "song": {
+            "title": "Do They Know It’s Christmas?",
+            "emojis": "❓🌍"
+          }
+        },
+        {
+          "artist": "Chris Rea",
+          "artistEmojis": "🛣️😈",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "Rock",
+            "1986",
+            "UK"
+          ],
+          "song": {
+            "title": "Driving Home for Christmas",
+            "emojis": "🚗🏠"
+          }
+        },
+        {
+          "artist": "The Pogues & Kirsty MacColl",
+          "artistEmojis": "🍀🍺",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "Folk / Punk",
+            "1987",
+            "UK"
+          ],
+          "song": {
+            "title": "Fairytale of New York",
+            "emojis": "🧚🗽"
+          }
+        },
+        {
+          "artist": "Mariah Carey",
+          "artistEmojis": "🦋🎤",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "Pop / R&B",
+            "1994",
+            "USA"
+          ],
+          "song": {
+            "title": "All I Want for Christmas Is You",
+            "emojis": "🎁🫵"
+          }
+        },
+        {
+          "artist": "Michael Bublé",
+          "artistEmojis": "🇨🇦🕴️",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "Jazz / Pop",
+            "2011",
+            "Canada"
+          ],
+          "song": {
+            "title": "It’s Beginning to Look a Lot Like Christmas",
+            "emojis": "👀🎄"
+          }
+        },
+        {
+          "artist": "Frank Sinatra",
+          "artistEmojis": "🔵👁️",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "Jazz / Pop",
+            "1957",
+            "USA"
+          ],
+          "song": {
+            "title": "Have Yourself a Merry Little Christmas",
+            "emojis": "🤏🎄"
+          }
+        }
+      ]
+    },
+    {
       "name": "Soul of Rock’n’Roll",
       "rounds": [
         {
