@@ -30,7 +30,7 @@
           "items": { "$ref": "#/definitions/round" }
         },
         "unlock": {
-          "description": "Hides the group unless the link names this word, like `?robert`. It keeps the group out of other games, but anyone can still find it in the code. Lower-case letters, digits and dashes.",
+          "description": "Hides the group unless the link names this word, like `?unlock=robert`. It keeps the group out of other games, but anyone can still find it in the code. Lower-case letters, digits and dashes.",
           "type": "string",
           "pattern": "^[a-z0-9-]+$"
         }

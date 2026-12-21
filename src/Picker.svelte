@@ -29,11 +29,14 @@
       name: 'All groups',
       mark: picked.includes(false) ? (picked.includes(true) ? '–' : '') : '✓',
       count: groups.reduce((sum, group) => sum + group.rounds.length, 0),
+      unlock: undefined,
     },
     ...groups.map((group, i) => ({
       name: group.name,
       mark: picked[i] ? '✓' : '',
       count: group.rounds.length,
+      // Development shows hidden groups too, so mark them.
+      unlock: import.meta.env.DEV ? group.unlock : undefined,
     })),
   ])
   const visible = $derived(Math.min(rows.length, MAX_VISIBLE))
@@ -68,11 +71,13 @@
     onscroll={() => (scrolled = Math.round(viewport.scrollTop / rowHeight()))}
   >
     <div class="list">
-      {#each rows as { name, mark, count }, i}
+      {#each rows as { name, mark, count, unlock }, i}
         <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
         <div class={['row', { focused: !touch && i === cursor }]} onclick={() => ontap(i)}>
           <span class="box">{mark}</span>
-          <span class="name">{name}</span>
+          <span class="name"
+            >{name}{#if unlock}<span class="unlock">?unlock={unlock}</span>{/if}</span
+          >
           <span>{count}</span>
         </div>
       {/each}
@@ -178,6 +183,12 @@
   .name {
     flex: 1;
     padding-right: 1em;
+  }
+
+  .unlock {
+    margin-left: 0.6em;
+    font-size: 0.6em;
+    opacity: 0.6;
   }
 
   .box {

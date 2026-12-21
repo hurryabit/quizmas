@@ -14,22 +14,34 @@ function memory(initial?: string) {
   }
 }
 
-test('words in the link unlock groups, and are remembered', () => {
+test('?unlock=word unlocks groups, and is remembered', () => {
   const store = memory()
-  assert.deepEqual(unlockedWords('?robert', store), new Set(['robert']))
+  assert.deepEqual(unlockedWords('?unlock=robert', store), new Set(['robert']))
   assert.deepEqual(unlockedWords('', store), new Set(['robert']), 'still unlocked without the link')
-  assert.deepEqual(unlockedWords('?anna', store), new Set(['robert', 'anna']))
+  assert.deepEqual(unlockedWords('?unlock=anna', store), new Set(['robert', 'anna']))
 })
 
-test('nothing is unlocked by default', () => {
+test('several words can be unlocked at once', () => {
+  assert.deepEqual(unlockedWords('?unlock=robert&unlock=anna', memory()), new Set(['robert', 'anna']))
+})
+
+test('nothing is unlocked by default, and other parts of the link are ignored', () => {
   assert.deepEqual(unlockedWords('', memory()), new Set())
   assert.deepEqual(unlockedWords('', undefined), new Set())
+  assert.deepEqual(unlockedWords('?robert&fbclid=abc&unlock=', memory()), new Set())
 })
 
-test('?lock forgets every unlocked word', () => {
-  const store = memory('["robert"]')
+test('?lock forgets every unlocked word, before unlocking new ones', () => {
+  const store = memory('["robert", "anna"]')
   assert.deepEqual(unlockedWords('?lock', store), new Set())
   assert.deepEqual(unlockedWords('', store), new Set())
+  const again = memory('["robert", "anna"]')
+  assert.deepEqual(unlockedWords('?lock&unlock=robert', again), new Set(['robert']))
+  assert.deepEqual(unlockedWords('', again), new Set(['robert']))
+})
+
+test('a group may use lock as its word', () => {
+  assert.deepEqual(unlockedWords('?unlock=lock', memory()), new Set(['lock']))
 })
 
 test('without storage, only the link counts', () => {
@@ -40,8 +52,8 @@ test('without storage, only the link counts', () => {
     setItem: () => {},
     removeItem: () => {},
   }
-  assert.deepEqual(unlockedWords('?robert', broken), new Set(['robert']))
-  assert.deepEqual(unlockedWords('?robert', undefined), new Set(['robert']))
+  assert.deepEqual(unlockedWords('?unlock=robert', broken), new Set(['robert']))
+  assert.deepEqual(unlockedWords('?unlock=robert', undefined), new Set(['robert']))
   assert.deepEqual(unlockedWords('', memory('not json')), new Set())
 })
 

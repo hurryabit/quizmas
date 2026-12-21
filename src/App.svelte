@@ -17,8 +17,11 @@
   import { groups as allGroups, songFile } from './songs.ts'
   import { readUnlocks, visibleGroups } from './unlock.ts'
 
-  /** Groups marked with `unlock` only appear when the link names them, like `?robert`. */
-  const groups = visibleGroups(allGroups, readUnlocks())
+  /**
+   * Groups marked with `unlock` only appear when the link names them, like
+   * `?unlock=robert`. In development they all appear, to check them.
+   */
+  const groups = import.meta.env.DEV ? allGroups : visibleGroups(allGroups, readUnlocks())
 
   const rounds = groups.map((group) => group.rounds)
 
