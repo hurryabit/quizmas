@@ -6,7 +6,11 @@ import { DIFFICULTY_SPREAD, deal, initialGame, step, tapRow, type Input } from '
 import { readPads } from '../src/input.ts'
 import { groups } from '../src/songs.ts'
 
-const slots = [2, 0, 1].map((round) => ({ group: 0, round, yearFirst: false }))
+/** Two rounds with three hints each, then the artist, and one with only the artist. */
+const slots = [2, 0, 1].map((round, i) => ({ group: 0, round, hints: i < 2 ? 4 : 1 }))
+
+/** Rounds with these difficulties and no hints, for dealing. */
+const rounds = (...difficulties: number[]) => difficulties.map((difficulty) => ({ difficulty, hints: [] }))
 
 /** Opens the picker with all groups ticked, wraps up to the start button and presses it. */
 const start: Input[] = ['other', 'up', 'confirm']
@@ -24,8 +28,8 @@ test('composite emojis count as one', () => {
 })
 
 test('too many or missing emojis are reported', () => {
-  const song = { title: 'T', emojis: '🎄🎄🎄', year: 2000 }
-  const round = { artist: 'A', artistEmojis: '', country: 'C', genre: 'G', difficulty: 10, song }
+  const song = { title: 'T', emojis: '🎄🎄🎄' }
+  const round = { artist: 'A', artistEmojis: '', difficulty: 10, hints: ['EN'], song }
   assert.equal(findProblems([{ name: 'N', rounds: [round] }]).length, 3)
   assert.equal(findProblems([{ name: 'N', rounds: [] }]).length, 1)
   const fine = { ...round, artistEmojis: '🎄', song: { ...song, emojis: '🎄' } }
@@ -33,8 +37,18 @@ test('too many or missing emojis are reported', () => {
   assert.equal(findProblems([{ name: 'N', rounds: [{ ...fine, difficulty: 0 }] }]).length, 1)
 })
 
+test('at most five hints are allowed, and none may be empty', () => {
+  const song = { title: 'T', emojis: '🎄' }
+  const round = { artist: 'A', artistEmojis: '🎄', difficulty: 5, song }
+  const check = (hints: string[]) => findProblems([{ name: 'N', rounds: [{ ...round, hints }] }])
+  assert.deepEqual(check([]), [])
+  assert.deepEqual(check(['1', '2', '3', '4', '5']), [])
+  assert.equal(check(['1', '2', '3', '4', '5', '6']).length, 1)
+  assert.equal(check(['EN', ' ']).length, 1)
+})
+
 test('the deck has every round of the picked groups once', () => {
-  const deck = deal([[3, 9], [3, 4, 5, 6, 7], [5, 5, 5]], [true, false, true])
+  const deck = deal([rounds(3, 9), rounds(3, 4, 5, 6, 7), rounds(5, 5, 5)], [true, false, true])
   assert.deepEqual(deck.map((slot) => `${slot.group}:${slot.round}`).sort(), [
     '0:0',
     '0:1',
@@ -47,7 +61,7 @@ test('the deck has every round of the picked groups once', () => {
 test('easier rounds come earlier, give or take the spread', () => {
   const levels = [3, 4, 5, 6, 7, 8, 9]
   for (let run = 0; run < 20; run++) {
-    const deck = deal([levels.flatMap((level) => [level, level, level])], [true])
+    const deck = deal([rounds(...levels.flatMap((level) => [level, level, level]))], [true])
     const seen = deck.map((slot) => levels[Math.floor(slot.round / 3)])
     for (let i = 0; i < seen.length; i++) {
       for (let j = i + 1; j < seen.length; j++) {
@@ -125,6 +139,13 @@ test('hints appear one by one without revealing the answer', () => {
   const all: Input[] = [...start, 'down', 'down', 'down', 'down', 'down', 'down']
   assert.deepEqual(play(...all).shown[0], { hints: 4, answer: false })
   assert.deepEqual(play(...all, 'up', 'up').shown[0], { hints: 2, answer: false })
+})
+
+test('each round has its own number of hints', () => {
+  const last: Input[] = [...start, 'right', 'right']
+  assert.equal(play(...last, 'down', 'down').shown[2].hints, 1)
+  const deck = deal([[{ difficulty: 5, hints: ['EN', 'Pop'] }]], [true])
+  assert.equal(deck[0].hints, 3)
 })
 
 test('hints can be removed again, but not while the answer is showing', () => {

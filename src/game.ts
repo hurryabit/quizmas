@@ -1,10 +1,12 @@
+import type { Round } from './types.ts'
+
 export type Action = 'confirm' | 'back' | 'up' | 'down' | 'left' | 'right' | 'home'
 
 /** `other` is any remaining button or key. It only matters on the start screen. */
 export type Input = Action | 'other'
 
-/** Genre, country and year in either order, then the artist's name. */
-export const HINT_COUNT = 4
+/** How many hints a round may have, not counting the artist's name after them. */
+export const MAX_HINTS = 5
 
 /** One round as dealt for this game. */
 export interface Slot {
@@ -12,8 +14,8 @@ export interface Slot {
   group: number
   /** Index into the rounds of that group. */
   round: number
-  /** Whether the year hint comes before the country hint. */
-  yearFirst: boolean
+  /** How many hints the round has, counting the artist's name after them. */
+  hints: number
 }
 
 export interface Game {
@@ -56,14 +58,17 @@ export const DIFFICULTY_SPREAD = 3
 
 /**
  * Deals the rounds of all picked groups into one deck, roughly from easy to hard.
- * `difficulties` holds the difficulty of every round, per group.
+ * `groups` holds the rounds of every group.
  */
-export function deal(difficulties: number[][], picked: boolean[]): Slot[] {
-  return difficulties
+export function deal(
+  groups: Pick<Round, 'difficulty' | 'hints'>[][],
+  picked: boolean[],
+): Slot[] {
+  return groups
     .flatMap((rounds, group) =>
       picked[group]
-        ? rounds.map((difficulty, round) => ({
-            slot: { group, round, yearFirst: Math.random() < 0.5 },
+        ? rounds.map(({ difficulty, hints }, round) => ({
+            slot: { group, round, hints: hints.length + 1 },
             key: difficulty + Math.random() * DIFFICULTY_SPREAD,
           }))
         : [],
@@ -160,6 +165,7 @@ export function step(game: Game, input: Input, deal: (picked: boolean[]) => Slot
   }
 
   const { hints, answer } = game.shown[game.position]
+  const hintCount = game.order[game.position].hints
   switch (input) {
     case 'confirm':
       return answer ? next(game) : show(game, { answer: true })
@@ -167,7 +173,7 @@ export function step(game: Game, input: Input, deal: (picked: boolean[]) => Slot
       return answer ? show(game, { answer: false }) : previous(game)
     // The answer includes everything the hints show, so leave them alone then.
     case 'down':
-      return answer ? game : show(game, { hints: Math.min(HINT_COUNT, hints + 1) })
+      return answer ? game : show(game, { hints: Math.min(hintCount, hints + 1) })
     case 'up':
       return answer ? game : show(game, { hints: Math.max(0, hints - 1) })
     case 'left':

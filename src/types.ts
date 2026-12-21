@@ -1,15 +1,14 @@
 export interface Song {
   title: string
   emojis: string
-  year: number
 }
 
 interface RoundBase {
   artist: string
-  country: string
-  genre: string
   /** From 1 (easy) to 9 (hard). Easier rounds tend to come first. */
   difficulty: number
+  /** Up to 5 hints, shown one by one in this order. The artist's name comes after them. */
+  hints: string[]
 }
 
 export interface ArtistAndSongRound extends RoundBase {

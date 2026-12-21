@@ -2,7 +2,7 @@
   import Controls from './Controls.svelte'
   import { LABELS, type Device } from './devices.ts'
   import { findProblems } from './emojis.ts'
-  import { deal, HINT_COUNT, initialGame, isPaused, step, tapRow, type Input } from './game.ts'
+  import { deal, initialGame, isPaused, step, tapRow, type Input } from './game.ts'
   import {
     enterFullscreen,
     keepScreenAwake,
@@ -15,7 +15,7 @@
   import TouchButtons from './TouchButtons.svelte'
   import { groups } from './songs.ts'
 
-  const difficulties = groups.map((group) => group.rounds.map((round) => round.difficulty))
+  const rounds = groups.map((group) => group.rounds)
 
   let game = $state.raw(initialGame(groups.length))
   /** The device used last, which decides the labels on screen. */
@@ -31,7 +31,7 @@
 
   const problems = import.meta.env.DEV ? findProblems(groups) : []
 
-  const dealPicked = (picked: boolean[]) => deal(difficulties, picked)
+  const dealPicked = (picked: boolean[]) => deal(rounds, picked)
   /** Moves the game on, and goes fullscreen when play starts or resumes. */
   function update(next: typeof game) {
     const playing = next.screen === 'round' && game.screen !== 'round'
@@ -138,7 +138,6 @@
       <RoundView
         group={groups[slot.group].name}
         round={groups[slot.group].rounds[slot.round]}
-        yearFirst={slot.yearFirst}
         hints={shown.hints}
         answer={shown.answer}
       />
@@ -154,7 +153,7 @@
             shown.answer
               ? { label: 'Hide', input: 'back', labels: ['Hint −'] }
               : { label: 'Hint −', input: 'up', disabled: shown.hints === 0, labels: ['Hide'] },
-            { label: 'Hint +', input: 'down', disabled: shown.answer || shown.hints >= HINT_COUNT },
+            { label: 'Hint +', input: 'down', disabled: shown.answer || shown.hints >= slot.hints },
             {
               label: shown.answer ? 'Next' : 'Reveal',
               input: 'confirm',

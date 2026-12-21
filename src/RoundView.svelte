@@ -1,21 +1,39 @@
 <script lang="ts">
   import { splitEmojis } from './emojis.ts'
-  import { HINT_COUNT } from './game.ts'
   import type { Round } from './types.ts'
 
   interface Props {
     /** Name of the group that the round belongs to. */
     group: string
     round: Round
-    yearFirst: boolean
-    /** How many hints to show. */
+    /** How many hints to show, counting the artist's name after the round's hints. */
     hints: number
     answer: boolean
   }
 
-  let { group, round, yearFirst, hints, answer }: Props = $props()
+  let { group, round, hints, answer }: Props = $props()
 
-  const showArtist = $derived(answer || hints >= HINT_COUNT)
+  const showArtist = $derived(answer || hints > round.hints.length)
+
+  let row: HTMLElement
+  /** Shrinks the hints so that they fit on one line. */
+  let fit = $state(1)
+  $effect(() => {
+    const measure = () => {
+      // Hidden pills keep their space, so this stays the same for the whole round.
+      const current = row.style.getPropertyValue('--fit')
+      row.style.setProperty('--fit', '1')
+      const pills = [...row.children] as HTMLElement[]
+      const gaps = parseFloat(getComputedStyle(row).columnGap) * (pills.length - 1)
+      const width = pills.reduce((sum, pill) => sum + pill.offsetWidth, 0)
+      row.style.setProperty('--fit', current)
+      // offsetWidth rounds, so allow a pixel per pill.
+      fit = Math.min(1, (row.clientWidth - gaps - pills.length) / width)
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(row)
+    return () => observer.disconnect()
+  })
   const clues = $derived(
     round.songs
       ? round.songs.map((song) => ({
@@ -39,13 +57,6 @@
           },
         ],
   )
-  const years = $derived(
-    [...new Set((round.songs ?? [round.song]).map((song) => song.year))].join(' & '),
-  )
-  const hintTexts = $derived([
-    round.genre,
-    ...(yearFirst ? [years, round.country] : [round.country, years]),
-  ])
 </script>
 
 <!-- Hidden parts keep their space, so revealing them never moves the clues. -->
@@ -77,8 +88,8 @@
 {#if round.songs}
   <p class={['artist', { hidden: !showArtist }]}>{round.artist}</p>
 {/if}
-<p class="hints">
-  {#each hintTexts as text, i}
+<p class="hints" bind:this={row} style:--fit={fit}>
+  {#each round.hints as text, i}
     <span class={{ hidden: i >= hints && !answer }}>{text}</span>
   {/each}
   <!-- Not a hint: shows where the round came from once it is solved. -->
@@ -176,7 +187,7 @@
     display: flex;
     justify-content: center;
     gap: 1.5vw;
-    font-size: min(2.7vw, calc(4.8vh * var(--scale, 1)));
+    font-size: calc(min(2.7vw, calc(4.8vh * var(--scale, 1))) * var(--fit));
     font-weight: 700;
     white-space: nowrap;
   }

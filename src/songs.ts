@@ -7,7 +7,8 @@ import type { Group } from './types.ts'
 //   Two songs:      no artistEmojis, and two `songs` by the same artist
 //
 // Every `emojis` / `artistEmojis` field takes one or two emojis.
-// The group name, genre, country and year are the extra hints.
+// `hints` lists up to 5 extra hints, shown one by one in that order; the
+// artist's name always comes after the last one.
 // `difficulty` runs from 1 (easy) to 9 (hard): easier rounds tend to come first.
 // Run `npm test` after editing to check the list.
 
@@ -16,101 +17,101 @@ export const groups: Group[] = [
     name: 'Classic rock',
     rounds: [
       {
-        artist: 'Elvis Presley', artistEmojis: '👑🎸', country: 'USA', genre: 'Rock ’n’ roll', difficulty: 3,
-        song: { title: 'Blue Suede Shoes', emojis: '🔵👞', year: 1956 },
+        artist: 'Elvis Presley', artistEmojis: '👑🎸', difficulty: 3, hints: ['EN', 'Rock ’n’ roll', '1956', 'USA'],
+        song: { title: 'Blue Suede Shoes', emojis: '🔵👞' },
       },
       {
-        artist: 'Johnny Cash', artistEmojis: '💵', country: 'USA', genre: 'Country', difficulty: 4,
-        song: { title: 'Ring of Fire', emojis: '💍🔥', year: 1963 },
+        artist: 'Johnny Cash', artistEmojis: '💵', difficulty: 4, hints: ['EN', 'Country', '1963', 'USA'],
+        song: { title: 'Ring of Fire', emojis: '💍🔥' },
       },
       {
-        artist: 'The Beach Boys', artistEmojis: '🏖️👦', country: 'USA', genre: 'Surf rock', difficulty: 3,
-        song: { title: 'Surfin’ U.S.A.', emojis: '🏄🇺🇸', year: 1963 },
+        artist: 'The Beach Boys', artistEmojis: '🏖️👦', difficulty: 3, hints: ['EN', 'Surf rock', '1963', 'USA'],
+        song: { title: 'Surfin’ U.S.A.', emojis: '🏄🇺🇸' },
       },
       {
-        artist: 'The Rolling Stones', artistEmojis: '🪨🪨', country: 'UK', genre: 'Rock', difficulty: 7,
-        song: { title: 'Paint It Black', emojis: '🎨⚫', year: 1966 },
+        artist: 'The Rolling Stones', artistEmojis: '🪨🪨', difficulty: 7, hints: ['EN', 'Rock', '1966', 'UK'],
+        song: { title: 'Paint It Black', emojis: '🎨⚫' },
       },
       {
-        artist: 'The Beatles', country: 'UK', genre: 'Rock', difficulty: 9,
+        artist: 'The Beatles', difficulty: 9, hints: ['EN', 'Rock', '1966 & 1969', 'UK'],
         songs: [
-          { title: 'Yellow Submarine', emojis: '🟡🚢', year: 1966 },
-          { title: 'Here Comes the Sun', emojis: '👉☀️', year: 1969 },
+          { title: 'Yellow Submarine', emojis: '🟡🚢' },
+          { title: 'Here Comes the Sun', emojis: '👉☀️' },
         ],
       },
       {
-        artist: 'The Doors', artistEmojis: '🚪🚪', country: 'USA', genre: 'Rock', difficulty: 6,
-        song: { title: 'Light My Fire', emojis: '🕯️🔥', year: 1967 },
+        artist: 'The Doors', artistEmojis: '🚪🚪', difficulty: 6, hints: ['EN', 'Rock', '1967', 'USA'],
+        song: { title: 'Light My Fire', emojis: '🕯️🔥' },
       },
       {
-        artist: 'David Bowie', country: 'UK', genre: 'Rock', difficulty: 7,
+        artist: 'David Bowie', difficulty: 7, hints: ['EN', 'Rock', '1969 & 1983', 'UK'],
         songs: [
-          { title: 'Space Oddity', emojis: '🧑‍🚀🚀', year: 1969 },
-          { title: 'Let’s Dance', emojis: '🕺', year: 1983 },
+          { title: 'Space Oddity', emojis: '🧑‍🚀🚀' },
+          { title: 'Let’s Dance', emojis: '🕺' },
         ],
       },
       {
-        artist: 'Deep Purple', artistEmojis: '⬇️🟣', country: 'UK', genre: 'Hard rock', difficulty: 9,
-        song: { title: 'Smoke on the Water', emojis: '💨🌊', year: 1972 },
+        artist: 'Deep Purple', artistEmojis: '⬇️🟣', difficulty: 9, hints: ['EN', 'Hard rock', '1972', 'UK'],
+        song: { title: 'Smoke on the Water', emojis: '💨🌊' },
       },
       {
-        artist: 'Eagles', artistEmojis: '🦅', country: 'USA', genre: 'Rock', difficulty: 8,
-        song: { title: 'Hotel California', emojis: '🏨🌴', year: 1976 },
+        artist: 'Eagles', artistEmojis: '🦅', difficulty: 8, hints: ['EN', 'Rock', '1976', 'USA'],
+        song: { title: 'Hotel California', emojis: '🏨🌴' },
       },
       {
-        artist: 'Queen', artistEmojis: '👑', country: 'UK', genre: 'Rock', difficulty: 4,
-        song: { title: 'Bicycle Race', emojis: '🚲🏁', year: 1978 },
+        artist: 'Queen', artistEmojis: '👑', difficulty: 4, hints: ['EN', 'Rock', '1978', 'UK'],
+        song: { title: 'Bicycle Race', emojis: '🚲🏁' },
       },
       {
-        artist: 'Pink Floyd', artistEmojis: '🩷', country: 'UK', genre: 'Progressive rock', difficulty: 8,
-        song: { title: 'Another Brick in the Wall', emojis: '➕🧱', year: 1979 },
+        artist: 'Pink Floyd', artistEmojis: '🩷', difficulty: 8, hints: ['EN', 'Progressive rock', '1979', 'UK'],
+        song: { title: 'Another Brick in the Wall', emojis: '➕🧱' },
       },
       {
-        artist: 'The Police', artistEmojis: '👮', country: 'UK', genre: 'Rock', difficulty: 9,
-        song: { title: 'Message in a Bottle', emojis: '✉️🍾', year: 1979 },
+        artist: 'The Police', artistEmojis: '👮', difficulty: 9, hints: ['EN', 'Rock', '1979', 'UK'],
+        song: { title: 'Message in a Bottle', emojis: '✉️🍾' },
       },
       {
-        artist: 'AC/DC', artistEmojis: '🔌⚡', country: 'Australia', genre: 'Hard rock', difficulty: 3,
-        song: { title: 'Back in Black', emojis: '🔙⚫', year: 1980 },
+        artist: 'AC/DC', artistEmojis: '🔌⚡', difficulty: 3, hints: ['EN', 'Hard rock', '1980', 'Australia'],
+        song: { title: 'Back in Black', emojis: '🔙⚫' },
       },
       {
-        artist: 'Europe', artistEmojis: '🇪🇺', country: 'Sweden', genre: 'Rock', difficulty: 7,
-        song: { title: 'The Final Countdown', emojis: '🔚⏳', year: 1986 },
+        artist: 'Europe', artistEmojis: '🇪🇺', difficulty: 7, hints: ['EN', 'Rock', '1986', 'Sweden'],
+        song: { title: 'The Final Countdown', emojis: '🔚⏳' },
       },
       {
-        artist: 'Guns N’ Roses', artistEmojis: '🔫🌹', country: 'USA', genre: 'Hard rock', difficulty: 5,
-        song: { title: 'Sweet Child O’ Mine', emojis: '🍬👶', year: 1987 },
+        artist: 'Guns N’ Roses', artistEmojis: '🔫🌹', difficulty: 5, hints: ['EN', 'Hard rock', '1987', 'USA'],
+        song: { title: 'Sweet Child O’ Mine', emojis: '🍬👶' },
       },
       {
-        artist: 'Scorpions', artistEmojis: '🦂', country: 'Germany', genre: 'Rock', difficulty: 4,
-        song: { title: 'Wind of Change', emojis: '🌬️🔄', year: 1990 },
+        artist: 'Scorpions', artistEmojis: '🦂', difficulty: 4, hints: ['EN', 'Rock', '1990', 'Germany'],
+        song: { title: 'Wind of Change', emojis: '🌬️🔄' },
       },
       {
-        artist: 'Simon & Garfunkel', country: 'USA', genre: 'Folk rock', difficulty: 5,
+        artist: 'Simon & Garfunkel', difficulty: 5, hints: ['EN', 'Folk rock', '1965 & 1970', 'USA'],
         songs: [
-          { title: 'The Sound of Silence', emojis: '🔊🤫', year: 1965 },
-          { title: 'Bridge over Troubled Water', emojis: '🌉🌊', year: 1970 },
+          { title: 'The Sound of Silence', emojis: '🔊🤫' },
+          { title: 'Bridge over Troubled Water', emojis: '🌉🌊' },
         ],
       },
       {
-        artist: 'Creedence Clearwater Revival', country: 'USA', genre: 'Rock', difficulty: 7,
+        artist: 'Creedence Clearwater Revival', difficulty: 7, hints: ['EN', 'Rock', '1969 & 1971', 'USA'],
         songs: [
-          { title: 'Bad Moon Rising', emojis: '😈🌙', year: 1969 },
-          { title: 'Have You Ever Seen the Rain', emojis: '👀🌧️', year: 1971 },
+          { title: 'Bad Moon Rising', emojis: '😈🌙' },
+          { title: 'Have You Ever Seen the Rain', emojis: '👀🌧️' },
         ],
       },
       {
-        artist: 'Led Zeppelin', country: 'UK', genre: 'Hard rock', difficulty: 9,
+        artist: 'Led Zeppelin', difficulty: 9, hints: ['EN', 'Hard rock', '1970 & 1971', 'UK'],
         songs: [
-          { title: 'Immigrant Song', emojis: '🧳🎵', year: 1970 },
-          { title: 'Stairway to Heaven', emojis: '🪜😇', year: 1971 },
+          { title: 'Immigrant Song', emojis: '🧳🎵' },
+          { title: 'Stairway to Heaven', emojis: '🪜😇' },
         ],
       },
       {
-        artist: 'Elton John', country: 'UK', genre: 'Pop rock', difficulty: 3,
+        artist: 'Elton John', difficulty: 3, hints: ['EN', 'Pop rock', '1971 & 1972', 'UK'],
         songs: [
-          { title: 'Tiny Dancer', emojis: '🤏💃', year: 1971 },
-          { title: 'Rocket Man', emojis: '🚀👨', year: 1972 },
+          { title: 'Tiny Dancer', emojis: '🤏💃' },
+          { title: 'Rocket Man', emojis: '🚀👨' },
         ],
       },
     ],
@@ -119,116 +120,116 @@ export const groups: Group[] = [
     name: 'Disco, soul & 80s pop',
     rounds: [
       {
-        artist: 'ABBA', country: 'Sweden', genre: 'Pop', difficulty: 5,
+        artist: 'ABBA', difficulty: 5, hints: ['EN', 'Pop', '1976', 'Sweden'],
         songs: [
-          { title: 'Dancing Queen', emojis: '💃👑', year: 1976 },
-          { title: 'Money, Money, Money', emojis: '💰💰', year: 1976 },
+          { title: 'Dancing Queen', emojis: '💃👑' },
+          { title: 'Money, Money, Money', emojis: '💰💰' },
         ],
       },
       {
-        artist: 'Bob Marley & The Wailers', country: 'Jamaica', genre: 'Reggae', difficulty: 3,
+        artist: 'Bob Marley & The Wailers', difficulty: 3, hints: ['EN', 'Reggae', '1973 & 1977', 'Jamaica'],
         songs: [
-          { title: 'I Shot the Sheriff', emojis: '🔫🤠', year: 1973 },
-          { title: 'Three Little Birds', emojis: '3️⃣🐦', year: 1977 },
+          { title: 'I Shot the Sheriff', emojis: '🔫🤠' },
+          { title: 'Three Little Birds', emojis: '3️⃣🐦' },
         ],
       },
       {
-        artist: 'Earth, Wind & Fire', artistEmojis: '🌍🔥', country: 'USA', genre: 'Funk', difficulty: 9,
-        song: { title: 'September', emojis: '🍂📅', year: 1978 },
+        artist: 'Earth, Wind & Fire', artistEmojis: '🌍🔥', difficulty: 9, hints: ['EN', 'Funk', '1978', 'USA'],
+        song: { title: 'September', emojis: '🍂📅' },
       },
       {
-        artist: 'Michael Jackson', country: 'USA', genre: 'Pop', difficulty: 4,
+        artist: 'Michael Jackson', difficulty: 4, hints: ['EN', 'Pop', '1982 & 1991', 'USA'],
         songs: [
-          { title: 'Thriller', emojis: '🧟🌕', year: 1982 },
-          { title: 'Black or White', emojis: '⚫⚪', year: 1991 },
+          { title: 'Thriller', emojis: '🧟🌕' },
+          { title: 'Black or White', emojis: '⚫⚪' },
         ],
       },
       {
-        artist: 'Culture Club', artistEmojis: '🎭♣️', country: 'UK', genre: 'Pop', difficulty: 5,
-        song: { title: 'Karma Chameleon', emojis: '🦎', year: 1983 },
+        artist: 'Culture Club', artistEmojis: '🎭♣️', difficulty: 5, hints: ['EN', 'Pop', '1983', 'UK'],
+        song: { title: 'Karma Chameleon', emojis: '🦎' },
       },
       {
-        artist: 'Prince', artistEmojis: '🤴', country: 'USA', genre: 'Pop', difficulty: 5,
-        song: { title: 'Purple Rain', emojis: '🟣🌧️', year: 1984 },
+        artist: 'Prince', artistEmojis: '🤴', difficulty: 5, hints: ['EN', 'Pop', '1984', 'USA'],
+        song: { title: 'Purple Rain', emojis: '🟣🌧️' },
       },
       {
-        artist: 'Aretha Franklin', country: 'USA', genre: 'Soul', difficulty: 5,
+        artist: 'Aretha Franklin', difficulty: 5, hints: ['EN', 'Soul', '1967 & 1968', 'USA'],
         songs: [
-          { title: 'Respect', emojis: '🫡', year: 1967 },
-          { title: 'Think', emojis: '🤔', year: 1968 },
+          { title: 'Respect', emojis: '🫡' },
+          { title: 'Think', emojis: '🤔' },
         ],
       },
       {
-        artist: 'Bill Withers', country: 'USA', genre: 'Soul', difficulty: 7,
+        artist: 'Bill Withers', difficulty: 7, hints: ['EN', 'Soul', '1971 & 1972', 'USA'],
         songs: [
-          { title: 'Ain’t No Sunshine', emojis: '🚫☀️', year: 1971 },
-          { title: 'Lean on Me', emojis: '🫂', year: 1972 },
+          { title: 'Ain’t No Sunshine', emojis: '🚫☀️' },
+          { title: 'Lean on Me', emojis: '🫂' },
         ],
       },
       {
-        artist: 'Stevie Wonder', country: 'USA', genre: 'Soul', difficulty: 4,
+        artist: 'Stevie Wonder', difficulty: 4, hints: ['EN', 'Soul', '1972 & 1984', 'USA'],
         songs: [
-          { title: 'Superstition', emojis: '🐈‍⬛🪜', year: 1972 },
-          { title: 'I Just Called to Say I Love You', emojis: '📞❤️', year: 1984 },
+          { title: 'Superstition', emojis: '🐈‍⬛🪜' },
+          { title: 'I Just Called to Say I Love You', emojis: '📞❤️' },
         ],
       },
       {
-        artist: 'Gloria Gaynor', country: 'USA', genre: 'Disco', difficulty: 6,
+        artist: 'Gloria Gaynor', difficulty: 6, hints: ['EN', 'Disco', '1974 & 1978', 'USA'],
         songs: [
-          { title: 'Never Can Say Goodbye', emojis: '🚫👋', year: 1974 },
-          { title: 'I Will Survive', emojis: '🏝️💪', year: 1978 },
+          { title: 'Never Can Say Goodbye', emojis: '🚫👋' },
+          { title: 'I Will Survive', emojis: '🏝️💪' },
         ],
       },
       {
-        artist: 'Bee Gees', artistEmojis: '🐝🐝', country: 'UK', genre: 'Disco', difficulty: 9,
-        song: { title: 'Stayin’ Alive', emojis: '🫀🕺', year: 1977 },
+        artist: 'Bee Gees', artistEmojis: '🐝🐝', difficulty: 9, hints: ['EN', 'Disco', '1977', 'UK'],
+        song: { title: 'Stayin’ Alive', emojis: '🫀🕺' },
       },
       {
-        artist: 'Village People', artistEmojis: '👷🤠', country: 'USA', genre: 'Disco', difficulty: 4,
-        song: { title: 'In the Navy', emojis: '⚓🚢', year: 1979 },
+        artist: 'Village People', artistEmojis: '👷🤠', difficulty: 4, hints: ['EN', 'Disco', '1979', 'USA'],
+        song: { title: 'In the Navy', emojis: '⚓🚢' },
       },
       {
-        artist: 'Kool & the Gang', artistEmojis: '😎👥', country: 'USA', genre: 'Funk', difficulty: 5,
-        song: { title: 'Celebration', emojis: '🎉🥳', year: 1980 },
+        artist: 'Kool & the Gang', artistEmojis: '😎👥', difficulty: 5, hints: ['EN', 'Funk', '1980', 'USA'],
+        song: { title: 'Celebration', emojis: '🎉🥳' },
       },
       {
-        artist: 'Survivor', artistEmojis: '🏝️🏆', country: 'USA', genre: 'Rock', difficulty: 9,
-        song: { title: 'Eye of the Tiger', emojis: '👁️🐯', year: 1982 },
+        artist: 'Survivor', artistEmojis: '🏝️🏆', difficulty: 9, hints: ['EN', 'Rock', '1982', 'USA'],
+        song: { title: 'Eye of the Tiger', emojis: '👁️🐯' },
       },
       {
-        artist: 'The Weather Girls', artistEmojis: '🌦️👯‍♀️', country: 'USA', genre: 'Disco', difficulty: 4,
-        song: { title: 'It’s Raining Men', emojis: '🌧️👨', year: 1982 },
+        artist: 'The Weather Girls', artistEmojis: '🌦️👯‍♀️', difficulty: 4, hints: ['EN', 'Disco', '1982', 'USA'],
+        song: { title: 'It’s Raining Men', emojis: '🌧️👨' },
       },
       {
-        artist: 'Toto', artistEmojis: '🐶🌪️', country: 'USA', genre: 'Pop rock', difficulty: 6,
-        song: { title: 'Africa', emojis: '🌍🦁', year: 1982 },
+        artist: 'Toto', artistEmojis: '🐶🌪️', difficulty: 6, hints: ['EN', 'Pop rock', '1982', 'USA'],
+        song: { title: 'Africa', emojis: '🌍🦁' },
       },
       {
-        artist: 'Eurythmics', country: 'UK', genre: 'Synth-pop', difficulty: 6,
+        artist: 'Eurythmics', difficulty: 6, hints: ['EN', 'Synth-pop', '1983 & 1985', 'UK'],
         songs: [
-          { title: 'Sweet Dreams (Are Made of This)', emojis: '🍬💭', year: 1983 },
-          { title: 'There Must Be an Angel', emojis: '👼', year: 1985 },
+          { title: 'Sweet Dreams (Are Made of This)', emojis: '🍬💭' },
+          { title: 'There Must Be an Angel', emojis: '👼' },
         ],
       },
       {
-        artist: 'Madonna', country: 'USA', genre: 'Pop', difficulty: 8,
+        artist: 'Madonna', difficulty: 8, hints: ['EN', 'Pop', '1984 & 1989', 'USA'],
         songs: [
-          { title: 'Material Girl', emojis: '💰👧', year: 1984 },
-          { title: 'Like a Prayer', emojis: '👍🙏', year: 1989 },
+          { title: 'Material Girl', emojis: '💰👧' },
+          { title: 'Like a Prayer', emojis: '👍🙏' },
         ],
       },
       {
-        artist: 'Tina Turner', country: 'USA', genre: 'Pop', difficulty: 8,
+        artist: 'Tina Turner', difficulty: 8, hints: ['EN', 'Pop', '1984 & 1989', 'USA'],
         songs: [
-          { title: 'What’s Love Got to Do with It', emojis: '❓❤️', year: 1984 },
-          { title: 'The Best', emojis: '🥇', year: 1989 },
+          { title: 'What’s Love Got to Do with It', emojis: '❓❤️' },
+          { title: 'The Best', emojis: '🥇' },
         ],
       },
       {
-        artist: 'Whitney Houston', country: 'USA', genre: 'Pop', difficulty: 7,
+        artist: 'Whitney Houston', difficulty: 7, hints: ['EN', 'Pop', '1987 & 1992', 'USA'],
         songs: [
-          { title: 'I Wanna Dance with Somebody', emojis: '💃👤', year: 1987 },
-          { title: 'I Will Always Love You', emojis: '♾️❤️', year: 1992 },
+          { title: 'I Wanna Dance with Somebody', emojis: '💃👤' },
+          { title: 'I Will Always Love You', emojis: '♾️❤️' },
         ],
       },
     ],
@@ -237,93 +238,93 @@ export const groups: Group[] = [
     name: 'Indie & alternative',
     rounds: [
       {
-        artist: 'Red Hot Chili Peppers', artistEmojis: '🔥🌶️', country: 'USA', genre: 'Funk rock', difficulty: 8,
-        song: { title: 'Under the Bridge', emojis: '👇🌉', year: 1991 },
+        artist: 'Red Hot Chili Peppers', artistEmojis: '🔥🌶️', difficulty: 8, hints: ['EN', 'Funk rock', '1991', 'USA'],
+        song: { title: 'Under the Bridge', emojis: '👇🌉' },
       },
       {
-        artist: 'Coldplay', country: 'UK', genre: 'Rock', difficulty: 8,
+        artist: 'Coldplay', difficulty: 8, hints: ['EN', 'Rock', '2000 & 2014', 'UK'],
         songs: [
-          { title: 'Yellow', emojis: '🟡', year: 2000 },
-          { title: 'A Sky Full of Stars', emojis: '🌌⭐', year: 2014 },
+          { title: 'Yellow', emojis: '🟡' },
+          { title: 'A Sky Full of Stars', emojis: '🌌⭐' },
         ],
       },
       {
-        artist: 'The Killers', artistEmojis: '🔪', country: 'USA', genre: 'Indie rock', difficulty: 9,
-        song: { title: 'Mr. Brightside', emojis: '👨☀️', year: 2003 },
+        artist: 'The Killers', artistEmojis: '🔪', difficulty: 9, hints: ['EN', 'Indie rock', '2003', 'USA'],
+        song: { title: 'Mr. Brightside', emojis: '👨☀️' },
       },
       {
-        artist: 'Gorillaz', artistEmojis: '🦍', country: 'UK', genre: 'Alternative', difficulty: 9,
-        song: { title: 'Feel Good Inc.', emojis: '😊🏢', year: 2005 },
+        artist: 'Gorillaz', artistEmojis: '🦍', difficulty: 9, hints: ['EN', 'Alternative', '2005', 'UK'],
+        song: { title: 'Feel Good Inc.', emojis: '😊🏢' },
       },
       {
-        artist: 'Arctic Monkeys', artistEmojis: '🧊🐒', country: 'UK', genre: 'Indie rock', difficulty: 7,
-        song: { title: 'I Bet You Look Good on the Dancefloor', emojis: '🎲🪩', year: 2005 },
+        artist: 'Arctic Monkeys', artistEmojis: '🧊🐒', difficulty: 7, hints: ['EN', 'Indie rock', '2005', 'UK'],
+        song: { title: 'I Bet You Look Good on the Dancefloor', emojis: '🎲🪩' },
       },
       {
-        artist: 'Snow Patrol', artistEmojis: '❄️👮', country: 'UK', genre: 'Alternative', difficulty: 6,
-        song: { title: 'Chasing Cars', emojis: '🏃🚗', year: 2006 },
+        artist: 'Snow Patrol', artistEmojis: '❄️👮', difficulty: 6, hints: ['EN', 'Alternative', '2006', 'UK'],
+        song: { title: 'Chasing Cars', emojis: '🏃🚗' },
       },
       {
-        artist: 'Imagine Dragons', artistEmojis: '💭🐉', country: 'USA', genre: 'Pop rock', difficulty: 9,
-        song: { title: 'Thunder', emojis: '🌩️', year: 2017 },
+        artist: 'Imagine Dragons', artistEmojis: '💭🐉', difficulty: 9, hints: ['EN', 'Pop rock', '2017', 'USA'],
+        song: { title: 'Thunder', emojis: '🌩️' },
       },
       {
-        artist: 'Nirvana', country: 'USA', genre: 'Grunge', difficulty: 9,
+        artist: 'Nirvana', difficulty: 9, hints: ['EN', 'Grunge', '1991 & 1993', 'USA'],
         songs: [
-          { title: 'Smells Like Teen Spirit', emojis: '👃👻', year: 1991 },
-          { title: 'Heart-Shaped Box', emojis: '❤️📦', year: 1993 },
+          { title: 'Smells Like Teen Spirit', emojis: '👃👻' },
+          { title: 'Heart-Shaped Box', emojis: '❤️📦' },
         ],
       },
       {
-        artist: 'R.E.M.', artistEmojis: '😴👁️', country: 'USA', genre: 'Alternative rock', difficulty: 4,
-        song: { title: 'Losing My Religion', emojis: '❌⛪', year: 1991 },
+        artist: 'R.E.M.', artistEmojis: '😴👁️', difficulty: 4, hints: ['EN', 'Alternative rock', '1991', 'USA'],
+        song: { title: 'Losing My Religion', emojis: '❌⛪' },
       },
       {
-        artist: 'The Cure', artistEmojis: '💊', country: 'UK', genre: 'Alternative rock', difficulty: 8,
-        song: { title: 'Friday I’m in Love', emojis: '📅😍', year: 1992 },
+        artist: 'The Cure', artistEmojis: '💊', difficulty: 8, hints: ['EN', 'Alternative rock', '1992', 'UK'],
+        song: { title: 'Friday I’m in Love', emojis: '📅😍' },
       },
       {
-        artist: 'The Cranberries', country: 'Ireland', genre: 'Alternative rock', difficulty: 8,
+        artist: 'The Cranberries', difficulty: 8, hints: ['EN', 'Alternative rock', '1992 & 1994', 'Ireland'],
         songs: [
-          { title: 'Dreams', emojis: '💤💭', year: 1992 },
-          { title: 'Zombie', emojis: '🧟', year: 1994 },
+          { title: 'Dreams', emojis: '💤💭' },
+          { title: 'Zombie', emojis: '🧟' },
         ],
       },
       {
-        artist: 'Oasis', artistEmojis: '🏜️🌴', country: 'UK', genre: 'Britpop', difficulty: 4,
-        song: { title: 'Wonderwall', emojis: '😮🧱', year: 1995 },
+        artist: 'Oasis', artistEmojis: '🏜️🌴', difficulty: 4, hints: ['EN', 'Britpop', '1995', 'UK'],
+        song: { title: 'Wonderwall', emojis: '😮🧱' },
       },
       {
-        artist: 'The Smashing Pumpkins', artistEmojis: '🔨🎃', country: 'USA', genre: 'Alternative rock', difficulty: 8,
-        song: { title: 'Bullet with Butterfly Wings', emojis: '🔫🦋', year: 1995 },
+        artist: 'The Smashing Pumpkins', artistEmojis: '🔨🎃', difficulty: 8, hints: ['EN', 'Alternative rock', '1995', 'USA'],
+        song: { title: 'Bullet with Butterfly Wings', emojis: '🔫🦋' },
       },
       {
-        artist: 'Blur', artistEmojis: '🌫️', country: 'UK', genre: 'Britpop', difficulty: 9,
-        song: { title: 'Song 2', emojis: '🎵2️⃣', year: 1997 },
+        artist: 'Blur', artistEmojis: '🌫️', difficulty: 9, hints: ['EN', 'Britpop', '1997', 'UK'],
+        song: { title: 'Song 2', emojis: '🎵2️⃣' },
       },
       {
-        artist: 'Radiohead', artistEmojis: '📻👤', country: 'UK', genre: 'Alternative rock', difficulty: 4,
-        song: { title: 'Karma Police', emojis: '☯️👮', year: 1997 },
+        artist: 'Radiohead', artistEmojis: '📻👤', difficulty: 4, hints: ['EN', 'Alternative rock', '1997', 'UK'],
+        song: { title: 'Karma Police', emojis: '☯️👮' },
       },
       {
-        artist: 'Linkin Park', artistEmojis: '🔗🏞️', country: 'USA', genre: 'Nu metal', difficulty: 4,
-        song: { title: 'In the End', emojis: '👉🔚', year: 2000 },
+        artist: 'Linkin Park', artistEmojis: '🔗🏞️', difficulty: 4, hints: ['EN', 'Nu metal', '2000', 'USA'],
+        song: { title: 'In the End', emojis: '👉🔚' },
       },
       {
-        artist: 'The White Stripes', artistEmojis: '⬜🦓', country: 'USA', genre: 'Garage rock', difficulty: 9,
-        song: { title: 'Seven Nation Army', emojis: '7️⃣🪖', year: 2003 },
+        artist: 'The White Stripes', artistEmojis: '⬜🦓', difficulty: 9, hints: ['EN', 'Garage rock', '2003', 'USA'],
+        song: { title: 'Seven Nation Army', emojis: '7️⃣🪖' },
       },
       {
-        artist: 'Green Day', artistEmojis: '🟢📅', country: 'USA', genre: 'Punk rock', difficulty: 7,
-        song: { title: 'Boulevard of Broken Dreams', emojis: '🛣️💔', year: 2004 },
+        artist: 'Green Day', artistEmojis: '🟢📅', difficulty: 7, hints: ['EN', 'Punk rock', '2004', 'USA'],
+        song: { title: 'Boulevard of Broken Dreams', emojis: '🛣️💔' },
       },
       {
-        artist: 'Florence + the Machine', artistEmojis: '👩⚙️', country: 'UK', genre: 'Indie pop', difficulty: 4,
-        song: { title: 'Dog Days Are Over', emojis: '🐶🔚', year: 2008 },
+        artist: 'Florence + the Machine', artistEmojis: '👩⚙️', difficulty: 4, hints: ['EN', 'Indie pop', '2008', 'UK'],
+        song: { title: 'Dog Days Are Over', emojis: '🐶🔚' },
       },
       {
-        artist: 'The Black Keys', artistEmojis: '⚫🔑', country: 'USA', genre: 'Blues rock', difficulty: 7,
-        song: { title: 'Lonely Boy', emojis: '😔👦', year: 2011 },
+        artist: 'The Black Keys', artistEmojis: '⚫🔑', difficulty: 7, hints: ['EN', 'Blues rock', '2011', 'USA'],
+        song: { title: 'Lonely Boy', emojis: '😔👦' },
       },
     ],
   },
@@ -331,120 +332,120 @@ export const groups: Group[] = [
     name: 'Modern pop & hip-hop',
     rounds: [
       {
-        artist: 'Snoop Dogg', artistEmojis: '🐶', country: 'USA', genre: 'Hip-hop', difficulty: 7,
-        song: { title: 'Drop It Like It’s Hot', emojis: '💧🔥', year: 2004 },
+        artist: 'Snoop Dogg', artistEmojis: '🐶', difficulty: 7, hints: ['EN', 'Hip-hop', '2004', 'USA'],
+        song: { title: 'Drop It Like It’s Hot', emojis: '💧🔥' },
       },
       {
-        artist: 'Shakira', country: 'Colombia', genre: 'Pop', difficulty: 6,
+        artist: 'Shakira', difficulty: 6, hints: ['EN', 'Pop', '2006 & 2009', 'Colombia'],
         songs: [
-          { title: 'Hips Don’t Lie', emojis: '💃🤥', year: 2006 },
-          { title: 'She Wolf', emojis: '👩🐺', year: 2009 },
+          { title: 'Hips Don’t Lie', emojis: '💃🤥' },
+          { title: 'She Wolf', emojis: '👩🐺' },
         ],
       },
       {
-        artist: 'Rihanna', country: 'Barbados', genre: 'Pop', difficulty: 8,
+        artist: 'Rihanna', difficulty: 8, hints: ['EN', 'Pop', '2007 & 2012', 'Barbados'],
         songs: [
-          { title: 'Umbrella', emojis: '☂️', year: 2007 },
-          { title: 'Diamonds', emojis: '💎💎', year: 2012 },
+          { title: 'Umbrella', emojis: '☂️' },
+          { title: 'Diamonds', emojis: '💎💎' },
         ],
       },
       {
-        artist: 'Beyoncé', artistEmojis: '👸🐝', country: 'USA', genre: 'R&B', difficulty: 6,
-        song: { title: 'Single Ladies', emojis: '💍💃', year: 2008 },
+        artist: 'Beyoncé', artistEmojis: '👸🐝', difficulty: 6, hints: ['EN', 'R&B', '2008', 'USA'],
+        song: { title: 'Single Ladies', emojis: '💍💃' },
       },
       {
-        artist: 'Lady Gaga', country: 'USA', genre: 'Pop', difficulty: 7,
+        artist: 'Lady Gaga', difficulty: 7, hints: ['EN', 'Pop', '2008 & 2009', 'USA'],
         songs: [
-          { title: 'Poker Face', emojis: '🃏😐', year: 2008 },
-          { title: 'Bad Romance', emojis: '👎🌹', year: 2009 },
+          { title: 'Poker Face', emojis: '🃏😐' },
+          { title: 'Bad Romance', emojis: '👎🌹' },
         ],
       },
       {
-        artist: 'Katy Perry', country: 'USA', genre: 'Pop', difficulty: 7,
+        artist: 'Katy Perry', difficulty: 7, hints: ['EN', 'Pop', '2008 & 2010', 'USA'],
         songs: [
-          { title: 'Hot n Cold', emojis: '🥵🥶', year: 2008 },
-          { title: 'Firework', emojis: '🎆', year: 2010 },
+          { title: 'Hot n Cold', emojis: '🥵🥶' },
+          { title: 'Firework', emojis: '🎆' },
         ],
       },
       {
-        artist: 'Taylor Swift', country: 'USA', genre: 'Pop', difficulty: 8,
+        artist: 'Taylor Swift', difficulty: 8, hints: ['EN', 'Pop', '2008 & 2014', 'USA'],
         songs: [
-          { title: 'Love Story', emojis: '❤️📖', year: 2008 },
-          { title: 'Blank Space', emojis: '⬜🌌', year: 2014 },
+          { title: 'Love Story', emojis: '❤️📖' },
+          { title: 'Blank Space', emojis: '⬜🌌' },
         ],
       },
       {
-        artist: 'Bruno Mars', artistEmojis: '🔴🪐', country: 'USA', genre: 'Pop', difficulty: 9,
-        song: { title: 'Grenade', emojis: '💣', year: 2010 },
+        artist: 'Bruno Mars', artistEmojis: '🔴🪐', difficulty: 9, hints: ['EN', 'Pop', '2010', 'USA'],
+        song: { title: 'Grenade', emojis: '💣' },
       },
       {
-        artist: 'Adele', country: 'UK', genre: 'Soul', difficulty: 4,
+        artist: 'Adele', difficulty: 4, hints: ['EN', 'Soul', '2011 & 2012', 'UK'],
         songs: [
-          { title: 'Set Fire to the Rain', emojis: '🔥🌧️', year: 2011 },
-          { title: 'Skyfall', emojis: '☁️⬇️', year: 2012 },
+          { title: 'Set Fire to the Rain', emojis: '🔥🌧️' },
+          { title: 'Skyfall', emojis: '☁️⬇️' },
         ],
       },
       {
-        artist: 'Daft Punk', artistEmojis: '🤖🤖', country: 'France', genre: 'Electronic', difficulty: 8,
-        song: { title: 'Get Lucky', emojis: '🍀', year: 2013 },
+        artist: 'Daft Punk', artistEmojis: '🤖🤖', difficulty: 8, hints: ['EN', 'Electronic', '2013', 'France'],
+        song: { title: 'Get Lucky', emojis: '🍀' },
       },
       {
-        artist: 'Eminem', artistEmojis: 'Ⓜ️Ⓜ️', country: 'USA', genre: 'Hip-hop', difficulty: 7,
-        song: { title: 'Rap God', emojis: '🎤🙏', year: 2013 },
+        artist: 'Eminem', artistEmojis: 'Ⓜ️Ⓜ️', difficulty: 7, hints: ['EN', 'Hip-hop', '2013', 'USA'],
+        song: { title: 'Rap God', emojis: '🎤🙏' },
       },
       {
-        artist: 'Ed Sheeran', country: 'UK', genre: 'Pop', difficulty: 9,
+        artist: 'Ed Sheeran', difficulty: 9, hints: ['EN', 'Pop', '2017', 'UK'],
         songs: [
-          { title: 'Shape of You', emojis: '🔺🫵', year: 2017 },
-          { title: 'Castle on the Hill', emojis: '🏰⛰️', year: 2017 },
+          { title: 'Shape of You', emojis: '🔺🫵' },
+          { title: 'Castle on the Hill', emojis: '🏰⛰️' },
         ],
       },
       {
-        artist: 'Billie Eilish', country: 'USA', genre: 'Pop', difficulty: 6,
+        artist: 'Billie Eilish', difficulty: 6, hints: ['EN', 'Pop', '2019 & 2024', 'USA'],
         songs: [
-          { title: 'Bad Guy', emojis: '😈👨', year: 2019 },
-          { title: 'Birds of a Feather', emojis: '🐦🪶', year: 2024 },
+          { title: 'Bad Guy', emojis: '😈👨' },
+          { title: 'Birds of a Feather', emojis: '🐦🪶' },
         ],
       },
       {
-        artist: 'Black Eyed Peas', artistEmojis: '👀🫛', country: 'USA', genre: 'Hip-hop', difficulty: 9,
-        song: { title: 'Where Is the Love?', emojis: '❓❤️', year: 2003 },
+        artist: 'Black Eyed Peas', artistEmojis: '👀🫛', difficulty: 9, hints: ['EN', 'Hip-hop', '2003', 'USA'],
+        song: { title: 'Where Is the Love?', emojis: '❓❤️' },
       },
       {
-        artist: 'Justin Bieber', country: 'Canada', genre: 'Pop', difficulty: 5,
+        artist: 'Justin Bieber', difficulty: 5, hints: ['EN', 'Pop', '2010 & 2015', 'Canada'],
         songs: [
-          { title: 'Baby', emojis: '👶👶', year: 2010 },
-          { title: 'Sorry', emojis: '🙇', year: 2015 },
+          { title: 'Baby', emojis: '👶👶' },
+          { title: 'Sorry', emojis: '🙇' },
         ],
       },
       {
-        artist: 'Miley Cyrus', country: 'USA', genre: 'Pop', difficulty: 6,
+        artist: 'Miley Cyrus', difficulty: 6, hints: ['EN', 'Pop', '2013 & 2023', 'USA'],
         songs: [
-          { title: 'Wrecking Ball', emojis: '🏗️⚫', year: 2013 },
-          { title: 'Flowers', emojis: '💐', year: 2023 },
+          { title: 'Wrecking Ball', emojis: '🏗️⚫' },
+          { title: 'Flowers', emojis: '💐' },
         ],
       },
       {
-        artist: 'Harry Styles', country: 'UK', genre: 'Pop', difficulty: 3,
+        artist: 'Harry Styles', difficulty: 3, hints: ['EN', 'Pop', '2017 & 2019', 'UK'],
         songs: [
-          { title: 'Sign of the Times', emojis: '🪧⏰', year: 2017 },
-          { title: 'Watermelon Sugar', emojis: '🍉🍬', year: 2019 },
+          { title: 'Sign of the Times', emojis: '🪧⏰' },
+          { title: 'Watermelon Sugar', emojis: '🍉🍬' },
         ],
       },
       {
-        artist: 'Dua Lipa', country: 'UK', genre: 'Pop', difficulty: 3,
+        artist: 'Dua Lipa', difficulty: 3, hints: ['EN', 'Pop', '2017 & 2020', 'UK'],
         songs: [
-          { title: 'New Rules', emojis: '🆕📏', year: 2017 },
-          { title: 'Levitating', emojis: '🧘☁️', year: 2020 },
+          { title: 'New Rules', emojis: '🆕📏' },
+          { title: 'Levitating', emojis: '🧘☁️' },
         ],
       },
       {
-        artist: 'The Weeknd', artistEmojis: '📅🛋️', country: 'Canada', genre: 'Synth-pop', difficulty: 4,
-        song: { title: 'Blinding Lights', emojis: '😎💡', year: 2019 },
+        artist: 'The Weeknd', artistEmojis: '📅🛋️', difficulty: 4, hints: ['EN', 'Synth-pop', '2019', 'Canada'],
+        song: { title: 'Blinding Lights', emojis: '😎💡' },
       },
       {
-        artist: 'Sabrina Carpenter', artistEmojis: '👩🪚', country: 'USA', genre: 'Pop', difficulty: 8,
-        song: { title: 'Espresso', emojis: '☕', year: 2024 },
+        artist: 'Sabrina Carpenter', artistEmojis: '👩🪚', difficulty: 8, hints: ['EN', 'Pop', '2024', 'USA'],
+        song: { title: 'Espresso', emojis: '☕' },
       },
     ],
   },
@@ -452,62 +453,62 @@ export const groups: Group[] = [
     name: 'Christmas',
     rounds: [
       {
-        artist: 'Bing Crosby', country: 'USA', genre: 'Easy listening', difficulty: 4,
+        artist: 'Bing Crosby', difficulty: 4, hints: ['EN', 'Easy listening', '1942 & 1943', 'USA'],
         songs: [
-          { title: 'White Christmas', emojis: '⬜🎄', year: 1942 },
-          { title: 'Jingle Bells', emojis: '🔔🔔', year: 1943 },
+          { title: 'White Christmas', emojis: '⬜🎄' },
+          { title: 'Jingle Bells', emojis: '🔔🔔' },
         ],
       },
       {
-        artist: 'Frank Sinatra', country: 'USA', genre: 'Swing', difficulty: 7,
+        artist: 'Frank Sinatra', difficulty: 7, hints: ['EN', 'Swing', '1950 & 1964', 'USA'],
         songs: [
-          { title: 'Let It Snow!', emojis: '👍❄️', year: 1950 },
-          { title: 'Fly Me to the Moon', emojis: '✈️🌙', year: 1964 },
+          { title: 'Let It Snow!', emojis: '👍❄️' },
+          { title: 'Fly Me to the Moon', emojis: '✈️🌙' },
         ],
       },
       {
-        artist: 'John Lennon', country: 'UK', genre: 'Rock', difficulty: 5,
+        artist: 'John Lennon', difficulty: 5, hints: ['EN', 'Rock', '1971', 'UK'],
         songs: [
-          { title: 'Imagine', emojis: '💭', year: 1971 },
-          { title: 'Happy Xmas (War Is Over)', emojis: '🎄🕊️', year: 1971 },
+          { title: 'Imagine', emojis: '💭' },
+          { title: 'Happy Xmas (War Is Over)', emojis: '🎄🕊️' },
         ],
       },
       {
-        artist: 'Wham!', artistEmojis: '💥', country: 'UK', genre: 'Pop', difficulty: 5,
-        song: { title: 'Last Christmas', emojis: '🔙🎄', year: 1984 },
+        artist: 'Wham!', artistEmojis: '💥', difficulty: 5, hints: ['EN', 'Pop', '1984', 'UK'],
+        song: { title: 'Last Christmas', emojis: '🔙🎄' },
       },
       {
-        artist: 'Band Aid', artistEmojis: '🎸🩹', country: 'UK', genre: 'Pop', difficulty: 7,
-        song: { title: 'Do They Know It’s Christmas?', emojis: '❓🎄', year: 1984 },
+        artist: 'Band Aid', artistEmojis: '🎸🩹', difficulty: 7, hints: ['EN', 'Pop', '1984', 'UK'],
+        song: { title: 'Do They Know It’s Christmas?', emojis: '❓🎄' },
       },
       {
-        artist: 'Shakin’ Stevens', artistEmojis: '🫨', country: 'UK', genre: 'Pop', difficulty: 9,
-        song: { title: 'Merry Christmas Everyone', emojis: '🎄👨‍👩‍👧‍👦', year: 1985 },
+        artist: 'Shakin’ Stevens', artistEmojis: '🫨', difficulty: 9, hints: ['EN', 'Pop', '1985', 'UK'],
+        song: { title: 'Merry Christmas Everyone', emojis: '🎄👨‍👩‍👧‍👦' },
       },
       {
-        artist: 'Chris Rea', country: 'UK', genre: 'Rock', difficulty: 6,
+        artist: 'Chris Rea', difficulty: 6, hints: ['EN', 'Rock', '1986 & 1989', 'UK'],
         songs: [
-          { title: 'Driving Home for Christmas', emojis: '🚗🎄', year: 1986 },
-          { title: 'The Road to Hell', emojis: '🛣️😈', year: 1989 },
+          { title: 'Driving Home for Christmas', emojis: '🚗🎄' },
+          { title: 'The Road to Hell', emojis: '🛣️😈' },
         ],
       },
       {
-        artist: 'Mariah Carey', country: 'USA', genre: 'Pop', difficulty: 7,
+        artist: 'Mariah Carey', difficulty: 7, hints: ['EN', 'Pop', '1993 & 1994', 'USA'],
         songs: [
-          { title: 'Hero', emojis: '🦸‍♀️', year: 1993 },
-          { title: 'All I Want for Christmas Is You', emojis: '🎄🫵', year: 1994 },
+          { title: 'Hero', emojis: '🦸‍♀️' },
+          { title: 'All I Want for Christmas Is You', emojis: '🎄🫵' },
         ],
       },
       {
-        artist: 'Gene Autry', country: 'USA', genre: 'Country', difficulty: 8,
+        artist: 'Gene Autry', difficulty: 8, hints: ['EN', 'Country', '1949 & 1950', 'USA'],
         songs: [
-          { title: 'Rudolph the Red-Nosed Reindeer', emojis: '🔴🦌', year: 1949 },
-          { title: 'Everyday I Love You Less and Less', emojis: '🥶⛄', year: 1950 },
+          { title: 'Rudolph the Red-Nosed Reindeer', emojis: '🔴🦌' },
+          { title: 'Everyday I Love You Less and Less', emojis: '🥶⛄' },
         ],
       },
       {
-        artist: 'Elvis Presley', artistEmojis: '👑🎸', country: 'USA', genre: 'Rock ’n’ roll', difficulty: 6,
-        song: { title: 'Blue Christmas', emojis: '🔵🎄', year: 1957 },
+        artist: 'Elvis Presley', artistEmojis: '👑🎸', difficulty: 6, hints: ['EN', 'Rock ’n’ roll', '1957', 'USA'],
+        song: { title: 'Blue Christmas', emojis: '🔵🎄' },
       },
     ],
   },
