@@ -9,7 +9,36 @@ npm test         # check the song list and game logic
 npm run build    # static site in dist/
 ```
 
-Edit the songs in [src/songs.ts](src/songs.ts).
+Edit the songs in [src/songs.json](src/songs.json). Its format is described in
+[src/songs.schema.json](src/songs.schema.json), which editors such as VS Code
+use to check the file as you type. Run `npm test` afterwards: it also checks
+that every clue has one or two emojis, which the schema cannot count.
+
+Each round is either an artist and a song:
+
+```json
+{
+  "artist": "Elvis Presley",
+  "artistEmojis": "👑🎸",
+  "difficulty": 3,
+  "hints": ["EN", "Rock ’n’ roll", "1956", "USA"],
+  "song": {"title": "Blue Suede Shoes", "emojis": "🔵👞"}
+}
+```
+
+or two songs by the same artist, without `artistEmojis`:
+
+```json
+{
+  "artist": "The Beatles",
+  "difficulty": 9,
+  "hints": ["EN", "Rock", "1966 & 1969", "UK"],
+  "songs": [
+    {"title": "Yellow Submarine", "emojis": "🟡🚢"},
+    {"title": "Here Comes the Sun", "emojis": "👉☀️"}
+  ]
+}
+```
 
 The songs are divided into groups. At the start of a game you pick which groups
 to play, and their rounds are dealt into one deck, roughly from easy to hard by

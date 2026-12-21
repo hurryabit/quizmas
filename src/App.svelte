@@ -1,7 +1,7 @@
 <script lang="ts">
   import Controls from './Controls.svelte'
   import { LABELS, type Device } from './devices.ts'
-  import { findProblems } from './emojis.ts'
+  import { findProblems } from './check.ts'
   import { deal, initialGame, isPaused, step, tapRow, type Input } from './game.ts'
   import {
     enterFullscreen,
@@ -13,7 +13,7 @@
   import Picker from './Picker.svelte'
   import RoundView from './RoundView.svelte'
   import TouchButtons from './TouchButtons.svelte'
-  import { groups } from './songs.ts'
+  import { groups, songFile } from './songs.ts'
 
   const rounds = groups.map((group) => group.rounds)
 
@@ -29,7 +29,7 @@
     slot ? Math.min(3, Math.max(1, Math.ceil(groups[slot.group].rounds[slot.round].difficulty / 3))) : 0,
   )
 
-  const problems = import.meta.env.DEV ? findProblems(groups) : []
+  const problems = import.meta.env.DEV ? findProblems(songFile) : []
 
   const dealPicked = (picked: boolean[]) => deal(rounds, picked)
   /** Moves the game on, and goes fullscreen when play starts or resumes. */

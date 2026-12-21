@@ -1,10 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { identifyController } from '../src/devices.ts'
-import { findProblems, splitEmojis } from '../src/emojis.ts'
 import { DIFFICULTY_SPREAD, deal, initialGame, step, tapRow, type Input } from '../src/game.ts'
 import { readPads } from '../src/input.ts'
-import { groups } from '../src/songs.ts'
 
 /** Two rounds with three hints each, then the artist, and one with only the artist. */
 const slots = [2, 0, 1].map((round, i) => ({ group: 0, round, hints: i < 2 ? 4 : 1 }))
@@ -17,35 +15,6 @@ const start: Input[] = ['other', 'up', 'confirm']
 
 const play = (...inputs: Input[]) =>
   inputs.reduce((game, input) => step(game, input, () => slots), initialGame(3))
-
-test('the song list is valid', () => {
-  assert.deepEqual(findProblems(groups), [])
-})
-
-test('composite emojis count as one', () => {
-  assert.equal(splitEmojis('👨‍👩‍👧 ☀️').length, 2)
-  assert.equal(splitEmojis('🇬🇧7️⃣👍🏽').length, 3)
-})
-
-test('too many or missing emojis are reported', () => {
-  const song = { title: 'T', emojis: '🎄🎄🎄' }
-  const round = { artist: 'A', artistEmojis: '', difficulty: 10, hints: ['EN'], song }
-  assert.equal(findProblems([{ name: 'N', rounds: [round] }]).length, 3)
-  assert.equal(findProblems([{ name: 'N', rounds: [] }]).length, 1)
-  const fine = { ...round, artistEmojis: '🎄', song: { ...song, emojis: '🎄' } }
-  assert.deepEqual(findProblems([{ name: 'N', rounds: [{ ...fine, difficulty: 1 }] }]), [])
-  assert.equal(findProblems([{ name: 'N', rounds: [{ ...fine, difficulty: 0 }] }]).length, 1)
-})
-
-test('at most five hints are allowed, and none may be empty', () => {
-  const song = { title: 'T', emojis: '🎄' }
-  const round = { artist: 'A', artistEmojis: '🎄', difficulty: 5, song }
-  const check = (hints: string[]) => findProblems([{ name: 'N', rounds: [{ ...round, hints }] }])
-  assert.deepEqual(check([]), [])
-  assert.deepEqual(check(['1', '2', '3', '4', '5']), [])
-  assert.equal(check(['1', '2', '3', '4', '5', '6']).length, 1)
-  assert.equal(check(['EN', ' ']).length, 1)
-})
 
 test('the deck has every round of the picked groups once', () => {
   const deck = deal([rounds(3, 9), rounds(3, 4, 5, 6, 7), rounds(5, 5, 5)], [true, false, true])
