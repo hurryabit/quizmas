@@ -67,7 +67,7 @@
 
   h1 {
     margin: 0;
-    font-size: min(13vw, 22vh);
+    font-size: min(16vw, 27vh);
     line-height: 1;
     letter-spacing: -0.03em;
     color: var(--gold);

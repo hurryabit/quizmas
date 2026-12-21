@@ -94,7 +94,7 @@
         ]}
       />
     {:else}
-      <div>
+      <div class="call">
         <p class="prompt">
           {touch ? 'Tap to start' : `Press any ${device === 'keyboard' ? 'key' : 'button'} to start`}
         </p>
@@ -257,7 +257,12 @@
 
   .controller {
     margin-top: 1.5vh;
-    font-size: min(2.8vw, 5vh);
+    font-size: min(2.3vw, 4vh);
+  }
+
+  /* Smaller than on the end screen, to leave the start screen to the title. */
+  .call .prompt {
+    font-size: min(3.8vw, 6.8vh);
   }
 
   .hidden {
