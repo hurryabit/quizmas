@@ -16,6 +16,10 @@
   const labels = $derived(LABELS[device])
   const slot = $derived(game.order[game.position])
   const shown = $derived(game.shown[game.position])
+  /** One to three stars for difficulties 1–3, 4–6 and 7–9. */
+  const stars = $derived(
+    slot ? Math.min(3, Math.max(1, Math.ceil(groups[slot.group].rounds[slot.round].difficulty / 3))) : 0,
+  )
 
   const problems = import.meta.env.DEV ? findProblems(groups) : []
 
@@ -86,8 +90,7 @@
     />
   </main>
 {:else if game.screen === 'round'}
-  <main>
-    <p class="counter">{game.position + 1} / {game.order.length}</p>
+  <main class="round">
     {#key game.position}
       <RoundView
         group={groups[slot.group].name}
@@ -97,6 +100,13 @@
         answer={shown.answer}
       />
     {/key}
+    <p class="corner">
+      <!-- Keeps its space, so the counter never moves. -->
+      <span class={['stars', { hidden: !shown.answer }]} aria-label="Difficulty {stars} of 3"
+        >{'★'.repeat(stars)}{'○'.repeat(3 - stars)}</span
+      >
+      <span class="counter">{game.position + 1} / {game.order.length}</span>
+    </p>
   </main>
 {:else}
   <main class="center">
@@ -181,11 +191,26 @@
     font-size: min(2.4vw, 4.4vh);
   }
 
-  .counter {
-    text-align: center;
-    font-size: min(3vw, 5.4vh);
+  /* Room for the corner below the hints. */
+  .round {
+    padding-bottom: 6.5vh;
+  }
+
+  .corner {
+    position: fixed;
+    inset: auto 2vw 1.5vh auto;
+    display: flex;
+    gap: 0.8em;
+    align-items: baseline;
+    font-size: min(1.8vw, 3.2vh);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
+    opacity: 0.7;
+  }
+
+  .stars {
+    letter-spacing: 0.1em;
+    color: var(--gold);
   }
 
   .lights {
