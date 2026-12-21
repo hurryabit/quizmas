@@ -39,6 +39,7 @@ const valid: [string, unknown][] = [
   ['difficulty 1', fileWith((r) => (r.difficulty = 1))],
   ['difficulty 9', fileWith((r) => (r.difficulty = 9))],
   ['no $schema', { groups: [{ name: 'G', rounds: [artistAndSong] }] }],
+  ['a hidden group', { groups: [{ name: 'G', rounds: [artistAndSong], unlock: 'robert-2' }] }],
 ]
 
 const invalid: [string, unknown][] = [
@@ -50,6 +51,10 @@ const invalid: [string, unknown][] = [
   ['a group without a name', { groups: [{ rounds: [artistAndSong] }] }],
   ['an empty group name', { groups: [{ name: ' ', rounds: [artistAndSong] }] }],
   ['an unknown group field', { groups: [{ name: 'G', rounds: [artistAndSong], id: 1 }] }],
+  ['an empty unlock word', { groups: [{ name: 'G', rounds: [artistAndSong], unlock: '' }] }],
+  ['an unlock word with capitals', { groups: [{ name: 'G', rounds: [artistAndSong], unlock: 'Robert' }] }],
+  ['an unlock word with a space', { groups: [{ name: 'G', rounds: [artistAndSong], unlock: 'for robert' }] }],
+  ['an unlock flag', { groups: [{ name: 'G', rounds: [artistAndSong], unlock: true }] }],
   ['a round that is not an object', { groups: [{ name: 'G', rounds: ['A'] }] }],
   ['no artist', fileWith((r) => delete r.artist)],
   ['an empty artist', fileWith((r) => (r.artist = ''))],

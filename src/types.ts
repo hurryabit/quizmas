@@ -28,4 +28,9 @@ export type Round = ArtistAndSongRound | TwoSongsRound
 export interface Group {
   name: string
   rounds: Round[]
+  /**
+   * Hides the group unless the link names this word, like `?robert`. It keeps
+   * the group out of other games, but anyone can still find it in the code.
+   */
+  unlock?: string
 }

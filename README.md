@@ -44,6 +44,11 @@ The songs are divided into groups. At the start of a game you pick which groups
 to play, and their rounds are dealt into one deck, roughly from easy to hard by
 each round's `difficulty` (1 to 9).
 
+A group with `"unlock": "robert"` only appears when the link ends in `?robert`.
+The device then remembers it, also after adding the game to the home screen;
+`?lock` hides such groups again. This keeps a group out of other people's games,
+but it isn't secret: the songs are in this repo and in the app's code.
+
 Each round lists up to 5 `hints`, such as the language, genre, year and
 country. They appear one by one in that order, followed by the artist's name. The group a round came from is shown in gold once it is solved.
 

@@ -14,7 +14,11 @@
   import Picker from './Picker.svelte'
   import RoundView from './RoundView.svelte'
   import TouchButtons from './TouchButtons.svelte'
-  import { groups, songFile } from './songs.ts'
+  import { groups as allGroups, songFile } from './songs.ts'
+  import { readUnlocks, visibleGroups } from './unlock.ts'
+
+  /** Groups marked with `unlock` only appear when the link names them, like `?robert`. */
+  const groups = visibleGroups(allGroups, readUnlocks())
 
   const rounds = groups.map((group) => group.rounds)
 

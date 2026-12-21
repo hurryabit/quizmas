@@ -77,7 +77,13 @@ function roundProblems(round: unknown, group: string, index: number): string[] {
 function groupProblems(group: unknown, where: string): string[] {
   if (!isObject(group)) return [`${where}: must be an object with \`name\` and \`rounds\``]
   const at = isText(group.name) ? group.name : where
-  const problems = [...unknownFields(group, ['name', 'rounds'], at), ...textProblems(group, 'name', at)]
+  const problems = [
+    ...unknownFields(group, ['name', 'rounds', 'unlock'], at),
+    ...textProblems(group, 'name', at),
+    ...('unlock' in group && !(typeof group.unlock === 'string' && /^[a-z0-9-]+$/.test(group.unlock))
+      ? [`${at}: \`unlock\` must be lower-case letters, digits and dashes, is ${show(group.unlock)}`]
+      : []),
+  ]
   if (!Array.isArray(group.rounds) || group.rounds.length === 0) {
     return [...problems, `${at}: \`rounds\` must be a list with at least one round`]
   }
