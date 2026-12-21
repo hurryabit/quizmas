@@ -179,7 +179,6 @@
     font-size: min(6vw, calc(10.5vh * var(--scale, 1)));
     font-weight: 800;
     line-height: 1.15;
-    color: var(--gold);
   }
 
   .hints {
