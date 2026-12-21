@@ -118,6 +118,7 @@
       returnTo={game.returnTo}
       ontap={(row) => update(tapRow(game, row, dealPicked))}
       onscroll={apply}
+      {touch}
     />
     {#if touch}
       <TouchButtons onpress={apply} buttons={[{ label: 'Back', input: 'back' }]} />
