@@ -5641,6 +5641,603 @@
         }
       ],
       "unlock": "sk"
+    },
+    {
+      "name": "Ostrock",
+      "rounds": [
+        {
+          "artist": "Puhdys",
+          "artistEmojis": "🐻🍯",
+          "difficulty": 3,
+          "hints": [
+            "DE",
+            "Hard Rock",
+            "1976",
+            "GDR"
+          ],
+          "song": {
+            "title": "Alt wie ein Baum",
+            "emojis": "🧓🌳"
+          }
+        },
+        {
+          "artist": "City",
+          "artistEmojis": "🌆",
+          "difficulty": 4,
+          "hints": [
+            "DE",
+            "Rock",
+            "1977",
+            "GDR"
+          ],
+          "song": {
+            "title": "Am Fenster",
+            "emojis": "🪟"
+          }
+        },
+        {
+          "artist": "Karat",
+          "artistEmojis": "💎",
+          "difficulty": 2,
+          "hints": [
+            "DE",
+            "Rock",
+            "1978",
+            "GDR"
+          ],
+          "song": {
+            "title": "Über sieben Brücken musst du geh’n",
+            "emojis": "7️⃣🌉"
+          }
+        },
+        {
+          "artist": "Silly",
+          "artistEmojis": "🤪",
+          "difficulty": 4,
+          "hints": [
+            "DE",
+            "Rock",
+            "1986",
+            "GDR"
+          ],
+          "song": {
+            "title": "Bataillon d’Amour",
+            "emojis": "🪖💘"
+          }
+        },
+        {
+          "artist": "Nina Hagen",
+          "difficulty": 3,
+          "hints": [
+            "DE",
+            "Punk",
+            "1978",
+            "GDR"
+          ],
+          "songs": [
+            {
+              "title": "TV-Glotzer",
+              "emojis": "📺👀"
+            },
+            {
+              "title": "Unbeschreiblich weiblich",
+              "emojis": "🤯👩"
+            }
+          ]
+        },
+        {
+          "artist": "Karussell",
+          "artistEmojis": "🎠",
+          "difficulty": 4,
+          "hints": [
+            "DE",
+            "Rock",
+            "1987",
+            "GDR"
+          ],
+          "song": {
+            "title": "Als ich fortging",
+            "emojis": "🚶👋"
+          }
+        },
+        {
+          "artist": "Pankow",
+          "artistEmojis": "🐼",
+          "difficulty": 6,
+          "hints": [
+            "DE",
+            "Rock",
+            "1988",
+            "GDR"
+          ],
+          "song": {
+            "title": "Langeweile",
+            "emojis": "🥱"
+          }
+        },
+        {
+          "artist": "Feeling B",
+          "difficulty": 5,
+          "hints": [
+            "DE",
+            "Punk",
+            "1989",
+            "GDR"
+          ],
+          "songs": [
+            {
+              "title": "Mix mir einen Drink",
+              "emojis": "🔀🍸"
+            },
+            {
+              "title": "Tschaka",
+              "emojis": "💪🔥"
+            }
+          ]
+        },
+        {
+          "artist": "Sandow",
+          "artistEmojis": "🏖️",
+          "difficulty": 7,
+          "hints": [
+            "DE",
+            "Alternative Rock",
+            "1990",
+            "GDR"
+          ],
+          "song": {
+            "title": "Born in the G.D.R.",
+            "emojis": "👶🧱"
+          }
+        },
+        {
+          "artist": "Klaus Renft Combo",
+          "difficulty": 6,
+          "hints": [
+            "DE",
+            "Blues Rock",
+            "1972",
+            "GDR"
+          ],
+          "songs": [
+            {
+              "title": "Wer die Rose ehrt",
+              "emojis": "🌹🙇"
+            },
+            {
+              "title": "Zwischen Liebe und Zorn",
+              "emojis": "❤️😡"
+            }
+          ]
+        },
+        {
+          "artist": "Berluc",
+          "difficulty": 8,
+          "hints": [
+            "DE",
+            "Hard Rock",
+            "1978 & 1982",
+            "GDR"
+          ],
+          "songs": [
+            {
+              "title": "Hallo Erde, hier ist Alpha",
+              "emojis": "👋🌍"
+            },
+            {
+              "title": "No Bomb",
+              "emojis": "🚫💣"
+            }
+          ]
+        },
+        {
+          "artist": "Magdeburg",
+          "artistEmojis": "👩‍🌾🏰",
+          "difficulty": 8,
+          "hints": [
+            "DE",
+            "Hard Rock",
+            "1980",
+            "GDR"
+          ],
+          "song": {
+            "title": "Was wird morgen sein",
+            "emojis": "❓📅"
+          }
+        },
+        {
+          "artist": "Rockhaus",
+          "artistEmojis": "🎸🏠",
+          "difficulty": 6,
+          "hints": [
+            "DE",
+            "Rock",
+            "1983",
+            "GDR"
+          ],
+          "song": {
+            "title": "Disco in der U-Bahn",
+            "emojis": "🪩🚇"
+          }
+        },
+        {
+          "artist": "Electra",
+          "artistEmojis": "⚡🎸",
+          "difficulty": 7,
+          "hints": [
+            "DE",
+            "Prog Rock",
+            "1980",
+            "GDR"
+          ],
+          "song": {
+            "title": "Die Sixtinische Madonna",
+            "emojis": "🖼️🙏"
+          }
+        },
+        {
+          "artist": "Gundermann",
+          "artistEmojis": "🚜🎸",
+          "difficulty": 6,
+          "hints": [
+            "DE",
+            "Folk Rock",
+            "1997",
+            "GDR"
+          ],
+          "song": {
+            "title": "Engel über dem Revier",
+            "emojis": "👼⛏️"
+          }
+        },
+        {
+          "artist": "Petra Zieger",
+          "difficulty": 5,
+          "hints": [
+            "DE",
+            "Rock",
+            "1986 & 1984",
+            "GDR"
+          ],
+          "songs": [
+            {
+              "title": "Katzen bei Nacht",
+              "emojis": "🐈🌙"
+            },
+            {
+              "title": "Der Himmel schweigt",
+              "emojis": "🌌🤐"
+            }
+          ]
+        },
+        {
+          "artist": "Ute Freudenberg",
+          "artistEmojis": "😄⛰️",
+          "difficulty": 4,
+          "hints": [
+            "DE",
+            "Pop",
+            "1980",
+            "GDR"
+          ],
+          "song": {
+            "title": "Jugendliebe",
+            "emojis": "🧒💘"
+          }
+        }
+      ],
+      "unlock": "ddr"
+    },
+    {
+      "name": "Bella Italia",
+      "rounds": [
+        {
+          "artist": "Domenico Modugno",
+          "difficulty": 2,
+          "hints": [
+            "IT",
+            "Pop",
+            "1958 & 1968",
+            "Italy"
+          ],
+          "songs": [
+            {
+              "title": "Nel blu dipinto di blu",
+              "emojis": "🔵🎨"
+            },
+            {
+              "title": "Meraviglioso",
+              "emojis": "🤩"
+            }
+          ]
+        },
+        {
+          "artist": "Adriano Celentano",
+          "difficulty": 3,
+          "hints": [
+            "IT",
+            "Pop",
+            "1968 & 1972",
+            "Italy"
+          ],
+          "songs": [
+            {
+              "title": "Azzurro",
+              "emojis": "🩵"
+            },
+            {
+              "title": "Prisencolinensinainciusol",
+              "emojis": "🇺🇸💬"
+            }
+          ]
+        },
+        {
+          "artist": "Ricchi e Poveri",
+          "artistEmojis": "🤑🥺",
+          "difficulty": 3,
+          "hints": [
+            "IT",
+            "Pop",
+            "1981",
+            "Italy"
+          ],
+          "song": {
+            "title": "Sarà perché ti amo",
+            "emojis": "🤔💕"
+          }
+        },
+        {
+          "artist": "Lucio Battisti",
+          "difficulty": 5,
+          "hints": [
+            "IT",
+            "Pop",
+            "1972 & 1970",
+            "Italy"
+          ],
+          "songs": [
+            {
+              "title": "Il mio canto libero",
+              "emojis": "🎶🕊️"
+            },
+            {
+              "title": "Emozioni",
+              "emojis": "🥹"
+            }
+          ]
+        },
+        {
+          "artist": "Toto Cutugno",
+          "difficulty": 3,
+          "hints": [
+            "IT",
+            "Pop",
+            "1983 & 1980",
+            "Italy"
+          ],
+          "songs": [
+            {
+              "title": "L’italiano",
+              "emojis": "🇮🇹"
+            },
+            {
+              "title": "Solo noi",
+              "emojis": "👩🏽‍🦱👱🏻‍♂️"
+            }
+          ]
+        },
+        {
+          "artist": "Mina",
+          "artistEmojis": "🐅",
+          "difficulty": 5,
+          "hints": [
+            "IT",
+            "Pop",
+            "1960",
+            "Italy"
+          ],
+          "song": {
+            "title": "Il cielo in una stanza",
+            "emojis": "☁️🏠"
+          }
+        },
+        {
+          "artist": "Lucio Dalla",
+          "difficulty": 4,
+          "hints": [
+            "IT",
+            "Pop",
+            "1986 & 1979",
+            "Italy"
+          ],
+          "songs": [
+            {
+              "title": "Caruso",
+              "emojis": "🎭🎤"
+            },
+            {
+              "title": "L’anno che verrà",
+              "emojis": "📅🔜"
+            }
+          ]
+        },
+        {
+          "artist": "Fabrizio De André",
+          "difficulty": 6,
+          "hints": [
+            "IT",
+            "Folk",
+            "1964 & 1967",
+            "Italy"
+          ],
+          "songs": [
+            {
+              "title": "La canzone di Marinella",
+              "emojis": "👧🌊"
+            },
+            {
+              "title": "Bocca di rosa",
+              "emojis": "👄🌹"
+            }
+          ]
+        },
+        {
+          "artist": "Vasco Rossi",
+          "difficulty": 5,
+          "hints": [
+            "IT",
+            "Rock",
+            "1979 & 1983",
+            "Italy"
+          ],
+          "songs": [
+            {
+              "title": "Albachiara",
+              "emojis": "🌅✨"
+            },
+            {
+              "title": "Vita spericolata",
+              "emojis": "🏍️💨"
+            }
+          ]
+        },
+        {
+          "artist": "Eros Ramazzotti",
+          "artistEmojis": "💘🏹",
+          "difficulty": 4,
+          "hints": [
+            "IT",
+            "Pop",
+            "1996",
+            "Italy"
+          ],
+          "song": {
+            "title": "Più bella cosa",
+            "emojis": "➕🌹"
+          }
+        },
+        {
+          "artist": "Laura Pausini",
+          "artistEmojis": "👩⏸️",
+          "difficulty": 3,
+          "hints": [
+            "IT",
+            "Pop",
+            "1993",
+            "Italy"
+          ],
+          "song": {
+            "title": "La solitudine",
+            "emojis": "🏝️😔"
+          }
+        },
+        {
+          "artist": "Raffaella Carrà",
+          "difficulty": 4,
+          "hints": [
+            "IT",
+            "Disco",
+            "1976 & 1978",
+            "Italy"
+          ],
+          "songs": [
+            {
+              "title": "A far l’amore comincia tu",
+              "emojis": "💏🫵"
+            },
+            {
+              "title": "Tanti auguri",
+              "emojis": "🎉🎂"
+            }
+          ]
+        },
+        {
+          "artist": "Zucchero",
+          "artistEmojis": "🍬",
+          "difficulty": 4,
+          "hints": [
+            "IT",
+            "Blues Rock",
+            "1987",
+            "Italy"
+          ],
+          "song": {
+            "title": "Senza una donna",
+            "emojis": "🚫👩"
+          }
+        },
+        {
+          "artist": "Måneskin",
+          "artistEmojis": "🇩🇰🌙",
+          "difficulty": 3,
+          "hints": [
+            "IT",
+            "Rock",
+            "2021",
+            "Italy"
+          ],
+          "song": {
+            "title": "Zitti e buoni",
+            "emojis": "🤫😇"
+          }
+        },
+        {
+          "artist": "Jovanotti",
+          "difficulty": 4,
+          "hints": [
+            "IT",
+            "Hip Hop / Pop",
+            "1993 & 1995",
+            "Italy"
+          ],
+          "songs": [
+            {
+              "title": "Penso positivo",
+              "emojis": "💭👍"
+            },
+            {
+              "title": "L’ombelico del mondo",
+              "emojis": "🌍🎯"
+            }
+          ]
+        },
+        {
+          "artist": "Mahmood",
+          "difficulty": 4,
+          "hints": [
+            "IT",
+            "Pop",
+            "2019 & 2022",
+            "Italy"
+          ],
+          "songs": [
+            {
+              "title": "Soldi",
+              "emojis": "💸"
+            },
+            {
+              "title": "Brividi",
+              "emojis": "🥶🫨"
+            }
+          ]
+        },
+        {
+          "artist": "I partigiani",
+          "artistEmojis": "🇮🇹✊",
+          "difficulty": 2,
+          "hints": [
+            "IT",
+            "Folk",
+            "1944",
+            "Italy"
+          ],
+          "song": {
+            "title": "Bella ciao",
+            "emojis": "👩🏽‍🦱👋"
+          }
+        }
+      ],
+      "unlock": "it"
     }
   ]
 }
