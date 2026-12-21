@@ -13,7 +13,9 @@ const BUTTONS: Record<number, Input> = {
 }
 
 const KEYS: Record<string, Input> = {
+  // While picking groups, the game takes Enter as `start` instead.
   Enter: 'confirm',
+  ' ': 'tick',
   Backspace: 'back',
   Escape: 'home',
   ArrowUp: 'up',

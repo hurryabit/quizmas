@@ -1,6 +1,19 @@
 import type { Round } from './types.ts'
 
-export type Action = 'confirm' | 'back' | 'up' | 'down' | 'left' | 'right' | 'home'
+/**
+ * `tick` and `start` only matter while picking groups, where `confirm` does
+ * either, depending on the focused row. The keyboard has keys for each.
+ */
+export type Action =
+  | 'confirm'
+  | 'back'
+  | 'up'
+  | 'down'
+  | 'left'
+  | 'right'
+  | 'home'
+  | 'tick'
+  | 'start'
 
 /** `other` is any remaining button or key. It only matters on the start screen. */
 export type Input = Action | 'other'
@@ -122,7 +135,7 @@ function pick(game: Game, input: Input, deal: (picked: boolean[]) => Slot[]): Ga
       return cursor === start ? game : focus(start)
     case 'left':
       return cursor === start ? focus(returnTo) : game
-    case 'confirm':
+    case 'tick':
       if (cursor === 0) {
         const all = !picked.includes(false)
         return { ...game, picked: picked.map(() => !all) }
@@ -130,7 +143,11 @@ function pick(game: Game, input: Input, deal: (picked: boolean[]) => Slot[]): Ga
       if (cursor <= picked.length) {
         return { ...game, picked: picked.map((p, i) => (i === cursor - 1 ? !p : p)) }
       }
+      return game
+    case 'start':
       return picked.includes(true) ? newGame(game, deal(picked)) : game
+    case 'confirm':
+      return pick(game, cursor === start ? 'start' : 'tick', deal)
     case 'back':
     case 'home':
       return { ...game, screen: 'start' }

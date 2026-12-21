@@ -44,7 +44,9 @@
   $effect(() =>
     listen((press) => {
       device = press.device
-      if (press.input) apply(press.input)
+      // On a keyboard, Space ticks groups, so Enter can start from any row.
+      const start = press.device === 'keyboard' && game.screen === 'pick' && press.input === 'confirm'
+      if (press.input) apply(start ? 'start' : press.input)
     }),
   )
   $effect(keepScreenAwake)
@@ -126,12 +128,19 @@
       <TouchButtons onpress={apply} buttons={[{ label: 'Back', input: 'back' }]} />
     {:else}
       <Controls
-      controls={[
-        { key: '↓ ↑', action: 'Move' },
-        { key: labels.confirm, action: 'Tick or start' },
-        { key: '→', action: 'Go to start' },
-        { key: labels.back, action: 'Back' },
-      ]}
+      controls={device === 'keyboard'
+        ? [
+            { key: '↓ ↑', action: 'Move' },
+            { key: 'Space', action: 'Tick' },
+            { key: labels.confirm, action: 'Start' },
+            { key: labels.back, action: 'Back' },
+          ]
+        : [
+            { key: '↓ ↑', action: 'Move' },
+            { key: labels.confirm, action: 'Tick or start' },
+            { key: '→', action: 'Go to start' },
+            { key: labels.back, action: 'Back' },
+          ]}
     />
     {/if}
   </main>

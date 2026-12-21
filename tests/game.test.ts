@@ -59,6 +59,24 @@ test('the first row ticks or unticks all groups', () => {
   assert.deepEqual(play(...some, 'confirm').picked, [true, true, true])
 })
 
+test('tick toggles the focused row, and start starts from any row', () => {
+  assert.deepEqual(play('other', 'down', 'tick').picked, [false, true, true])
+  assert.deepEqual(play('other', 'tick').picked, [false, false, false])
+  assert.equal(play('other', 'down', 'tick').screen, 'pick')
+  assert.equal(play('other', 'down', 'start').screen, 'round')
+  assert.equal(play('other', 'tick', 'start').screen, 'pick', 'not without a group')
+  // On the start button, tick does nothing.
+  const onStart: Input[] = ['other', 'up']
+  assert.deepEqual(play(...onStart, 'tick').picked, [true, true, true])
+  assert.equal(play(...onStart, 'tick').screen, 'pick')
+})
+
+test('tick and start do nothing during a round', () => {
+  const round = play(...start, 'down')
+  assert.deepEqual(step(round, 'tick', () => slots), round)
+  assert.deepEqual(step(round, 'start', () => slots), round)
+})
+
 test('tapping a row ticks it, and tapping start starts the game', () => {
   const picking = play('other')
   const tap = (game: ReturnType<typeof play>, row: number) => tapRow(game, row, () => slots)

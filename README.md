@@ -59,6 +59,10 @@ detect it.
 | Previous / next round | D-pad ← / → | ← / → |
 | Start screen (new game or resume) | View (Select) | Esc |
 
+When picking groups, a controller ticks the focused group with A and goes to
+the start button with →. On a keyboard, Space ticks the focused group, and
+Enter starts the game from anywhere in the list.
+
 Starting or resuming a game with a key press or a tap switches to fullscreen
 (browsers don't allow that from a controller). Leaving fullscreen, e.g. with Esc,
 pauses the game.
