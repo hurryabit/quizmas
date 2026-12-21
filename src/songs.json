@@ -2,706 +2,4247 @@
   "$schema": "./songs.schema.json",
   "groups": [
     {
-      "name": "Classic rock",
+      "name": "Soul of Rock’n’Roll",
       "rounds": [
         {
           "artist": "Elvis Presley",
           "artistEmojis": "👑🎸",
           "difficulty": 3,
-          "hints": ["EN", "Rock ’n’ roll", "1956", "USA"],
-          "song": {"title": "Blue Suede Shoes", "emojis": "🔵👞"}
+          "hints": [
+            "EN",
+            "USA",
+            "R’n’R",
+            "1956"
+          ],
+          "song": {
+            "title": "Hound Dog",
+            "emojis": "🐕"
+          }
+        },
+        {
+          "artist": "Chuck Berry",
+          "artistEmojis": "🍓🎸",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "R’n’R",
+            "1958"
+          ],
+          "song": {
+            "title": "Johnny B. Goode",
+            "emojis": "🅱️👍"
+          }
         },
         {
           "artist": "Johnny Cash",
           "artistEmojis": "💵",
           "difficulty": 4,
-          "hints": ["EN", "Country", "1963", "USA"],
-          "song": {"title": "Ring of Fire", "emojis": "💍🔥"}
+          "hints": [
+            "EN",
+            "USA",
+            "Country",
+            "1963"
+          ],
+          "song": {
+            "title": "Ring of Fire",
+            "emojis": "💍🔥"
+          }
         },
         {
-          "artist": "The Beach Boys",
-          "artistEmojis": "🏖️👦",
-          "difficulty": 3,
-          "hints": ["EN", "Surf rock", "1963", "USA"],
-          "song": {"title": "Surfin’ U.S.A.", "emojis": "🏄🇺🇸"}
-        },
-        {
-          "artist": "The Rolling Stones",
-          "artistEmojis": "🪨🪨",
-          "difficulty": 7,
-          "hints": ["EN", "Rock", "1966", "UK"],
-          "song": {"title": "Paint It Black", "emojis": "🎨⚫"}
-        },
-        {
-          "artist": "The Beatles",
-          "difficulty": 9,
-          "hints": ["EN", "Rock", "1966 & 1969", "UK"],
-          "songs": [
-            {"title": "Yellow Submarine", "emojis": "🟡🚢"},
-            {"title": "Here Comes the Sun", "emojis": "👉☀️"}
-          ]
-        },
-        {
-          "artist": "The Doors",
-          "artistEmojis": "🚪🚪",
-          "difficulty": 6,
-          "hints": ["EN", "Rock", "1967", "USA"],
-          "song": {"title": "Light My Fire", "emojis": "🕯️🔥"}
-        },
-        {
-          "artist": "David Bowie",
-          "difficulty": 7,
-          "hints": ["EN", "Rock", "1969 & 1983", "UK"],
-          "songs": [
-            {"title": "Space Oddity", "emojis": "🧑‍🚀🚀"},
-            {"title": "Let’s Dance", "emojis": "🕺"}
-          ]
-        },
-        {
-          "artist": "Deep Purple",
-          "artistEmojis": "⬇️🟣",
-          "difficulty": 9,
-          "hints": ["EN", "Hard rock", "1972", "UK"],
-          "song": {"title": "Smoke on the Water", "emojis": "💨🌊"}
-        },
-        {
-          "artist": "Eagles",
-          "artistEmojis": "🦅",
-          "difficulty": 8,
-          "hints": ["EN", "Rock", "1976", "USA"],
-          "song": {"title": "Hotel California", "emojis": "🏨🌴"}
-        },
-        {
-          "artist": "Queen",
-          "artistEmojis": "👑",
-          "difficulty": 4,
-          "hints": ["EN", "Rock", "1978", "UK"],
-          "song": {"title": "Bicycle Race", "emojis": "🚲🏁"}
-        },
-        {
-          "artist": "Pink Floyd",
-          "artistEmojis": "🩷",
-          "difficulty": 8,
-          "hints": ["EN", "Progressive rock", "1979", "UK"],
-          "song": {"title": "Another Brick in the Wall", "emojis": "➕🧱"}
-        },
-        {
-          "artist": "The Police",
-          "artistEmojis": "👮",
-          "difficulty": 9,
-          "hints": ["EN", "Rock", "1979", "UK"],
-          "song": {"title": "Message in a Bottle", "emojis": "✉️🍾"}
-        },
-        {
-          "artist": "AC/DC",
-          "artistEmojis": "🔌⚡",
-          "difficulty": 3,
-          "hints": ["EN", "Hard rock", "1980", "Australia"],
-          "song": {"title": "Back in Black", "emojis": "🔙⚫"}
-        },
-        {
-          "artist": "Europe",
-          "artistEmojis": "🇪🇺",
-          "difficulty": 7,
-          "hints": ["EN", "Rock", "1986", "Sweden"],
-          "song": {"title": "The Final Countdown", "emojis": "🔚⏳"}
-        },
-        {
-          "artist": "Guns N’ Roses",
-          "artistEmojis": "🔫🌹",
+          "artist": "James Brown",
+          "artistEmojis": "🟤",
           "difficulty": 5,
-          "hints": ["EN", "Hard rock", "1987", "USA"],
-          "song": {"title": "Sweet Child O’ Mine", "emojis": "🍬👶"}
+          "hints": [
+            "EN",
+            "USA",
+            "Soul",
+            "1965"
+          ],
+          "song": {
+            "title": "I Feel Good",
+            "emojis": "😁👌"
+          }
         },
         {
-          "artist": "Scorpions",
-          "artistEmojis": "🦂",
+          "artist": "Stevie Wonder",
+          "artistEmojis": "🎹🤩",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Soul",
+            "1984"
+          ],
+          "song": {
+            "title": "I Just Called to Say I Love You",
+            "emojis": "📞❤️"
+          }
+        },
+        {
+          "artist": "Marvin Gaye",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "Soul",
+            "1968 & 1971"
+          ],
+          "songs": [
+            {
+              "title": "I Heard It Through the Grapevine",
+              "emojis": "👂🍇"
+            },
+            {
+              "title": "What’s Going On",
+              "emojis": "❓🌍"
+            }
+          ]
+        },
+        {
+          "artist": "Aretha Franklin",
           "difficulty": 4,
-          "hints": ["EN", "Rock", "1990", "Germany"],
-          "song": {"title": "Wind of Change", "emojis": "🌬️🔄"}
+          "hints": [
+            "EN",
+            "USA",
+            "Soul",
+            "1967 & 1968"
+          ],
+          "songs": [
+            {
+              "title": "Respect",
+              "emojis": "🫡"
+            },
+            {
+              "title": "Think",
+              "emojis": "🤔"
+            }
+          ]
+        },
+        {
+          "artist": "Ray Charles",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "Soul",
+            "1961"
+          ],
+          "songs": [
+            {
+              "title": "Unchain My Heart",
+              "emojis": "⛓️❤️"
+            },
+            {
+              "title": "Hit the Road Jack",
+              "emojis": "👊🛣️"
+            }
+          ]
+        },
+        {
+          "artist": "Little Richard",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "R’n’R",
+            "1955 & 1956"
+          ],
+          "songs": [
+            {
+              "title": "Tutti Frutti",
+              "emojis": "🍍🍒"
+            },
+            {
+              "title": "Long Tall Sally",
+              "emojis": "🦒👧"
+            }
+          ]
+        },
+        {
+          "artist": "Buddy Holly",
+          "difficulty": 7,
+          "hints": [
+            "EN",
+            "USA",
+            "R’n’R",
+            "1957 & 1958"
+          ],
+          "songs": [
+            {
+              "title": "That’ll Be the Day",
+              "emojis": "📅❗"
+            },
+            {
+              "title": "Rave On",
+              "emojis": "🎉🔛"
+            }
+          ]
+        },
+        {
+          "artist": "Otis Redding",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "USA",
+            "Soul",
+            "1968 & 1966"
+          ],
+          "songs": [
+            {
+              "title": "(Sittin’ On) The Dock of the Bay",
+              "emojis": "⚓🌅"
+            },
+            {
+              "title": "Try a Little Tenderness",
+              "emojis": "🤏🥰"
+            }
+          ]
+        },
+        {
+          "artist": "Sam Cooke",
+          "artistEmojis": "👨‍🍳",
+          "difficulty": 7,
+          "hints": [
+            "EN",
+            "USA",
+            "Soul",
+            "1960"
+          ],
+          "song": {
+            "title": "Wonderful World",
+            "emojis": "✨🌍"
+          }
+        },
+        {
+          "artist": "Diana Ross & the Supremes",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Soul",
+            "1964 & 1965"
+          ],
+          "songs": [
+            {
+              "title": "Baby Love",
+              "emojis": "👶❤️"
+            },
+            {
+              "title": "Stop! In the Name of Love",
+              "emojis": "🛑💘"
+            }
+          ]
+        },
+        {
+          "artist": "Jerry Lee Lewis",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "USA",
+            "R’n’R",
+            "1957"
+          ],
+          "songs": [
+            {
+              "title": "Great Balls of Fire",
+              "emojis": "⚽🔥"
+            },
+            {
+              "title": "Whole Lotta Shakin’ Goin’ On",
+              "emojis": "🤝🤝"
+            }
+          ]
+        },
+        {
+          "artist": "The Temptations",
+          "artistEmojis": "🍎🐍",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Soul",
+            "1964"
+          ],
+          "song": {
+            "title": "My Girl",
+            "emojis": "❤️👧"
+          }
+        },
+        {
+          "artist": "Roy Orbison",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "R’n’R / Pop",
+            "1961 & 1964"
+          ],
+          "songs": [
+            {
+              "title": "Crying",
+              "emojis": "😢"
+            },
+            {
+              "title": "Oh, Pretty Woman",
+              "emojis": "💄👩"
+            }
+          ]
+        },
+        {
+          "artist": "The Everly Brothers",
+          "artistEmojis": "♾️👬",
+          "difficulty": 8,
+          "hints": [
+            "EN",
+            "USA",
+            "R’n’R / Country",
+            "1958"
+          ],
+          "song": {
+            "title": "All I Have to Do Is Dream",
+            "emojis": "🙋💭"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Swinging Sixties",
+      "rounds": [
+        {
+          "artist": "Beatles",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "UK",
+            "Rock / Pop",
+            "1965 & 1966"
+          ],
+          "songs": [
+            {
+              "title": "Yesterday",
+              "emojis": "⏪📅"
+            },
+            {
+              "title": "Yellow Submarine",
+              "emojis": "🟡🚢"
+            }
+          ]
+        },
+        {
+          "artist": "Rolling Stones",
+          "artistEmojis": "🛞🪨",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "UK",
+            "Rock",
+            "1966"
+          ],
+          "song": {
+            "title": "Paint It Black",
+            "emojis": "🎨⚫"
+          }
+        },
+        {
+          "artist": "Beach Boys",
+          "artistEmojis": "🏖️👦",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "USA",
+            "Rock / Pop",
+            "1963"
+          ],
+          "song": {
+            "title": "Surfin’ U.S.A.",
+            "emojis": "🏄🇺🇸"
+          }
+        },
+        {
+          "artist": "The Monkees",
+          "artistEmojis": "🐒🐒",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Pop / Rock",
+            "1966"
+          ],
+          "song": {
+            "title": "I’m a Believer",
+            "emojis": "🙋🛐"
+          }
+        },
+        {
+          "artist": "Mamas & the Papas",
+          "artistEmojis": "👩‍🍼👨‍🍼",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Folk / Pop",
+            "1965"
+          ],
+          "song": {
+            "title": "California Dreamin’",
+            "emojis": "🌴💭"
+          }
         },
         {
           "artist": "Simon & Garfunkel",
-          "difficulty": 5,
-          "hints": ["EN", "Folk rock", "1965 & 1970", "USA"],
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Folk / Rock",
+            "1965 & 1970"
+          ],
           "songs": [
-            {"title": "The Sound of Silence", "emojis": "🔊🤫"},
-            {"title": "Bridge over Troubled Water", "emojis": "🌉🌊"}
+            {
+              "title": "The Sound of Silence",
+              "emojis": "🔊🤫"
+            },
+            {
+              "title": "Bridge over Troubled Water",
+              "emojis": "🌉🌊"
+            }
           ]
         },
         {
-          "artist": "Creedence Clearwater Revival",
-          "difficulty": 7,
-          "hints": ["EN", "Rock", "1969 & 1971", "USA"],
+          "artist": "Neil Diamond",
+          "artistEmojis": "👨💎",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Pop / Rock",
+            "1969"
+          ],
+          "song": {
+            "title": "Sweet Caroline",
+            "emojis": "🍬👩"
+          }
+        },
+        {
+          "artist": "Don McLean",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "Folk / Rock",
+            "1971 & 1972"
+          ],
           "songs": [
-            {"title": "Bad Moon Rising", "emojis": "😈🌙"},
-            {"title": "Have You Ever Seen the Rain", "emojis": "👀🌧️"}
+            {
+              "title": "American Pie",
+              "emojis": "🇺🇸🥧"
+            },
+            {
+              "title": "Vincent",
+              "emojis": "🌻🎨"
+            }
           ]
         },
+        {
+          "artist": "Leonard Cohen",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "Canada",
+            "Folk / Rock",
+            "1984 & 1967"
+          ],
+          "songs": [
+            {
+              "title": "Hallelujah",
+              "emojis": "🙌"
+            },
+            {
+              "title": "So Long, Marianne",
+              "emojis": "👋👩"
+            }
+          ]
+        },
+        {
+          "artist": "Creedence Clearwater Revival (CCR)",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "USA",
+            "Rock",
+            "1969 & 1971"
+          ],
+          "songs": [
+            {
+              "title": "Bad Moon Rising",
+              "emojis": "😈🌙"
+            },
+            {
+              "title": "Have You Ever Seen the Rain",
+              "emojis": "👀🌧️"
+            }
+          ]
+        },
+        {
+          "artist": "Bee Gees",
+          "artistEmojis": "🐝🧀",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "UK / Australia",
+            "Pop / Disco",
+            "1977"
+          ],
+          "song": {
+            "title": "Stayin’ Alive",
+            "emojis": "🕺💓"
+          }
+        },
+        {
+          "artist": "The Who",
+          "difficulty": 7,
+          "hints": [
+            "EN",
+            "UK",
+            "Rock",
+            "1969 & 1978"
+          ],
+          "songs": [
+            {
+              "title": "Pinball Wizard",
+              "emojis": "🕹️🧙"
+            },
+            {
+              "title": "Who Are You",
+              "emojis": "🫵❓"
+            }
+          ]
+        },
+        {
+          "artist": "The Kinks",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "UK",
+            "Rock / Hard rock",
+            "1970 & 1964"
+          ],
+          "songs": [
+            {
+              "title": "Lola",
+              "emojis": "👩💃"
+            },
+            {
+              "title": "All Day and All of the Night",
+              "emojis": "☀️🌃"
+            }
+          ]
+        },
+        {
+          "artist": "Bob Dylan",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "Folk / Rock",
+            "1963 & 1973"
+          ],
+          "songs": [
+            {
+              "title": "Blowin’ in the Wind",
+              "emojis": "🌬️💨"
+            },
+            {
+              "title": "Knockin’ on Heaven’s Door",
+              "emojis": "🚪⬆️"
+            }
+          ]
+        },
+        {
+          "artist": "The Byrds",
+          "artistEmojis": "🐦",
+          "difficulty": 8,
+          "hints": [
+            "EN",
+            "USA",
+            "Folk / Rock",
+            "1965"
+          ],
+          "song": {
+            "title": "Mr. Tambourine Man",
+            "emojis": "🥁👨"
+          }
+        },
+        {
+          "artist": "The Animals",
+          "artistEmojis": "🦁🐘",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "UK",
+            "Blues / R&B",
+            "1964"
+          ],
+          "song": {
+            "title": "House of the Rising Sun",
+            "emojis": "🏠🌅"
+          }
+        },
+        {
+          "artist": "The Zombies",
+          "artistEmojis": "🧟",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "UK",
+            "Pop / Rock",
+            "1964"
+          ],
+          "song": {
+            "title": "She’s Not There",
+            "emojis": "👩🚫"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Flower Power",
+      "rounds": [
+        {
+          "artist": "The Doors",
+          "artistEmojis": "🚪🚪",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "USA",
+            "Rock",
+            "1967"
+          ],
+          "song": {
+            "title": "Light My Fire",
+            "emojis": "💡🔥"
+          }
+        },
+        {
+          "artist": "Lou Reed",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Rock",
+            "1972"
+          ],
+          "songs": [
+            {
+              "title": "Perfect Day",
+              "emojis": "👌☀️"
+            },
+            {
+              "title": "Walk on the Wild Side",
+              "emojis": "🚶🐆"
+            }
+          ]
+        },
+        {
+          "artist": "Bob Marley",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "Jamaica",
+            "Reggae",
+            "1973 & 1974"
+          ],
+          "songs": [
+            {
+              "title": "I Shot the Sheriff",
+              "emojis": "🔫🤠"
+            },
+            {
+              "title": "No Woman, No Cry",
+              "emojis": "🙅‍♀️😢"
+            }
+          ]
+        },
+        {
+          "artist": "Jimi Hendrix",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "USA",
+            "Rock",
+            "1967 & 1966"
+          ],
+          "songs": [
+            {
+              "title": "Purple Haze",
+              "emojis": "🟣🌫️"
+            },
+            {
+              "title": "Hey Joe",
+              "emojis": "📢👨"
+            }
+          ]
+        },
+        {
+          "artist": "Janis Joplin",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Blues / Rock",
+            "1968 & 1971"
+          ],
+          "songs": [
+            {
+              "title": "Piece of My Heart",
+              "emojis": "🧩❤️"
+            },
+            {
+              "title": "Me and Bobby McGee",
+              "emojis": "🙋👨"
+            }
+          ]
+        },
+        {
+          "artist": "Joni Mitchell",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "Canada",
+            "Folk / Pop",
+            "1970"
+          ],
+          "songs": [
+            {
+              "title": "Big Yellow Taxi",
+              "emojis": "🟡🚕"
+            },
+            {
+              "title": "The Circle Game",
+              "emojis": "⭕🎮"
+            }
+          ]
+        },
+        {
+          "artist": "Neil Young",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "Canada",
+            "Folk / Rock",
+            "1972 & 1989"
+          ],
+          "songs": [
+            {
+              "title": "Heart of Gold",
+              "emojis": "❤️🥇"
+            },
+            {
+              "title": "Rockin’ in the Free World",
+              "emojis": "🆓🌍"
+            }
+          ]
+        },
+        {
+          "artist": "Grateful Dead",
+          "artistEmojis": "🙏💀",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Rock",
+            "1987"
+          ],
+          "song": {
+            "title": "Touch of Grey",
+            "emojis": "👆🩶"
+          }
+        },
+        {
+          "artist": "Jefferson Airplane",
+          "artistEmojis": "✈️",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Rock",
+            "1967"
+          ],
+          "song": {
+            "title": "White Rabbit",
+            "emojis": "⚪🐇"
+          }
+        },
+        {
+          "artist": "Crosby, Stills, Nash & Young",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "USA",
+            "Folk / Rock",
+            "1970"
+          ],
+          "songs": [
+            {
+              "title": "Teach Your Children",
+              "emojis": "🧑‍🏫👶"
+            },
+            {
+              "title": "Our House",
+              "emojis": "👥🏠"
+            }
+          ]
+        },
+        {
+          "artist": "Cat Stevens",
+          "artistEmojis": "🐱👨",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "UK",
+            "Folk / Rock",
+            "1971"
+          ],
+          "song": {
+            "title": "Peace Train",
+            "emojis": "🕊️🚂"
+          }
+        },
+        {
+          "artist": "Joan Baez",
+          "difficulty": 8,
+          "hints": [
+            "EN",
+            "USA",
+            "Folk",
+            "1975 & 1971"
+          ],
+          "songs": [
+            {
+              "title": "Diamonds & Rust",
+              "emojis": "💎🟤"
+            },
+            {
+              "title": "Here’s to You",
+              "emojis": "🥂🫵"
+            }
+          ]
+        },
+        {
+          "artist": "The Velvet Underground",
+          "artistEmojis": "🍌🚇",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "Rock",
+            "1966"
+          ],
+          "song": {
+            "title": "Sunday Morning",
+            "emojis": "🌞🌅"
+          }
+        },
+        {
+          "artist": "Van Morrison",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "UK",
+            "Rock / Soul",
+            "1970 & 1967"
+          ],
+          "songs": [
+            {
+              "title": "Moondance",
+              "emojis": "🌙💃"
+            },
+            {
+              "title": "Brown Eyed Girl",
+              "emojis": "🟤👀"
+            }
+          ]
+        },
+        {
+          "artist": "Frank Zappa",
+          "difficulty": 9,
+          "hints": [
+            "EN",
+            "USA",
+            "Rock",
+            "1974 & 1979"
+          ],
+          "songs": [
+            {
+              "title": "Don’t Eat the Yellow Snow",
+              "emojis": "🟡❄️"
+            },
+            {
+              "title": "Dancin’ Fool",
+              "emojis": "🕺🤡"
+            }
+          ]
+        },
+        {
+          "artist": "Jethro Tull",
+          "artistEmojis": "👨🪈",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "UK",
+            "Prog rock / Folk",
+            "1971"
+          ],
+          "song": {
+            "title": "Aqualung",
+            "emojis": "🤿🫁"
+          }
+        },
+        {
+          "artist": "T. Rex",
+          "artistEmojis": "🦖",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "UK",
+            "Rock",
+            "1971"
+          ],
+          "song": {
+            "title": "Get It On",
+            "emojis": "🫴🔛"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stadium Anthems",
+      "rounds": [
         {
           "artist": "Led Zeppelin",
-          "difficulty": 9,
-          "hints": ["EN", "Hard rock", "1970 & 1971", "UK"],
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "UK",
+            "Hard rock",
+            "1971 & 1969"
+          ],
           "songs": [
-            {"title": "Immigrant Song", "emojis": "🧳🎵"},
-            {"title": "Stairway to Heaven", "emojis": "🪜😇"}
+            {
+              "title": "Stairway to Heaven",
+              "emojis": "🪜☁️"
+            },
+            {
+              "title": "Whole Lotta Love",
+              "emojis": "💕💕"
+            }
+          ]
+        },
+        {
+          "artist": "Pink Floyd",
+          "artistEmojis": "🩷🌈",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "UK",
+            "Prog rock",
+            "1979"
+          ],
+          "song": {
+            "title": "Another Brick in the Wall",
+            "emojis": "➕🧱"
+          }
+        },
+        {
+          "artist": "Queen",
+          "artistEmojis": "👸",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "UK",
+            "Rock",
+            "1977"
+          ],
+          "song": {
+            "title": "We Will Rock You",
+            "emojis": "🤘🫵"
+          }
+        },
+        {
+          "artist": "David Bowie",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "UK",
+            "Prog rock / Rock",
+            "1977 & 1969"
+          ],
+          "songs": [
+            {
+              "title": "Heroes",
+              "emojis": "🦸🦸"
+            },
+            {
+              "title": "Space Oddity",
+              "emojis": "🪐👨‍🚀"
+            }
+          ]
+        },
+        {
+          "artist": "Eagles",
+          "artistEmojis": "🦅🦅",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "USA",
+            "Rock",
+            "1977"
+          ],
+          "song": {
+            "title": "Hotel California",
+            "emojis": "🏨🌴"
+          }
+        },
+        {
+          "artist": "Fleetwood Mac",
+          "difficulty": 7,
+          "hints": [
+            "EN",
+            "UK / USA",
+            "Rock / Pop",
+            "1977 & 1976"
+          ],
+          "songs": [
+            {
+              "title": "Dreams",
+              "emojis": "💭💭"
+            },
+            {
+              "title": "Go Your Own Way",
+              "emojis": "🫵🛤️"
+            }
+          ]
+        },
+        {
+          "artist": "Dire Straits",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "UK",
+            "Rock",
+            "1985"
+          ],
+          "songs": [
+            {
+              "title": "Money for Nothing",
+              "emojis": "💰🚫"
+            },
+            {
+              "title": "Walk of Life",
+              "emojis": "🚶🌱"
+            }
+          ]
+        },
+        {
+          "artist": "Bruce Springsteen",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Rock",
+            "1975 & 1984"
+          ],
+          "songs": [
+            {
+              "title": "Born to Run",
+              "emojis": "👶🏃"
+            },
+            {
+              "title": "Born in the U.S.A.",
+              "emojis": "👶🇺🇸"
+            }
+          ]
+        },
+        {
+          "artist": "Billy Joel",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Pop / Rock",
+            "1973 & 1983"
+          ],
+          "songs": [
+            {
+              "title": "Piano Man",
+              "emojis": "🎹👨"
+            },
+            {
+              "title": "Uptown Girl",
+              "emojis": "⬆️👧"
+            }
           ]
         },
         {
           "artist": "Elton John",
           "difficulty": 3,
-          "hints": ["EN", "Pop rock", "1971 & 1972", "UK"],
+          "hints": [
+            "EN",
+            "UK",
+            "Pop / Rock",
+            "1972 & 1970"
+          ],
           "songs": [
-            {"title": "Tiny Dancer", "emojis": "🤏💃"},
-            {"title": "Rocket Man", "emojis": "🚀👨"}
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Disco, soul & 80s pop",
-      "rounds": [
-        {
-          "artist": "ABBA",
-          "difficulty": 5,
-          "hints": ["EN", "Pop", "1976", "Sweden"],
-          "songs": [
-            {"title": "Dancing Queen", "emojis": "💃👑"},
-            {"title": "Money, Money, Money", "emojis": "💰💰"}
+            {
+              "title": "Rocket Man",
+              "emojis": "🚀👨"
+            },
+            {
+              "title": "Your Song",
+              "emojis": "🫵🎶"
+            }
           ]
         },
         {
-          "artist": "Bob Marley & The Wailers",
+          "artist": "Bon Jovi",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Hard rock",
+            "1986 & 2000"
+          ],
+          "songs": [
+            {
+              "title": "Livin’ on a Prayer",
+              "emojis": "🌱🙏"
+            },
+            {
+              "title": "It’s My Life",
+              "emojis": "🙋🌱"
+            }
+          ]
+        },
+        {
+          "artist": "Europe",
+          "artistEmojis": "🇪🇺",
           "difficulty": 3,
-          "hints": ["EN", "Reggae", "1973 & 1977", "Jamaica"],
+          "hints": [
+            "EN",
+            "Sweden",
+            "Hard rock",
+            "1986"
+          ],
+          "song": {
+            "title": "The Final Countdown",
+            "emojis": "🔚⏳"
+          }
+        },
+        {
+          "artist": "U2",
+          "artistEmojis": "🚇2️⃣",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "Ireland",
+            "Rock",
+            "1983"
+          ],
+          "song": {
+            "title": "Sunday Bloody Sunday",
+            "emojis": "🩸🌞"
+          }
+        },
+        {
+          "artist": "Billy Idol",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "UK",
+            "Rock",
+            "1982 & 1981"
+          ],
           "songs": [
-            {"title": "I Shot the Sheriff", "emojis": "🔫🤠"},
-            {"title": "Three Little Birds", "emojis": "3️⃣🐦"}
+            {
+              "title": "White Wedding",
+              "emojis": "⚪💒"
+            },
+            {
+              "title": "Dancing with Myself",
+              "emojis": "🕺🙋"
+            }
           ]
         },
         {
-          "artist": "Earth, Wind & Fire",
-          "artistEmojis": "🌍🔥",
-          "difficulty": 9,
-          "hints": ["EN", "Funk", "1978", "USA"],
-          "song": {"title": "September", "emojis": "🍂📅"}
-        },
-        {
-          "artist": "Michael Jackson",
-          "difficulty": 4,
-          "hints": ["EN", "Pop", "1982 & 1991", "USA"],
-          "songs": [{"title": "Thriller", "emojis": "🧟🌕"}, {"title": "Black or White", "emojis": "⚫⚪"}]
-        },
-        {
-          "artist": "Culture Club",
-          "artistEmojis": "🎭♣️",
-          "difficulty": 5,
-          "hints": ["EN", "Pop", "1983", "UK"],
-          "song": {"title": "Karma Chameleon", "emojis": "🦎"}
-        },
-        {
-          "artist": "Prince",
-          "artistEmojis": "🤴",
-          "difficulty": 5,
-          "hints": ["EN", "Pop", "1984", "USA"],
-          "song": {"title": "Purple Rain", "emojis": "🟣🌧️"}
-        },
-        {
-          "artist": "Aretha Franklin",
-          "difficulty": 5,
-          "hints": ["EN", "Soul", "1967 & 1968", "USA"],
-          "songs": [{"title": "Respect", "emojis": "🫡"}, {"title": "Think", "emojis": "🤔"}]
-        },
-        {
-          "artist": "Bill Withers",
+          "artist": "Genesis",
           "difficulty": 7,
-          "hints": ["EN", "Soul", "1971 & 1972", "USA"],
+          "hints": [
+            "EN",
+            "UK",
+            "Prog rock / Pop",
+            "1986"
+          ],
           "songs": [
-            {"title": "Ain’t No Sunshine", "emojis": "🚫☀️"},
-            {"title": "Lean on Me", "emojis": "🫂"}
+            {
+              "title": "Invisible Touch",
+              "emojis": "🫥✋"
+            },
+            {
+              "title": "Land of Confusion",
+              "emojis": "🏞️😵‍💫"
+            }
           ]
-        },
-        {
-          "artist": "Stevie Wonder",
-          "difficulty": 4,
-          "hints": ["EN", "Soul", "1972 & 1984", "USA"],
-          "songs": [
-            {"title": "Superstition", "emojis": "🐈‍⬛🪜"},
-            {"title": "I Just Called to Say I Love You", "emojis": "📞❤️"}
-          ]
-        },
-        {
-          "artist": "Gloria Gaynor",
-          "difficulty": 6,
-          "hints": ["EN", "Disco", "1974 & 1978", "USA"],
-          "songs": [
-            {"title": "Never Can Say Goodbye", "emojis": "🚫👋"},
-            {"title": "I Will Survive", "emojis": "🏝️💪"}
-          ]
-        },
-        {
-          "artist": "Bee Gees",
-          "artistEmojis": "🐝🐝",
-          "difficulty": 9,
-          "hints": ["EN", "Disco", "1977", "UK"],
-          "song": {"title": "Stayin’ Alive", "emojis": "🫀🕺"}
-        },
-        {
-          "artist": "Village People",
-          "artistEmojis": "👷🤠",
-          "difficulty": 4,
-          "hints": ["EN", "Disco", "1979", "USA"],
-          "song": {"title": "In the Navy", "emojis": "⚓🚢"}
-        },
-        {
-          "artist": "Kool & the Gang",
-          "artistEmojis": "😎👥",
-          "difficulty": 5,
-          "hints": ["EN", "Funk", "1980", "USA"],
-          "song": {"title": "Celebration", "emojis": "🎉🥳"}
-        },
-        {
-          "artist": "Survivor",
-          "artistEmojis": "🏝️🏆",
-          "difficulty": 9,
-          "hints": ["EN", "Rock", "1982", "USA"],
-          "song": {"title": "Eye of the Tiger", "emojis": "👁️🐯"}
-        },
-        {
-          "artist": "The Weather Girls",
-          "artistEmojis": "🌦️👯‍♀️",
-          "difficulty": 4,
-          "hints": ["EN", "Disco", "1982", "USA"],
-          "song": {"title": "It’s Raining Men", "emojis": "🌧️👨"}
         },
         {
           "artist": "Toto",
-          "artistEmojis": "🐶🌪️",
-          "difficulty": 6,
-          "hints": ["EN", "Pop rock", "1982", "USA"],
-          "song": {"title": "Africa", "emojis": "🌍🦁"}
-        },
-        {
-          "artist": "Eurythmics",
-          "difficulty": 6,
-          "hints": ["EN", "Synth-pop", "1983 & 1985", "UK"],
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Rock / Pop",
+            "1982"
+          ],
           "songs": [
-            {"title": "Sweet Dreams (Are Made of This)", "emojis": "🍬💭"},
-            {"title": "There Must Be an Angel", "emojis": "👼"}
+            {
+              "title": "Africa",
+              "emojis": "🌍🦁"
+            },
+            {
+              "title": "Rosanna",
+              "emojis": "🌹👩"
+            }
           ]
         },
         {
-          "artist": "Madonna",
-          "difficulty": 8,
-          "hints": ["EN", "Pop", "1984 & 1989", "USA"],
+          "artist": "Foreigner",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "UK / USA",
+            "Rock",
+            "1977 & 1978"
+          ],
           "songs": [
-            {"title": "Material Girl", "emojis": "💰👧"},
-            {"title": "Like a Prayer", "emojis": "👍🙏"}
-          ]
-        },
-        {
-          "artist": "Tina Turner",
-          "difficulty": 8,
-          "hints": ["EN", "Pop", "1984 & 1989", "USA"],
-          "songs": [
-            {"title": "What’s Love Got to Do with It", "emojis": "❓❤️"},
-            {"title": "The Best", "emojis": "🥇"}
-          ]
-        },
-        {
-          "artist": "Whitney Houston",
-          "difficulty": 7,
-          "hints": ["EN", "Pop", "1987 & 1992", "USA"],
-          "songs": [
-            {"title": "I Wanna Dance with Somebody", "emojis": "💃👤"},
-            {"title": "I Will Always Love You", "emojis": "♾️❤️"}
+            {
+              "title": "Cold as Ice",
+              "emojis": "🥶🧊"
+            },
+            {
+              "title": "Hot Blooded",
+              "emojis": "🔥🩸"
+            }
           ]
         }
       ]
     },
     {
-      "name": "Indie & alternative",
+      "name": "Bluesy Riffs",
       "rounds": [
         {
-          "artist": "Red Hot Chili Peppers",
-          "artistEmojis": "🔥🌶️",
-          "difficulty": 8,
-          "hints": ["EN", "Funk rock", "1991", "USA"],
-          "song": {"title": "Under the Bridge", "emojis": "👇🌉"}
+          "artist": "ZZ Top",
+          "artistEmojis": "💤🔝",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "Blues / Hard rock",
+            "1983"
+          ],
+          "song": {
+            "title": "Sharp Dressed Man",
+            "emojis": "👔👨"
+          }
         },
         {
-          "artist": "Coldplay",
-          "difficulty": 8,
-          "hints": ["EN", "Rock", "2000 & 2014", "UK"],
+          "artist": "The Black Keys",
+          "artistEmojis": "⚫🗝️",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Blues / Rock",
+            "2011"
+          ],
+          "song": {
+            "title": "Lonely Boy",
+            "emojis": "😔👦"
+          }
+        },
+        {
+          "artist": "The White Stripes",
+          "artistEmojis": "⚪🦓",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Rock",
+            "2003"
+          ],
+          "song": {
+            "title": "Seven Nation Army",
+            "emojis": "7️⃣🪖"
+          }
+        },
+        {
+          "artist": "Cream",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "UK",
+            "Blues / Rock",
+            "1967 & 1968"
+          ],
           "songs": [
-            {"title": "Yellow", "emojis": "🟡"},
-            {"title": "A Sky Full of Stars", "emojis": "🌌⭐"}
+            {
+              "title": "Sunshine of Your Love",
+              "emojis": "☀️❤️"
+            },
+            {
+              "title": "White Room",
+              "emojis": "⚪🛋️"
+            }
           ]
         },
         {
-          "artist": "The Killers",
-          "artistEmojis": "🔪",
-          "difficulty": 9,
-          "hints": ["EN", "Indie rock", "2003", "USA"],
-          "song": {"title": "Mr. Brightside", "emojis": "👨☀️"}
+          "artist": "Eric Clapton",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "UK",
+            "Blues / Rock",
+            "1992 & 1977"
+          ],
+          "songs": [
+            {
+              "title": "Tears in Heaven",
+              "emojis": "😢⬆️"
+            },
+            {
+              "title": "Wonderful Tonight",
+              "emojis": "🤩🌃"
+            }
+          ]
         },
         {
-          "artist": "Gorillaz",
-          "artistEmojis": "🦍",
-          "difficulty": 9,
-          "hints": ["EN", "Alternative", "2005", "UK"],
-          "song": {"title": "Feel Good Inc.", "emojis": "😊🏢"}
-        },
-        {
-          "artist": "Arctic Monkeys",
-          "artistEmojis": "🧊🐒",
+          "artist": "Stevie Ray Vaughan",
           "difficulty": 7,
-          "hints": ["EN", "Indie rock", "2005", "UK"],
-          "song": {"title": "I Bet You Look Good on the Dancefloor", "emojis": "🎲🪩"}
-        },
-        {
-          "artist": "Snow Patrol",
-          "artistEmojis": "❄️👮",
-          "difficulty": 6,
-          "hints": ["EN", "Alternative", "2006", "UK"],
-          "song": {"title": "Chasing Cars", "emojis": "🏃🚗"}
-        },
-        {
-          "artist": "Imagine Dragons",
-          "artistEmojis": "💭🐉",
-          "difficulty": 9,
-          "hints": ["EN", "Pop rock", "2017", "USA"],
-          "song": {"title": "Thunder", "emojis": "🌩️"}
-        },
-        {
-          "artist": "Nirvana",
-          "difficulty": 9,
-          "hints": ["EN", "Grunge", "1991 & 1993", "USA"],
+          "hints": [
+            "EN",
+            "USA",
+            "Blues / Rock",
+            "1983"
+          ],
           "songs": [
-            {"title": "Smells Like Teen Spirit", "emojis": "👃👻"},
-            {"title": "Heart-Shaped Box", "emojis": "❤️📦"}
+            {
+              "title": "Pride and Joy",
+              "emojis": "🏳️‍🌈😄"
+            },
+            {
+              "title": "Texas Flood",
+              "emojis": "🤠🌊"
+            }
           ]
         },
         {
-          "artist": "R.E.M.",
-          "artistEmojis": "😴👁️",
+          "artist": "The Allman Brothers Band",
+          "difficulty": 8,
+          "hints": [
+            "EN",
+            "USA",
+            "Rock",
+            "1973 & 1970"
+          ],
+          "songs": [
+            {
+              "title": "Ramblin’ Man",
+              "emojis": "🚶👨"
+            },
+            {
+              "title": "Midnight Rider",
+              "emojis": "🕛🐎"
+            }
+          ]
+        },
+        {
+          "artist": "Lynyrd Skynyrd",
           "difficulty": 4,
-          "hints": ["EN", "Alternative rock", "1991", "USA"],
-          "song": {"title": "Losing My Religion", "emojis": "❌⛪"}
+          "hints": [
+            "EN",
+            "USA",
+            "Rock",
+            "1974 & 1973"
+          ],
+          "songs": [
+            {
+              "title": "Sweet Home Alabama",
+              "emojis": "🍬🏠"
+            },
+            {
+              "title": "Free Bird",
+              "emojis": "🆓🐦"
+            }
+          ]
         },
         {
-          "artist": "The Cure",
-          "artistEmojis": "💊",
-          "difficulty": 8,
-          "hints": ["EN", "Alternative rock", "1992", "UK"],
-          "song": {"title": "Friday I’m in Love", "emojis": "📅😍"}
+          "artist": "Gary Moore",
+          "difficulty": 7,
+          "hints": [
+            "EN",
+            "UK",
+            "Blues / Rock",
+            "1990 & 1979"
+          ],
+          "songs": [
+            {
+              "title": "Still Got the Blues",
+              "emojis": "🔵😔"
+            },
+            {
+              "title": "Parisienne Walkways",
+              "emojis": "🇫🇷🚶"
+            }
+          ]
         },
         {
-          "artist": "The Cranberries",
-          "difficulty": 8,
-          "hints": ["EN", "Alternative rock", "1992 & 1994", "Ireland"],
-          "songs": [{"title": "Dreams", "emojis": "💤💭"}, {"title": "Zombie", "emojis": "🧟"}]
-        },
-        {
-          "artist": "Oasis",
-          "artistEmojis": "🏜️🌴",
-          "difficulty": 4,
-          "hints": ["EN", "Britpop", "1995", "UK"],
-          "song": {"title": "Wonderwall", "emojis": "😮🧱"}
-        },
-        {
-          "artist": "The Smashing Pumpkins",
-          "artistEmojis": "🔨🎃",
-          "difficulty": 8,
-          "hints": ["EN", "Alternative rock", "1995", "USA"],
-          "song": {"title": "Bullet with Butterfly Wings", "emojis": "🔫🦋"}
-        },
-        {
-          "artist": "Blur",
-          "artistEmojis": "🌫️",
+          "artist": "Rory Gallagher",
           "difficulty": 9,
-          "hints": ["EN", "Britpop", "1997", "UK"],
-          "song": {"title": "Song 2", "emojis": "🎵2️⃣"}
+          "hints": [
+            "EN",
+            "Ireland",
+            "Blues / Rock",
+            "1976 & 1973"
+          ],
+          "songs": [
+            {
+              "title": "Moonchild",
+              "emojis": "🌙👶"
+            },
+            {
+              "title": "A Million Miles Away",
+              "emojis": "🛣️🌌"
+            }
+          ]
         },
         {
-          "artist": "Radiohead",
-          "artistEmojis": "📻👤",
-          "difficulty": 4,
-          "hints": ["EN", "Alternative rock", "1997", "UK"],
-          "song": {"title": "Karma Police", "emojis": "☯️👮"}
+          "artist": "Johnny Winter",
+          "artistEmojis": "👨❄️",
+          "difficulty": 9,
+          "hints": [
+            "EN",
+            "USA",
+            "Blues / Rock",
+            "1970"
+          ],
+          "song": {
+            "title": "Rock and Roll, Hoochie Koo",
+            "emojis": "🤘🕺"
+          }
         },
+        {
+          "artist": "George Thorogood",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Blues / Rock",
+            "1982 & 1985"
+          ],
+          "songs": [
+            {
+              "title": "Bad to the Bone",
+              "emojis": "😈🦴"
+            },
+            {
+              "title": "I Drink Alone",
+              "emojis": "🍺🧍"
+            }
+          ]
+        },
+        {
+          "artist": "Jeff Beck",
+          "difficulty": 8,
+          "hints": [
+            "EN",
+            "UK",
+            "Blues / Jazz",
+            "1967"
+          ],
+          "songs": [
+            {
+              "title": "Hi Ho Silver Lining",
+              "emojis": "🥈☁️"
+            },
+            {
+              "title": "Beck’s Bolero",
+              "emojis": "💃🎸"
+            }
+          ]
+        },
+        {
+          "artist": "Free",
+          "artistEmojis": "🆓",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "UK",
+            "Hard rock / Blues",
+            "1970"
+          ],
+          "song": {
+            "title": "All Right Now",
+            "emojis": "🆗⏰"
+          }
+        },
+        {
+          "artist": "Joe Bonamassa",
+          "difficulty": 9,
+          "hints": [
+            "EN",
+            "USA",
+            "Blues / Rock",
+            "2007 & 2011"
+          ],
+          "songs": [
+            {
+              "title": "Sloe Gin",
+              "emojis": "🍸🫐"
+            },
+            {
+              "title": "Dust Bowl",
+              "emojis": "🏜️🥣"
+            }
+          ]
+        },
+        {
+          "artist": "The Black Crowes",
+          "artistEmojis": "🐦‍⬛🐦‍⬛",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Rock / Blues",
+            "1990"
+          ],
+          "song": {
+            "title": "She Talks to Angels",
+            "emojis": "👩👼"
+          }
+        },
+        {
+          "artist": "Santana",
+          "difficulty": 5,
+          "hints": [
+            "EN / ES",
+            "USA",
+            "Rock",
+            "1970"
+          ],
+          "songs": [
+            {
+              "title": "Black Magic Woman",
+              "emojis": "🪄👩"
+            },
+            {
+              "title": "Oye Como Va",
+              "emojis": "👂🕺"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Loud and Proud",
+      "rounds": [
+        {
+          "artist": "AC/DC",
+          "artistEmojis": "🔌🔋",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "Australia",
+            "Hard rock",
+            "1979"
+          ],
+          "song": {
+            "title": "Highway to Hell",
+            "emojis": "🛣️😈"
+          }
+        },
+        {
+          "artist": "Deep Purple",
+          "artistEmojis": "⬇️🟣",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "UK",
+            "Hard rock",
+            "1972"
+          ],
+          "song": {
+            "title": "Smoke on the Water",
+            "emojis": "🚬🌊"
+          }
+        },
+        {
+          "artist": "Black Sabbath",
+          "artistEmojis": "⚫🕍",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "UK",
+            "Metal",
+            "1970"
+          ],
+          "song": {
+            "title": "Paranoid",
+            "emojis": "😨👀"
+          }
+        },
+        {
+          "artist": "Motörhead",
+          "artistEmojis": "🏍️☠️",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "UK",
+            "Metal / Hard rock",
+            "1980"
+          ],
+          "song": {
+            "title": "Ace of Spades",
+            "emojis": "🔝♠️"
+          }
+        },
+        {
+          "artist": "Metallica",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "USA",
+            "Metal",
+            "1991"
+          ],
+          "songs": [
+            {
+              "title": "Enter Sandman",
+              "emojis": "🚪🏖️"
+            },
+            {
+              "title": "Nothing Else Matters",
+              "emojis": "🚫🤷"
+            }
+          ]
+        },
+        {
+          "artist": "Kiss",
+          "artistEmojis": "💋",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Hard rock",
+            "1975"
+          ],
+          "song": {
+            "title": "Rock and Roll All Nite",
+            "emojis": "🤘🌃"
+          }
+        },
+        {
+          "artist": "Guns N’ Roses",
+          "artistEmojis": "🔫🌹",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "USA",
+            "Hard rock",
+            "1987"
+          ],
+          "song": {
+            "title": "Sweet Child o’ Mine",
+            "emojis": "🍬👶"
+          }
+        },
+        {
+          "artist": "Iron Maiden",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "UK",
+            "Metal",
+            "1982"
+          ],
+          "songs": [
+            {
+              "title": "Run to the Hills",
+              "emojis": "🏃⛰️"
+            },
+            {
+              "title": "The Number of the Beast",
+              "emojis": "🔢😈"
+            }
+          ]
+        },
+        {
+          "artist": "Judas Priest",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "UK",
+            "Metal",
+            "1980 & 1990"
+          ],
+          "songs": [
+            {
+              "title": "Breaking the Law",
+              "emojis": "💥⚖️"
+            },
+            {
+              "title": "Painkiller",
+              "emojis": "💊💀"
+            }
+          ]
+        },
+        {
+          "artist": "Slayer",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "USA",
+            "Metal",
+            "1986"
+          ],
+          "songs": [
+            {
+              "title": "Raining Blood",
+              "emojis": "🌧️🩸"
+            },
+            {
+              "title": "Angel of Death",
+              "emojis": "👼💀"
+            }
+          ]
+        },
+        {
+          "artist": "Megadeth",
+          "difficulty": 8,
+          "hints": [
+            "EN",
+            "USA",
+            "Metal",
+            "1992 & 1986"
+          ],
+          "songs": [
+            {
+              "title": "Symphony of Destruction",
+              "emojis": "🎻💥"
+            },
+            {
+              "title": "Peace Sells",
+              "emojis": "🕊️💰"
+            }
+          ]
+        },
+        {
+          "artist": "Scorpions",
+          "artistEmojis": "🦂🦂",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "Germany",
+            "Hard rock",
+            "1990"
+          ],
+          "song": {
+            "title": "Wind of Change",
+            "emojis": "🌬️🔄"
+          }
+        },
+        {
+          "artist": "Van Halen",
+          "difficulty": 7,
+          "hints": [
+            "EN",
+            "USA",
+            "Hard rock",
+            "1984"
+          ],
+          "songs": [
+            {
+              "title": "Jump",
+              "emojis": "🤸"
+            },
+            {
+              "title": "Panama",
+              "emojis": "🇵🇦"
+            }
+          ]
+        },
+        {
+          "artist": "Aerosmith",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "USA",
+            "Hard rock",
+            "1973 & 1975"
+          ],
+          "songs": [
+            {
+              "title": "Dream On",
+              "emojis": "💭🔛"
+            },
+            {
+              "title": "Walk This Way",
+              "emojis": "🚶👉"
+            }
+          ]
+        },
+        {
+          "artist": "Mötley Crüe",
+          "difficulty": 7,
+          "hints": [
+            "EN",
+            "USA",
+            "Metal / Hard rock",
+            "1989 & 1987"
+          ],
+          "songs": [
+            {
+              "title": "Kickstart My Heart",
+              "emojis": "🦶❤️"
+            },
+            {
+              "title": "Girls, Girls, Girls",
+              "emojis": "👩👩"
+            }
+          ]
+        },
+        {
+          "artist": "Alice Cooper",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "Hard rock",
+            "1972 & 1989"
+          ],
+          "songs": [
+            {
+              "title": "School’s Out",
+              "emojis": "🏫🏃"
+            },
+            {
+              "title": "Poison",
+              "emojis": "🧪☠️"
+            }
+          ]
+        },
+        {
+          "artist": "Rush",
+          "artistEmojis": "🏃💨",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "Canada",
+            "Prog rock / Hard rock",
+            "1981"
+          ],
+          "song": {
+            "title": "Tom Sawyer",
+            "emojis": "👦🖌️"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Heavy Anger",
+      "rounds": [
         {
           "artist": "Linkin Park",
           "artistEmojis": "🔗🏞️",
           "difficulty": 4,
-          "hints": ["EN", "Nu metal", "2000", "USA"],
-          "song": {"title": "In the End", "emojis": "👉🔚"}
+          "hints": [
+            "EN",
+            "USA",
+            "Metal / Alternative",
+            "2000"
+          ],
+          "song": {
+            "title": "In the End",
+            "emojis": "🔚"
+          }
         },
         {
-          "artist": "The White Stripes",
-          "artistEmojis": "⬜🦓",
-          "difficulty": 9,
-          "hints": ["EN", "Garage rock", "2003", "USA"],
-          "song": {"title": "Seven Nation Army", "emojis": "7️⃣🪖"}
+          "artist": "Limp Bizkit",
+          "artistEmojis": "🩼🍪",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Metal",
+            "1999"
+          ],
+          "song": {
+            "title": "Break Stuff",
+            "emojis": "💥🏺"
+          }
+        },
+        {
+          "artist": "Rage Against the Machine",
+          "artistEmojis": "🤬⚙️",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Metal",
+            "1992"
+          ],
+          "song": {
+            "title": "Killing in the Name",
+            "emojis": "💀📛"
+          }
+        },
+        {
+          "artist": "Nine Inch Nails",
+          "artistEmojis": "📏💅",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "Alternative",
+            "1994"
+          ],
+          "song": {
+            "title": "Hurt",
+            "emojis": "🤕"
+          }
+        },
+        {
+          "artist": "Korn",
+          "artistEmojis": "🌽",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Metal",
+            "1998"
+          ],
+          "song": {
+            "title": "Freak on a Leash",
+            "emojis": "🤪🦮"
+          }
+        },
+        {
+          "artist": "System of a Down",
+          "artistEmojis": "🖥️⬇️",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "Metal",
+            "2001"
+          ],
+          "song": {
+            "title": "Chop Suey!",
+            "emojis": "🪓🥡"
+          }
+        },
+        {
+          "artist": "Deftones",
+          "artistEmojis": "🧏🎶",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "Metal",
+            "2000"
+          ],
+          "song": {
+            "title": "Change (In the House of Flies)",
+            "emojis": "🔄🪰"
+          }
+        },
+        {
+          "artist": "Slipknot",
+          "artistEmojis": "🩲🪢",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Metal",
+            "2004"
+          ],
+          "song": {
+            "title": "Duality",
+            "emojis": "☯️"
+          }
+        },
+        {
+          "artist": "Papa Roach",
+          "artistEmojis": "👨‍🍼🪳",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Metal",
+            "2000"
+          ],
+          "song": {
+            "title": "Last Resort",
+            "emojis": "🔚🏝️"
+          }
+        },
+        {
+          "artist": "Disturbed",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "Metal",
+            "2000 & 2015"
+          ],
+          "songs": [
+            {
+              "title": "Down with the Sickness",
+              "emojis": "⬇️🤒"
+            },
+            {
+              "title": "The Sound of Silence",
+              "emojis": "🔊🤫"
+            }
+          ]
+        },
+        {
+          "artist": "Marilyn Manson",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "Metal / Hard rock",
+            "1996 & 1995"
+          ],
+          "songs": [
+            {
+              "title": "The Beautiful People",
+              "emojis": "😍👥"
+            },
+            {
+              "title": "Sweet Dreams (Are Made of This)",
+              "emojis": "🍬💭"
+            }
+          ]
+        },
+        {
+          "artist": "Rob Zombie",
+          "artistEmojis": "🧟‍♂️",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "USA",
+            "Metal",
+            "1998"
+          ],
+          "song": {
+            "title": "Dragula",
+            "emojis": "🧛"
+          }
+        },
+        {
+          "artist": "Incubus",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "USA",
+            "Alternative",
+            "2000 & 2001"
+          ],
+          "songs": [
+            {
+              "title": "Drive",
+              "emojis": "🚗"
+            },
+            {
+              "title": "Warning",
+              "emojis": "⚠️"
+            }
+          ]
+        },
+        {
+          "artist": "Stone Temple Pilots",
+          "artistEmojis": "🏛️👨‍✈️",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Grunge / Alternative",
+            "1993"
+          ],
+          "song": {
+            "title": "Plush",
+            "emojis": "🧸"
+          }
+        },
+        {
+          "artist": "Pantera",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Metal",
+            "1992 & 1990"
+          ],
+          "songs": [
+            {
+              "title": "Walk",
+              "emojis": "🚶"
+            },
+            {
+              "title": "Cowboys from Hell",
+              "emojis": "🤠😈"
+            }
+          ]
+        },
+        {
+          "artist": "Alice in Chains",
+          "artistEmojis": "👧⛓️",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Grunge / Metal",
+            "1991"
+          ],
+          "song": {
+            "title": "Man in the Box",
+            "emojis": "👨📦"
+          }
+        },
+        {
+          "artist": "Soundgarden",
+          "artistEmojis": "🔊🌷",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Grunge / Metal",
+            "1994"
+          ],
+          "song": {
+            "title": "Black Hole Sun",
+            "emojis": "🕳️☀️"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Punk’s Not Dead",
+      "rounds": [
+        {
+          "artist": "The Clash",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "UK",
+            "Punk",
+            "1979 & 1982"
+          ],
+          "songs": [
+            {
+              "title": "London Calling",
+              "emojis": "💂‍♂️📞"
+            },
+            {
+              "title": "Should I Stay or Should I Go",
+              "emojis": "🧍🚶"
+            }
+          ]
+        },
+        {
+          "artist": "Sex Pistols",
+          "artistEmojis": "👩‍❤️‍💋‍👨🔫",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "UK",
+            "Punk",
+            "1977"
+          ],
+          "song": {
+            "title": "God Save the Queen",
+            "emojis": "💾👸"
+          }
+        },
+        {
+          "artist": "Ramones",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "USA",
+            "Punk",
+            "1976 & 1989"
+          ],
+          "songs": [
+            {
+              "title": "Blitzkrieg Bop",
+              "emojis": "⚡🕺"
+            },
+            {
+              "title": "Pet Sematary",
+              "emojis": "🐶🪦"
+            }
+          ]
+        },
+        {
+          "artist": "Buzzcocks",
+          "artistEmojis": "🚌🐓",
+          "difficulty": 8,
+          "hints": [
+            "EN",
+            "UK",
+            "Punk",
+            "1978"
+          ],
+          "song": {
+            "title": "Ever Fallen in Love (With Someone You Shouldn’t’ve)",
+            "emojis": "🍂🥰"
+          }
+        },
+        {
+          "artist": "The Undertones",
+          "artistEmojis": "👇🎶",
+          "difficulty": 7,
+          "hints": [
+            "EN",
+            "UK",
+            "Punk / Pop",
+            "1978"
+          ],
+          "song": {
+            "title": "Teenage Kicks",
+            "emojis": "🧒🦶"
+          }
         },
         {
           "artist": "Green Day",
           "artistEmojis": "🟢📅",
-          "difficulty": 7,
-          "hints": ["EN", "Punk rock", "2004", "USA"],
-          "song": {"title": "Boulevard of Broken Dreams", "emojis": "🛣️💔"}
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Punk",
+            "1994"
+          ],
+          "song": {
+            "title": "Basket Case",
+            "emojis": "🧺💼"
+          }
         },
         {
-          "artist": "Florence + the Machine",
-          "artistEmojis": "👩⚙️",
+          "artist": "The Offspring",
+          "artistEmojis": "📴🌱",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "Punk",
+            "1998"
+          ],
+          "song": {
+            "title": "Pretty Fly (for a White Guy)",
+            "emojis": "💄🪰"
+          }
+        },
+        {
+          "artist": "Bloodhound Gang",
+          "artistEmojis": "🩸🐕",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "Alternative / Metal",
+            "1999"
+          ],
+          "song": {
+            "title": "The Bad Touch",
+            "emojis": "😈🤚"
+          }
+        },
+        {
+          "artist": "Iggy Pop & the Stooges",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "USA",
+            "Punk",
+            "1977 & 1969"
+          ],
+          "songs": [
+            {
+              "title": "Lust for Life",
+              "emojis": "❤️‍🔥🌱"
+            },
+            {
+              "title": "I Wanna Be Your Dog",
+              "emojis": "🙋🐕"
+            }
+          ]
+        },
+        {
+          "artist": "The Addicts",
+          "artistEmojis": "🕰️🍊",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "UK",
+            "Punk",
+            "1982"
+          ],
+          "song": {
+            "title": "Joker in the Pack",
+            "emojis": "🃏📦"
+          }
+        },
+        {
+          "artist": "Dead Kennedys",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "Punk",
+            "1980 & 1979"
+          ],
+          "songs": [
+            {
+              "title": "Holiday in Cambodia",
+              "emojis": "🧳🇰🇭"
+            },
+            {
+              "title": "California Über Alles",
+              "emojis": "🌴🇩🇪"
+            }
+          ]
+        },
+        {
+          "artist": "Bad Religion",
+          "artistEmojis": "🚫✝️",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "Punk",
+            "1994"
+          ],
+          "song": {
+            "title": "21st Century (Digital Boy)",
+            "emojis": "💻👦"
+          }
+        },
+        {
+          "artist": "Blink-182",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "USA",
+            "Punk",
+            "1999"
+          ],
+          "songs": [
+            {
+              "title": "What’s My Age Again?",
+              "emojis": "🎂❓"
+            },
+            {
+              "title": "All the Small Things",
+              "emojis": "🤏🏺"
+            }
+          ]
+        },
+        {
+          "artist": "The Stranglers",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "UK",
+            "Punk / New wave",
+            "1982 & 1977"
+          ],
+          "songs": [
+            {
+              "title": "Golden Brown",
+              "emojis": "🥇🟤"
+            },
+            {
+              "title": "No More Heroes",
+              "emojis": "🚫🦸"
+            }
+          ]
+        },
+        {
+          "artist": "Patti Smith",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "USA",
+            "Punk",
+            "1978 & 1988"
+          ],
+          "songs": [
+            {
+              "title": "Because the Night",
+              "emojis": "🌃"
+            },
+            {
+              "title": "People Have the Power",
+              "emojis": "👥💪"
+            }
+          ]
+        },
+        {
+          "artist": "New York Dolls",
+          "artistEmojis": "🗽🪆",
           "difficulty": 4,
-          "hints": ["EN", "Indie pop", "2008", "UK"],
-          "song": {"title": "Dog Days Are Over", "emojis": "🐶🔚"}
+          "hints": [
+            "EN",
+            "USA",
+            "Punk / Rock",
+            "1973"
+          ],
+          "song": {
+            "title": "Personality Crisis",
+            "emojis": "🎭🚨"
+          }
         },
         {
-          "artist": "The Black Keys",
-          "artistEmojis": "⚫🔑",
-          "difficulty": 7,
-          "hints": ["EN", "Blues rock", "2011", "USA"],
-          "song": {"title": "Lonely Boy", "emojis": "😔👦"}
+          "artist": "UK Subs",
+          "artistEmojis": "🇬🇧🚢",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "UK",
+            "Punk",
+            "1980"
+          ],
+          "song": {
+            "title": "Warhead",
+            "emojis": "🪖🗿"
+          }
         }
       ]
     },
     {
-      "name": "Modern pop & hip-hop",
+      "name": "Synthetic New Wave",
       "rounds": [
         {
-          "artist": "Snoop Dogg",
-          "artistEmojis": "🐶",
-          "difficulty": 7,
-          "hints": ["EN", "Hip-hop", "2004", "USA"],
-          "song": {"title": "Drop It Like It’s Hot", "emojis": "💧🔥"}
-        },
-        {
-          "artist": "Shakira",
-          "difficulty": 6,
-          "hints": ["EN", "Pop", "2006 & 2009", "Colombia"],
+          "artist": "Blondie",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "New wave / Pop",
+            "1979 & 1980"
+          ],
           "songs": [
-            {"title": "Hips Don’t Lie", "emojis": "💃🤥"},
-            {"title": "She Wolf", "emojis": "👩🐺"}
+            {
+              "title": "Heart of Glass",
+              "emojis": "❤️🥛"
+            },
+            {
+              "title": "The Tide Is High",
+              "emojis": "🌊⬆️"
+            }
           ]
         },
         {
-          "artist": "Rihanna",
+          "artist": "The Police",
+          "artistEmojis": "👮‍♂️👮‍♂️",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "UK",
+            "New wave / Pop",
+            "1979"
+          ],
+          "song": {
+            "title": "Message in a Bottle",
+            "emojis": "✉️🍾"
+          }
+        },
+        {
+          "artist": "The Cure",
+          "artistEmojis": "💊💉",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "UK",
+            "New wave",
+            "1979"
+          ],
+          "song": {
+            "title": "Boys Don’t Cry",
+            "emojis": "🚫😭"
+          }
+        },
+        {
+          "artist": "Joy Division",
+          "artistEmojis": "😊➗",
           "difficulty": 8,
-          "hints": ["EN", "Pop", "2007 & 2012", "Barbados"],
-          "songs": [{"title": "Umbrella", "emojis": "☂️"}, {"title": "Diamonds", "emojis": "💎💎"}]
+          "hints": [
+            "EN",
+            "UK",
+            "New wave",
+            "1980"
+          ],
+          "song": {
+            "title": "Love Will Tear Us Apart",
+            "emojis": "❤️✂️"
+          }
         },
         {
-          "artist": "Beyoncé",
-          "artistEmojis": "👸🐝",
-          "difficulty": 6,
-          "hints": ["EN", "R&B", "2008", "USA"],
-          "song": {"title": "Single Ladies", "emojis": "💍💃"}
-        },
-        {
-          "artist": "Lady Gaga",
-          "difficulty": 7,
-          "hints": ["EN", "Pop", "2008 & 2009", "USA"],
-          "songs": [
-            {"title": "Poker Face", "emojis": "🃏😐"},
-            {"title": "Bad Romance", "emojis": "👎🌹"}
-          ]
-        },
-        {
-          "artist": "Katy Perry",
-          "difficulty": 7,
-          "hints": ["EN", "Pop", "2008 & 2010", "USA"],
-          "songs": [{"title": "Hot n Cold", "emojis": "🥵🥶"}, {"title": "Firework", "emojis": "🎆"}]
-        },
-        {
-          "artist": "Taylor Swift",
-          "difficulty": 8,
-          "hints": ["EN", "Pop", "2008 & 2014", "USA"],
-          "songs": [{"title": "Love Story", "emojis": "❤️📖"}, {"title": "Blank Space", "emojis": "⬜🌌"}]
-        },
-        {
-          "artist": "Bruno Mars",
-          "artistEmojis": "🔴🪐",
-          "difficulty": 9,
-          "hints": ["EN", "Pop", "2010", "USA"],
-          "song": {"title": "Grenade", "emojis": "💣"}
-        },
-        {
-          "artist": "Adele",
+          "artist": "Depeche Mode",
           "difficulty": 4,
-          "hints": ["EN", "Soul", "2011 & 2012", "UK"],
+          "hints": [
+            "EN",
+            "UK",
+            "Synth-pop / New wave",
+            "1990 & 1989"
+          ],
           "songs": [
-            {"title": "Set Fire to the Rain", "emojis": "🔥🌧️"},
-            {"title": "Skyfall", "emojis": "☁️⬇️"}
+            {
+              "title": "Enjoy the Silence",
+              "emojis": "🎉🤫"
+            },
+            {
+              "title": "Personal Jesus",
+              "emojis": "👤✝️"
+            }
           ]
+        },
+        {
+          "artist": "Pet Shop Boys",
+          "artistEmojis": "🐶🛒",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "UK",
+            "Synth-pop",
+            "1987"
+          ],
+          "song": {
+            "title": "It’s a Sin",
+            "emojis": "😈🍎"
+          }
+        },
+        {
+          "artist": "Talk Talk",
+          "artistEmojis": "💬💬",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "UK",
+            "New wave / Synth-pop",
+            "1984"
+          ],
+          "song": {
+            "title": "It’s My Life",
+            "emojis": "🙋🌱"
+          }
+        },
+        {
+          "artist": "Kate Bush",
+          "artistEmojis": "👩🌳",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "UK",
+            "Pop / Synth-pop",
+            "1985"
+          ],
+          "song": {
+            "title": "Running Up That Hill",
+            "emojis": "🏃⛰️"
+          }
+        },
+        {
+          "artist": "R.E.M.",
+          "artistEmojis": "😴👀",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Alternative / Pop",
+            "1991"
+          ],
+          "song": {
+            "title": "Losing My Religion",
+            "emojis": "💔🛐"
+          }
+        },
+        {
+          "artist": "The Smiths",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "UK",
+            "Indie / Pop",
+            "1983 & 1986"
+          ],
+          "songs": [
+            {
+              "title": "This Charming Man",
+              "emojis": "😍👨"
+            },
+            {
+              "title": "There Is a Light That Never Goes Out",
+              "emojis": "💡♾️"
+            }
+          ]
+        },
+        {
+          "artist": "Talking Heads",
+          "artistEmojis": "💬🗿",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "New wave / Prog rock",
+            "1983"
+          ],
+          "song": {
+            "title": "Burning Down the House",
+            "emojis": "🔥🏠"
+          }
+        },
+        {
+          "artist": "New Order",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "UK",
+            "Synth-pop / Alternative",
+            "1983 & 1986"
+          ],
+          "songs": [
+            {
+              "title": "Blue Monday",
+              "emojis": "🔵🌙"
+            },
+            {
+              "title": "Bizarre Love Triangle",
+              "emojis": "❤️🔺"
+            }
+          ]
+        },
+        {
+          "artist": "Duran Duran",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "UK",
+            "New wave / Synth-pop",
+            "1982 & 1981"
+          ],
+          "songs": [
+            {
+              "title": "Hungry Like the Wolf",
+              "emojis": "🤤🐺"
+            },
+            {
+              "title": "Girls on Film",
+              "emojis": "👧🎞️"
+            }
+          ]
+        },
+        {
+          "artist": "Eurythmics",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "UK",
+            "Synth-pop / New wave",
+            "1983 & 1984"
+          ],
+          "songs": [
+            {
+              "title": "Sweet Dreams (Are Made of This)",
+              "emojis": "🍬💭"
+            },
+            {
+              "title": "Here Comes the Rain Again",
+              "emojis": "🌧️🔁"
+            }
+          ]
+        },
+        {
+          "artist": "Tears for Fears",
+          "artistEmojis": "😢😨",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "UK",
+            "New wave / Pop",
+            "1985"
+          ],
+          "song": {
+            "title": "Everybody Wants to Rule the World",
+            "emojis": "👑🌍"
+          }
+        },
+        {
+          "artist": "Elvis Costello",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "UK",
+            "New wave / Rock",
+            "1977 & 1978"
+          ],
+          "songs": [
+            {
+              "title": "Watching the Detectives",
+              "emojis": "👀🕵️"
+            },
+            {
+              "title": "Pump It Up",
+              "emojis": "⛽⬆️"
+            }
+          ]
+        },
+        {
+          "artist": "Roxy Music",
+          "difficulty": 7,
+          "hints": [
+            "EN",
+            "UK",
+            "Prog rock / Rock",
+            "1975 & 1979"
+          ],
+          "songs": [
+            {
+              "title": "Love Is the Drug",
+              "emojis": "❤️💊"
+            },
+            {
+              "title": "Dance Away",
+              "emojis": "🕺🏃"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Alternative Universe",
+      "rounds": [
+        {
+          "artist": "Nirvana",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Grunge / Alternative",
+            "1991 & 1993"
+          ],
+          "songs": [
+            {
+              "title": "Smells Like Teen Spirit",
+              "emojis": "👃🧒"
+            },
+            {
+              "title": "Heart-Shaped Box",
+              "emojis": "❤️📦"
+            }
+          ]
+        },
+        {
+          "artist": "Foo Fighters",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Alternative",
+            "2005 & 1999"
+          ],
+          "songs": [
+            {
+              "title": "Best of You",
+              "emojis": "🏆🫵"
+            },
+            {
+              "title": "Learn to Fly",
+              "emojis": "📚✈️"
+            }
+          ]
+        },
+        {
+          "artist": "Red Hot Chili Peppers",
+          "artistEmojis": "🥵🌶️",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "USA",
+            "Alternative",
+            "1992"
+          ],
+          "song": {
+            "title": "Under the Bridge",
+            "emojis": "👇🌉"
+          }
+        },
+        {
+          "artist": "Queens of the Stone Age",
+          "artistEmojis": "👸🪨",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Alternative / Hard rock",
+            "2002"
+          ],
+          "song": {
+            "title": "No One Knows",
+            "emojis": "🚫🧠"
+          }
+        },
+        {
+          "artist": "The Cranberries",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "Ireland",
+            "Alternative / Indie",
+            "1994 & 1992"
+          ],
+          "songs": [
+            {
+              "title": "Zombie",
+              "emojis": "🧟"
+            },
+            {
+              "title": "Dreams",
+              "emojis": "💭💭"
+            }
+          ]
+        },
+        {
+          "artist": "No Doubt",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "Punk / Alternative",
+            "1996 & 1995"
+          ],
+          "songs": [
+            {
+              "title": "Don’t Speak",
+              "emojis": "🚫💬"
+            },
+            {
+              "title": "Just a Girl",
+              "emojis": "🤏👧"
+            }
+          ]
+        },
+        {
+          "artist": "Placebo",
+          "artistEmojis": "🍬💊",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "UK",
+            "Alternative / Rock",
+            "1999"
+          ],
+          "song": {
+            "title": "Every You Every Me",
+            "emojis": "🫵🙋"
+          }
+        },
+        {
+          "artist": "Oasis",
+          "artistEmojis": "🏜️🌴",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "UK",
+            "Indie / Rock",
+            "1995"
+          ],
+          "song": {
+            "title": "Wonderwall",
+            "emojis": "🤔🧱"
+          }
+        },
+        {
+          "artist": "Blur",
+          "artistEmojis": "🫨",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "UK",
+            "Indie / Alternative",
+            "1997"
+          ],
+          "song": {
+            "title": "Song 2",
+            "emojis": "🎵2️⃣"
+          }
+        },
+        {
+          "artist": "Muse",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "UK",
+            "Alternative / Prog rock",
+            "2006 & 2001"
+          ],
+          "songs": [
+            {
+              "title": "Supermassive Black Hole",
+              "emojis": "⚫🕳️"
+            },
+            {
+              "title": "Plug In Baby",
+              "emojis": "🔌👶"
+            }
+          ]
+        },
+        {
+          "artist": "Gorillaz",
+          "artistEmojis": "🦍🦍",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "UK",
+            "Hip hop / Electronic",
+            "2001"
+          ],
+          "song": {
+            "title": "Clint Eastwood",
+            "emojis": "🤠"
+          }
         },
         {
           "artist": "Daft Punk",
           "artistEmojis": "🤖🤖",
-          "difficulty": 8,
-          "hints": ["EN", "Electronic", "2013", "France"],
-          "song": {"title": "Get Lucky", "emojis": "🍀"}
-        },
-        {
-          "artist": "Eminem",
-          "artistEmojis": "Ⓜ️Ⓜ️",
-          "difficulty": 7,
-          "hints": ["EN", "Hip-hop", "2013", "USA"],
-          "song": {"title": "Rap God", "emojis": "🎤🙏"}
-        },
-        {
-          "artist": "Ed Sheeran",
-          "difficulty": 9,
-          "hints": ["EN", "Pop", "2017", "UK"],
-          "songs": [
-            {"title": "Shape of You", "emojis": "🔺🫵"},
-            {"title": "Castle on the Hill", "emojis": "🏰⛰️"}
-          ]
-        },
-        {
-          "artist": "Billie Eilish",
-          "difficulty": 6,
-          "hints": ["EN", "Pop", "2019 & 2024", "USA"],
-          "songs": [
-            {"title": "Bad Guy", "emojis": "😈👨"},
-            {"title": "Birds of a Feather", "emojis": "🐦🪶"}
-          ]
-        },
-        {
-          "artist": "Black Eyed Peas",
-          "artistEmojis": "👀🫛",
-          "difficulty": 9,
-          "hints": ["EN", "Hip-hop", "2003", "USA"],
-          "song": {"title": "Where Is the Love?", "emojis": "❓❤️"}
-        },
-        {
-          "artist": "Justin Bieber",
-          "difficulty": 5,
-          "hints": ["EN", "Pop", "2010 & 2015", "Canada"],
-          "songs": [{"title": "Baby", "emojis": "👶👶"}, {"title": "Sorry", "emojis": "🙇"}]
-        },
-        {
-          "artist": "Miley Cyrus",
-          "difficulty": 6,
-          "hints": ["EN", "Pop", "2013 & 2023", "USA"],
-          "songs": [{"title": "Wrecking Ball", "emojis": "🏗️⚫"}, {"title": "Flowers", "emojis": "💐"}]
-        },
-        {
-          "artist": "Harry Styles",
           "difficulty": 3,
-          "hints": ["EN", "Pop", "2017 & 2019", "UK"],
-          "songs": [
-            {"title": "Sign of the Times", "emojis": "🪧⏰"},
-            {"title": "Watermelon Sugar", "emojis": "🍉🍬"}
-          ]
+          "hints": [
+            "EN",
+            "France",
+            "Electronic / Disco",
+            "2013"
+          ],
+          "song": {
+            "title": "Get Lucky",
+            "emojis": "🫴🍀"
+          }
         },
         {
-          "artist": "Dua Lipa",
-          "difficulty": 3,
-          "hints": ["EN", "Pop", "2017 & 2020", "UK"],
-          "songs": [{"title": "New Rules", "emojis": "🆕📏"}, {"title": "Levitating", "emojis": "🧘☁️"}]
+          "artist": "Coldplay",
+          "artistEmojis": "🥶▶️",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "UK",
+            "Alternative / Pop",
+            "2014"
+          ],
+          "song": {
+            "title": "A Sky Full of Stars",
+            "emojis": "🌌⭐"
+          }
         },
         {
-          "artist": "The Weeknd",
-          "artistEmojis": "📅🛋️",
+          "artist": "Radiohead",
+          "artistEmojis": "📻🗿",
           "difficulty": 4,
-          "hints": ["EN", "Synth-pop", "2019", "Canada"],
-          "song": {"title": "Blinding Lights", "emojis": "😎💡"}
+          "hints": [
+            "EN",
+            "UK",
+            "Alternative",
+            "1997"
+          ],
+          "song": {
+            "title": "Karma Police",
+            "emojis": "☯️👮"
+          }
         },
         {
-          "artist": "Sabrina Carpenter",
-          "artistEmojis": "👩🪚",
-          "difficulty": 8,
-          "hints": ["EN", "Pop", "2024", "USA"],
-          "song": {"title": "Espresso", "emojis": "☕"}
+          "artist": "Pearl Jam",
+          "difficulty": 7,
+          "hints": [
+            "EN",
+            "USA",
+            "Grunge / Alternative",
+            "1991"
+          ],
+          "songs": [
+            {
+              "title": "Alive",
+              "emojis": "💓"
+            },
+            {
+              "title": "Black",
+              "emojis": "⚫"
+            }
+          ]
+        },
+        {
+          "artist": "Alanis Morissette",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "Canada",
+            "Alternative / Pop",
+            "1996 & 1995"
+          ],
+          "songs": [
+            {
+              "title": "Ironic",
+              "emojis": "🙃"
+            },
+            {
+              "title": "You Oughta Know",
+              "emojis": "🫵🧠"
+            }
+          ]
+        },
+        {
+          "artist": "Pixies",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "USA",
+            "Alternative / Indie",
+            "1988 & 1989"
+          ],
+          "songs": [
+            {
+              "title": "Where Is My Mind?",
+              "emojis": "🤯❓"
+            },
+            {
+              "title": "Monkey Gone to Heaven",
+              "emojis": "🐒⬆️"
+            }
+          ]
         }
       ]
     },
     {
-      "name": "Christmas",
+      "name": "Indie Disco",
       "rounds": [
         {
-          "artist": "Bing Crosby",
-          "difficulty": 4,
-          "hints": ["EN", "Easy listening", "1942 & 1943", "USA"],
-          "songs": [
-            {"title": "White Christmas", "emojis": "⬜🎄"},
-            {"title": "Jingle Bells", "emojis": "🔔🔔"}
-          ]
-        },
-        {
-          "artist": "Frank Sinatra",
-          "difficulty": 7,
-          "hints": ["EN", "Swing", "1950 & 1964", "USA"],
-          "songs": [
-            {"title": "Let It Snow!", "emojis": "👍❄️"},
-            {"title": "Fly Me to the Moon", "emojis": "✈️🌙"}
-          ]
-        },
-        {
-          "artist": "John Lennon",
+          "artist": "The Strokes",
           "difficulty": 5,
-          "hints": ["EN", "Rock", "1971", "UK"],
+          "hints": [
+            "EN",
+            "USA",
+            "Indie / Rock",
+            "2001 & 2004"
+          ],
           "songs": [
-            {"title": "Imagine", "emojis": "💭"},
-            {"title": "Happy Xmas (War Is Over)", "emojis": "🎄🕊️"}
+            {
+              "title": "Last Nite",
+              "emojis": "⏪🌃"
+            },
+            {
+              "title": "Reptilia",
+              "emojis": "🦎🐍"
+            }
           ]
         },
         {
-          "artist": "Wham!",
-          "artistEmojis": "💥",
-          "difficulty": 5,
-          "hints": ["EN", "Pop", "1984", "UK"],
-          "song": {"title": "Last Christmas", "emojis": "🔙🎄"}
-        },
-        {
-          "artist": "Band Aid",
-          "artistEmojis": "🎸🩹",
-          "difficulty": 7,
-          "hints": ["EN", "Pop", "1984", "UK"],
-          "song": {"title": "Do They Know It’s Christmas?", "emojis": "❓🎄"}
-        },
-        {
-          "artist": "Shakin’ Stevens",
-          "artistEmojis": "🫨",
-          "difficulty": 9,
-          "hints": ["EN", "Pop", "1985", "UK"],
-          "song": {"title": "Merry Christmas Everyone", "emojis": "🎄👨‍👩‍👧‍👦"}
-        },
-        {
-          "artist": "Chris Rea",
+          "artist": "The Hives",
+          "artistEmojis": "🐝🏠",
           "difficulty": 6,
-          "hints": ["EN", "Rock", "1986 & 1989", "UK"],
+          "hints": [
+            "EN",
+            "Sweden",
+            "Rock / Alternative",
+            "2000"
+          ],
+          "song": {
+            "title": "Hate to Say I Told You So",
+            "emojis": "💬🫵"
+          }
+        },
+        {
+          "artist": "Arctic Monkeys",
+          "artistEmojis": "🧊🐒",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "UK",
+            "Indie / Rock",
+            "2005"
+          ],
+          "song": {
+            "title": "I Bet You Look Good on the Dancefloor",
+            "emojis": "🫵🪩"
+          }
+        },
+        {
+          "artist": "Arcade Fire",
+          "artistEmojis": "🕹️🔥",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "Canada",
+            "Indie / Prog rock",
+            "2005"
+          ],
+          "song": {
+            "title": "Wake Up",
+            "emojis": "⏰⬆️"
+          }
+        },
+        {
+          "artist": "Franz Ferdinand",
+          "artistEmojis": "🤴🇦🇹",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "UK",
+            "Indie / Alternative",
+            "2004"
+          ],
+          "song": {
+            "title": "This Fire",
+            "emojis": "👉🔥"
+          }
+        },
+        {
+          "artist": "Kings of Leon",
+          "artistEmojis": "👑🦁",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Alternative / Rock",
+            "2008"
+          ],
+          "song": {
+            "title": "Use Somebody",
+            "emojis": "🔧👤"
+          }
+        },
+        {
+          "artist": "Beach House",
+          "artistEmojis": "🏖️🏠",
+          "difficulty": 8,
+          "hints": [
+            "EN",
+            "USA",
+            "Indie",
+            "2015"
+          ],
+          "song": {
+            "title": "Space Song",
+            "emojis": "🚀🎵"
+          }
+        },
+        {
+          "artist": "The XX",
+          "artistEmojis": "❌❌",
+          "difficulty": 7,
+          "hints": [
+            "EN",
+            "UK",
+            "Indie",
+            "2009"
+          ],
+          "song": {
+            "title": "Islands",
+            "emojis": "🏝️🏝️"
+          }
+        },
+        {
+          "artist": "London Grammar",
+          "artistEmojis": "💂‍♂️🔤",
+          "difficulty": 8,
+          "hints": [
+            "EN",
+            "UK",
+            "Indie / Electronic",
+            "2013"
+          ],
+          "song": {
+            "title": "Strong",
+            "emojis": "💪"
+          }
+        },
+        {
+          "artist": "Interpol",
+          "artistEmojis": "🌍👮‍♂️",
+          "difficulty": 7,
+          "hints": [
+            "EN",
+            "USA",
+            "Alternative / Indie",
+            "2004"
+          ],
+          "song": {
+            "title": "Slow Hands",
+            "emojis": "🐌🤚"
+          }
+        },
+        {
+          "artist": "The Killers",
+          "artistEmojis": "🔪🩸",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "USA",
+            "Indie / Alternative",
+            "2003"
+          ],
+          "song": {
+            "title": "Mr. Brightside",
+            "emojis": "👨☀️"
+          }
+        },
+        {
+          "artist": "Yeah Yeah Yeahs",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "USA",
+            "Indie / Punk",
+            "2004 & 2009"
+          ],
           "songs": [
-            {"title": "Driving Home for Christmas", "emojis": "🚗🎄"},
-            {"title": "The Road to Hell", "emojis": "🛣️😈"}
+            {
+              "title": "Maps",
+              "emojis": "🗺️🗺️"
+            },
+            {
+              "title": "Heads Will Roll",
+              "emojis": "🗿🛞"
+            }
+          ]
+        },
+        {
+          "artist": "The Libertines",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "UK",
+            "Indie / Rock",
+            "2003"
+          ],
+          "songs": [
+            {
+              "title": "Don’t Look Back into the Sun",
+              "emojis": "🚫🌞"
+            },
+            {
+              "title": "Time for Heroes",
+              "emojis": "🕰️🦸"
+            }
+          ]
+        },
+        {
+          "artist": "Kasabian",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "UK",
+            "Indie / Rock",
+            "2004 & 2009"
+          ],
+          "songs": [
+            {
+              "title": "Club Foot",
+              "emojis": "♣️🦶"
+            },
+            {
+              "title": "Underdog",
+              "emojis": "👇🐕"
+            }
+          ]
+        },
+        {
+          "artist": "Kaiser Chiefs",
+          "difficulty": 5,
+          "hints": [
+            "EN",
+            "UK",
+            "Indie / Pop",
+            "2007 & 2005"
+          ],
+          "songs": [
+            {
+              "title": "Ruby",
+              "emojis": "🔴💎"
+            },
+            {
+              "title": "Everyday I Love You Less and Less",
+              "emojis": "❤️📉"
+            }
+          ]
+        },
+        {
+          "artist": "The National",
+          "difficulty": 8,
+          "hints": [
+            "EN",
+            "USA",
+            "Indie",
+            "2010 & 2005"
+          ],
+          "songs": [
+            {
+              "title": "Bloodbuzz Ohio",
+              "emojis": "🩸🐝"
+            },
+            {
+              "title": "Mr. November",
+              "emojis": "👨🍂"
+            }
+          ]
+        },
+        {
+          "artist": "Mando Diao",
+          "difficulty": 8,
+          "hints": [
+            "EN",
+            "Sweden",
+            "Rock / Indie",
+            "2009 & 2004"
+          ],
+          "songs": [
+            {
+              "title": "Dance with Somebody",
+              "emojis": "🕺👤"
+            },
+            {
+              "title": "God Knows",
+              "emojis": "🛐🧠"
+            }
+          ]
+        },
+        {
+          "artist": "MGMT",
+          "artistEmojis": "👔💼",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Indie / Electronic",
+            "2007"
+          ],
+          "song": {
+            "title": "Kids",
+            "emojis": "🧒🧒"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pop Royalty",
+      "rounds": [
+        {
+          "artist": "Prince",
+          "artistEmojis": "🤴",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Rock / R&B",
+            "1984"
+          ],
+          "song": {
+            "title": "Purple Rain",
+            "emojis": "🟣🌧️"
+          }
+        },
+        {
+          "artist": "Madonna",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "USA",
+            "Pop",
+            "1989 & 1984"
+          ],
+          "songs": [
+            {
+              "title": "Like a Prayer",
+              "emojis": "👍🙏"
+            },
+            {
+              "title": "Material Girl",
+              "emojis": "🛍️👧"
+            }
+          ]
+        },
+        {
+          "artist": "Michael Jackson",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "USA",
+            "Pop / R&B",
+            "1991 & 1983"
+          ],
+          "songs": [
+            {
+              "title": "Black or White",
+              "emojis": "🖤🤍"
+            },
+            {
+              "title": "Thriller",
+              "emojis": "🧟🎞️"
+            }
+          ]
+        },
+        {
+          "artist": "Cyndi Lauper",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Pop / New wave",
+            "1983 & 1984"
+          ],
+          "songs": [
+            {
+              "title": "Girls Just Want to Have Fun",
+              "emojis": "👧🎉"
+            },
+            {
+              "title": "Time After Time",
+              "emojis": "🕰️🔁"
+            }
+          ]
+        },
+        {
+          "artist": "Tina Turner",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "USA",
+            "Pop / R&B",
+            "1984 & 1989"
+          ],
+          "songs": [
+            {
+              "title": "What’s Love Got to Do with It",
+              "emojis": "❓❤️"
+            },
+            {
+              "title": "The Best",
+              "emojis": "🏆"
+            }
+          ]
+        },
+        {
+          "artist": "George Michael",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "UK",
+            "Pop / Soul",
+            "1984 & 1987"
+          ],
+          "songs": [
+            {
+              "title": "Careless Whisper",
+              "emojis": "🤷🤫"
+            },
+            {
+              "title": "Faith",
+              "emojis": "🛐"
+            }
+          ]
+        },
+        {
+          "artist": "Whitney Houston",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "USA",
+            "Pop / R&B",
+            "1987 & 1992"
+          ],
+          "songs": [
+            {
+              "title": "I Wanna Dance with Somebody",
+              "emojis": "🕺👤"
+            },
+            {
+              "title": "I Will Always Love You",
+              "emojis": "♾️❤️"
+            }
           ]
         },
         {
           "artist": "Mariah Carey",
+          "difficulty": 1,
+          "hints": [
+            "EN",
+            "USA",
+            "Pop / R&B",
+            "1994 & 1993"
+          ],
+          "songs": [
+            {
+              "title": "All I Want for Christmas Is You",
+              "emojis": "🎄🫵"
+            },
+            {
+              "title": "Hero",
+              "emojis": "🦸"
+            }
+          ]
+        },
+        {
+          "artist": "ABBA",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "Sweden",
+            "Pop / Disco",
+            "1976"
+          ],
+          "songs": [
+            {
+              "title": "Dancing Queen",
+              "emojis": "💃👸"
+            },
+            {
+              "title": "Money, Money, Money",
+              "emojis": "💰💰"
+            }
+          ]
+        },
+        {
+          "artist": "Pat Benatar",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Rock / Pop",
+            "1980 & 1983"
+          ],
+          "songs": [
+            {
+              "title": "Hit Me with Your Best Shot",
+              "emojis": "🥊🔫"
+            },
+            {
+              "title": "Love Is a Battlefield",
+              "emojis": "❤️⚔️"
+            }
+          ]
+        },
+        {
+          "artist": "Joan Jett",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "USA",
+            "Hard rock / Rock",
+            "1981 & 1982"
+          ],
+          "songs": [
+            {
+              "title": "I Love Rock ’n’ Roll",
+              "emojis": "❤️🤘"
+            },
+            {
+              "title": "Crimson and Clover",
+              "emojis": "🔴🍀"
+            }
+          ]
+        },
+        {
+          "artist": "The Pretenders",
           "difficulty": 7,
-          "hints": ["EN", "Pop", "1993 & 1994", "USA"],
+          "hints": [
+            "EN",
+            "UK",
+            "Rock / Pop",
+            "1982 & 1986"
+          ],
           "songs": [
-            {"title": "Hero", "emojis": "🦸‍♀️"},
-            {"title": "All I Want for Christmas Is You", "emojis": "🎄🫵"}
+            {
+              "title": "Back on the Chain Gang",
+              "emojis": "🔙⛓️"
+            },
+            {
+              "title": "Don’t Get Me Wrong",
+              "emojis": "🚫🫴"
+            }
           ]
         },
         {
-          "artist": "Gene Autry",
-          "difficulty": 8,
-          "hints": ["EN", "Country", "1949 & 1950", "USA"],
-          "songs": [
-            {"title": "Rudolph the Red-Nosed Reindeer", "emojis": "🔴🦌"},
-            {"title": "Everyday I Love You Less and Less", "emojis": "🥶⛄"}
-          ]
-        },
-        {
-          "artist": "Elvis Presley",
-          "artistEmojis": "👑🎸",
+          "artist": "Sinéad O’Connor",
+          "artistEmojis": "👩‍🦲",
           "difficulty": 6,
-          "hints": ["EN", "Rock ’n’ roll", "1957", "USA"],
-          "song": {"title": "Blue Christmas", "emojis": "🔵🎄"}
+          "hints": [
+            "EN",
+            "Ireland",
+            "Alternative / Pop",
+            "1990"
+          ],
+          "song": {
+            "title": "Nothing Compares 2 U",
+            "emojis": "🚫🆚"
+          }
+        },
+        {
+          "artist": "Amy Winehouse",
+          "artistEmojis": "🍷🏠",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "UK",
+            "Soul",
+            "2006"
+          ],
+          "song": {
+            "title": "Rehab",
+            "emojis": "🏥"
+          }
+        },
+        {
+          "artist": "Bonnie Tyler",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "UK",
+            "Pop / Rock",
+            "1983 & 1984"
+          ],
+          "songs": [
+            {
+              "title": "Total Eclipse of the Heart",
+              "emojis": "🌑❤️"
+            },
+            {
+              "title": "Holding Out for a Hero",
+              "emojis": "✋🦸"
+            }
+          ]
+        },
+        {
+          "artist": "Kim Wilde",
+          "artistEmojis": "👩🐆",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "UK",
+            "Synth-pop / New wave",
+            "1981"
+          ],
+          "song": {
+            "title": "Kids in America",
+            "emojis": "🧒🇺🇸"
+          }
+        },
+        {
+          "artist": "Carole King",
+          "artistEmojis": "👩👑",
+          "difficulty": 6,
+          "hints": [
+            "EN",
+            "USA",
+            "Rock / Pop",
+            "1971"
+          ],
+          "song": {
+            "title": "You’ve Got a Friend",
+            "emojis": "🫵🤝"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Neue Deutsche Welle",
+      "rounds": [
+        {
+          "artist": "Nena",
+          "difficulty": 2,
+          "hints": [
+            "DE",
+            "Germany",
+            "NDW / Pop",
+            "1983 & 1984"
+          ],
+          "songs": [
+            {
+              "title": "99 Luftballons",
+              "emojis": "💯🎈"
+            },
+            {
+              "title": "Irgendwie, Irgendwo, Irgendwann",
+              "emojis": "📍🕰️"
+            }
+          ]
+        },
+        {
+          "artist": "Falco",
+          "difficulty": 4,
+          "hints": [
+            "DE / EN",
+            "Austria",
+            "NDW / Pop",
+            "1981 & 1985"
+          ],
+          "songs": [
+            {
+              "title": "Der Kommissar",
+              "emojis": "👮‍♂️🕵️‍♂️"
+            },
+            {
+              "title": "Rock Me Amadeus",
+              "emojis": "🤘🎻"
+            }
+          ]
+        },
+        {
+          "artist": "Ideal",
+          "difficulty": 5,
+          "hints": [
+            "DE",
+            "Germany",
+            "NDW",
+            "1980 & 1981"
+          ],
+          "songs": [
+            {
+              "title": "Blaue Augen",
+              "emojis": "💙👀"
+            },
+            {
+              "title": "Eiszeit",
+              "emojis": "🧊🕰️"
+            }
+          ]
+        },
+        {
+          "artist": "Helge Schneider",
+          "difficulty": 3,
+          "hints": [
+            "DE",
+            "Germany",
+            "Jazz",
+            "2006 & 1997"
+          ],
+          "songs": [
+            {
+              "title": "Käsebrot",
+              "emojis": "🧀🍞"
+            },
+            {
+              "title": "Bonbon aus Wurst",
+              "emojis": "🍬🌭"
+            }
+          ]
+        },
+        {
+          "artist": "Spider Murphy Gang",
+          "artistEmojis": "🕷️🕷️",
+          "difficulty": 5,
+          "hints": [
+            "DE",
+            "Germany",
+            "NDW / R’n’R",
+            "1981"
+          ],
+          "song": {
+            "title": "Skandal im Sperrbezirk",
+            "emojis": "🗞️🚧"
+          }
+        },
+        {
+          "artist": "Peter Schilling",
+          "difficulty": 3,
+          "hints": [
+            "DE",
+            "Germany",
+            "NDW / Synth-pop",
+            "1982 & 1984"
+          ],
+          "songs": [
+            {
+              "title": "Major Tom (Völlig losgelöst)",
+              "emojis": "🎖️🚀"
+            },
+            {
+              "title": "Terra Titanic",
+              "emojis": "🌍🚢"
+            }
+          ]
+        },
+        {
+          "artist": "Extrabreit",
+          "difficulty": 7,
+          "hints": [
+            "DE",
+            "Germany",
+            "NDW / Punk",
+            "1981"
+          ],
+          "songs": [
+            {
+              "title": "Hurra, hurra, die Schule brennt",
+              "emojis": "🏫🔥"
+            },
+            {
+              "title": "Flieger, grüß mir die Sonne",
+              "emojis": "✈️☀️"
+            }
+          ]
+        },
+        {
+          "artist": "Trio",
+          "artistEmojis": "3️⃣",
+          "difficulty": 2,
+          "hints": [
+            "DE",
+            "Germany",
+            "NDW / Synth-pop",
+            "1982"
+          ],
+          "song": {
+            "title": "Da Da Da",
+            "emojis": "👉👉"
+          }
+        },
+        {
+          "artist": "Fehlfarben",
+          "difficulty": 7,
+          "hints": [
+            "DE",
+            "Germany",
+            "Punk / New wave",
+            "1980"
+          ],
+          "songs": [
+            {
+              "title": "Ein Jahr (Es geht voran)",
+              "emojis": "1️⃣🗓️"
+            },
+            {
+              "title": "Paul ist tot",
+              "emojis": "👨💀"
+            }
+          ]
+        },
+        {
+          "artist": "DAF",
+          "artistEmojis": "🇩🇪🇺🇸",
+          "difficulty": 6,
+          "hints": [
+            "DE",
+            "Germany",
+            "NDW / Synth-pop",
+            "1981"
+          ],
+          "song": {
+            "title": "Der Mussolini",
+            "emojis": "🇮🇹🎖️"
+          }
+        },
+        {
+          "artist": "Nina Hagen",
+          "difficulty": 5,
+          "hints": [
+            "DE",
+            "Germany",
+            "NDW / Punk",
+            "1978 & 1974"
+          ],
+          "songs": [
+            {
+              "title": "TV-Glotzer",
+              "emojis": "📺👀"
+            },
+            {
+              "title": "Du hast den Farbfilm vergessen",
+              "emojis": "🌈🎞️"
+            }
+          ]
+        },
+        {
+          "artist": "Geier Sturzflug",
+          "artistEmojis": "🦅⬇️",
+          "difficulty": 6,
+          "hints": [
+            "DE",
+            "Germany",
+            "NDW / Pop",
+            "1983"
+          ],
+          "song": {
+            "title": "Bruttosozialprodukt",
+            "emojis": "💶⬆️"
+          }
+        },
+        {
+          "artist": "Kraftwerk",
+          "artistEmojis": "⚡🏭",
+          "difficulty": 2,
+          "hints": [
+            "DE",
+            "Germany",
+            "Electronic / Synth-pop",
+            "1974"
+          ],
+          "song": {
+            "title": "Autobahn",
+            "emojis": "🚗🛣️"
+          }
+        },
+        {
+          "artist": "Udo Lindenberg",
+          "artistEmojis": "🎩🕶️",
+          "difficulty": 4,
+          "hints": [
+            "DE",
+            "Germany",
+            "Rock / Pop",
+            "1983"
+          ],
+          "song": {
+            "title": "Sonderzug nach Pankow",
+            "emojis": "🚂🚩"
+          }
+        },
+        {
+          "artist": "Joachim Witt",
+          "difficulty": 6,
+          "hints": [
+            "DE",
+            "Germany",
+            "NDW",
+            "1981 & 1998"
+          ],
+          "songs": [
+            {
+              "title": "Goldener Reiter",
+              "emojis": "🥇🏇"
+            },
+            {
+              "title": "Die Flut",
+              "emojis": "🌊⬆️"
+            }
+          ]
+        },
+        {
+          "artist": "Ton Steine Scherben",
+          "difficulty": 7,
+          "hints": [
+            "DE",
+            "Germany",
+            "Rock",
+            "1972"
+          ],
+          "songs": [
+            {
+              "title": "Keine Macht für Niemand",
+              "emojis": "🚫👑"
+            },
+            {
+              "title": "Rauch-Haus-Song",
+              "emojis": "🚬🏠"
+            }
+          ]
+        },
+        {
+          "artist": "Herbert Grönemeyer",
+          "difficulty": 3,
+          "hints": [
+            "DE",
+            "Germany",
+            "Pop / Rock",
+            "1984 & 2002"
+          ],
+          "songs": [
+            {
+              "title": "Männer",
+              "emojis": "👨👨"
+            },
+            {
+              "title": "Mensch",
+              "emojis": "🧑"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Made in Germany",
+      "rounds": [
+        {
+          "artist": "Die Ärzte",
+          "artistEmojis": "👨‍⚕️👨‍⚕️",
+          "difficulty": 2,
+          "hints": [
+            "DE",
+            "Germany",
+            "Punk / Rock",
+            "1993"
+          ],
+          "song": {
+            "title": "Schrei nach Liebe",
+            "emojis": "😱❤️"
+          }
+        },
+        {
+          "artist": "Die Toten Hosen",
+          "artistEmojis": "💀👖",
+          "difficulty": 2,
+          "hints": [
+            "DE",
+            "Germany",
+            "Punk / Rock",
+            "2002"
+          ],
+          "song": {
+            "title": "Kein Alkohol (ist auch keine Lösung)",
+            "emojis": "🚫🍺"
+          }
+        },
+        {
+          "artist": "Sportfreunde Stiller",
+          "artistEmojis": "⚽️🤫",
+          "difficulty": 3,
+          "hints": [
+            "DE",
+            "Germany",
+            "Indie",
+            "2002"
+          ],
+          "song": {
+            "title": "Ein Kompliment",
+            "emojis": "1️⃣👍"
+          }
+        },
+        {
+          "artist": "Die Fantastischen Vier",
+          "artistEmojis": "🤩4️⃣",
+          "difficulty": 3,
+          "hints": [
+            "DE",
+            "Germany",
+            "Hip hop",
+            "1992"
+          ],
+          "song": {
+            "title": "Die da?!",
+            "emojis": "👩👉"
+          }
+        },
+        {
+          "artist": "Fettes Brot",
+          "artistEmojis": "🧈🍞",
+          "difficulty": 3,
+          "hints": [
+            "DE",
+            "Germany",
+            "Hip hop",
+            "1996"
+          ],
+          "song": {
+            "title": "Jein",
+            "emojis": "✅❌"
+          }
+        },
+        {
+          "artist": "Deichkind",
+          "difficulty": 4,
+          "hints": [
+            "DE",
+            "Germany",
+            "Hip hop / Electronic",
+            "2006 & 2008"
+          ],
+          "songs": [
+            {
+              "title": "Remmidemmi (Yippie Yippie Yeah)",
+              "emojis": "🎉🎉"
+            },
+            {
+              "title": "Arbeit nervt",
+              "emojis": "💼😤"
+            }
+          ]
+        },
+        {
+          "artist": "Tocotronic",
+          "artistEmojis": "🍔🏫",
+          "difficulty": 6,
+          "hints": [
+            "DE",
+            "Germany",
+            "Indie",
+            "1995"
+          ],
+          "song": {
+            "title": "Digital ist besser",
+            "emojis": "💻👍"
+          }
+        },
+        {
+          "artist": "Die Sterne",
+          "artistEmojis": "⭐️⭐️",
+          "difficulty": 6,
+          "hints": [
+            "DE",
+            "Germany",
+            "Indie",
+            "1996"
+          ],
+          "song": {
+            "title": "Was hat dich bloß so ruiniert",
+            "emojis": "🏚️❓"
+          }
+        },
+        {
+          "artist": "Schleimkeim",
+          "artistEmojis": "🐌🦠",
+          "difficulty": 5,
+          "hints": [
+            "DE",
+            "Germany",
+            "Punk",
+            "1992"
+          ],
+          "song": {
+            "title": "Mit dem Knüppel in der Hand",
+            "emojis": "🏏✋"
+          }
+        },
+        {
+          "artist": "Kettcar",
+          "artistEmojis": "⛓️🚗",
+          "difficulty": 5,
+          "hints": [
+            "DE",
+            "Germany",
+            "Indie",
+            "2002"
+          ],
+          "song": {
+            "title": "Landungsbrücken raus",
+            "emojis": "🚢📤"
+          }
+        },
+        {
+          "artist": "Beatsteaks",
+          "artistEmojis": "🥊🥩",
+          "difficulty": 4,
+          "hints": [
+            "DE",
+            "Germany",
+            "Punk",
+            "2004"
+          ],
+          "song": {
+            "title": "Hand in Hand",
+            "emojis": "🧑‍🤝‍🧑"
+          }
+        },
+        {
+          "artist": "Farin Urlaub",
+          "artistEmojis": "🏝️🏁",
+          "difficulty": 3,
+          "hints": [
+            "DE",
+            "Germany",
+            "Rock",
+            "2005"
+          ],
+          "song": {
+            "title": "Dusche",
+            "emojis": "🚿"
+          }
+        },
+        {
+          "artist": "Die Goldenen Zitronen",
+          "artistEmojis": "🥇🍋",
+          "difficulty": 7,
+          "hints": [
+            "DE",
+            "Germany",
+            "Punk",
+            "1994"
+          ],
+          "song": {
+            "title": "Das bißchen Totschlag",
+            "emojis": "🤏🏏"
+          }
+        },
+        {
+          "artist": "Slime",
+          "difficulty": 6,
+          "hints": [
+            "DE",
+            "Germany",
+            "Punk",
+            "1981 & 1982"
+          ],
+          "songs": [
+            {
+              "title": "Deutschland muss sterben",
+              "emojis": "🇩🇪💀"
+            },
+            {
+              "title": "Yankees raus",
+              "emojis": "🇺🇸📤"
+            }
+          ]
+        },
+        {
+          "artist": "Wir sind Helden",
+          "artistEmojis": "🦸‍♀️🦸‍♂️",
+          "difficulty": 3,
+          "hints": [
+            "DE",
+            "Germany",
+            "Pop / Rock",
+            "2002"
+          ],
+          "song": {
+            "title": "Guten Tag",
+            "emojis": "👋🤝"
+          }
+        },
+        {
+          "artist": "Kraftklub",
+          "artistEmojis": "🏋️‍♂️♣️",
+          "difficulty": 4,
+          "hints": [
+            "DE",
+            "Germany",
+            "Indie",
+            "2011"
+          ],
+          "song": {
+            "title": "Ich will nicht nach Berlin",
+            "emojis": "🚫🐻"
+          }
+        },
+        {
+          "artist": "Rammstein",
+          "artistEmojis": "🐏🪨",
+          "difficulty": 2,
+          "hints": [
+            "DE",
+            "Germany",
+            "Metal",
+            "2001"
+          ],
+          "song": {
+            "title": "Sonne",
+            "emojis": "☀️"
+          }
         }
       ]
     }
