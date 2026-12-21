@@ -138,10 +138,15 @@
             { label: '‹', input: 'left', disabled: game.position === 0 },
             // Once revealed, the answer can be hidden again, as with Back on a keyboard.
             shown.answer
-              ? { label: 'Hide', input: 'back' }
-              : { label: 'Hint −', input: 'up', disabled: shown.hints === 0 },
+              ? { label: 'Hide', input: 'back', labels: ['Hint −'] }
+              : { label: 'Hint −', input: 'up', disabled: shown.hints === 0, labels: ['Hide'] },
             { label: 'Hint +', input: 'down', disabled: shown.answer || shown.hints >= HINT_COUNT },
-            { label: shown.answer ? 'Next' : 'Reveal', input: 'confirm', primary: true },
+            {
+              label: shown.answer ? 'Next' : 'Reveal',
+              input: 'confirm',
+              primary: true,
+              labels: ['Reveal', 'Next'],
+            },
             { label: '›', input: 'right' },
           ]}
         />

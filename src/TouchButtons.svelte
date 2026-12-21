@@ -7,6 +7,8 @@
     /** Gold, for the main action. */
     primary?: boolean
     disabled?: boolean
+    /** Every label the button can show. It is as wide as the widest, so nothing moves. */
+    labels?: string[]
   }
 
   interface Props {
@@ -20,7 +22,7 @@
 
 <!-- Only shown in touch mode. Keys and controllers have their own handling. -->
 <div class={['buttons', { large }]}>
-  {#each buttons as { label, input, primary, disabled }}
+  {#each buttons as { label, input, primary, disabled, labels = [] }}
     <button
       type="button"
       tabindex="-1"
@@ -29,8 +31,13 @@
       onclick={(event) => {
         event.stopPropagation()
         onpress(input)
-      }}>{label}</button
+      }}
     >
+      <span class="label">
+        <span>{label}</span>
+        {#each labels as other}<span class="reserve" aria-hidden="true">{other}</span>{/each}
+      </span>
+    </button>
   {/each}
 </div>
 
@@ -59,6 +66,19 @@
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
+  }
+
+  /* All labels in one cell: the widest sets the width, only the current one shows. */
+  .label {
+    display: inline-grid;
+  }
+
+  .label > span {
+    grid-area: 1 / 1;
+  }
+
+  .reserve {
+    visibility: hidden;
   }
 
   button:active {
