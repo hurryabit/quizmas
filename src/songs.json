@@ -4385,19 +4385,24 @@
           }
         },
         {
-          "artist": "Farin Urlaub",
-          "artistEmojis": "🏝️🏁",
-          "difficulty": 3,
+          "artist": "Terrorgruppe",
+          "difficulty": 5,
           "hints": [
             "DE",
-            "Rock",
-            "2005",
+            "Punk",
+            "1997",
             "Germany"
           ],
-          "song": {
-            "title": "Dusche",
-            "emojis": "🚿"
-          }
+          "songs": [
+            {
+              "title": "Mein Skateboard ist wichtiger als Deutschland",
+              "emojis": "🛹🇩🇪"
+            },
+            {
+              "title": "Nazis im Haus",
+              "emojis": "🥾🏠"
+            }
+          ]
         },
         {
           "artist": "Die Goldenen Zitronen",
