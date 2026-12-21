@@ -5115,6 +5115,266 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Boy Wonders",
+      "rounds": [
+        {
+          "artist": "Robbie Williams",
+          "artistEmojis": "🎪🎤",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "Pop",
+            "1997",
+            "UK"
+          ],
+          "song": {
+            "title": "Angels",
+            "emojis": "😇"
+          }
+        },
+        {
+          "artist": "Backstreet Boys",
+          "artistEmojis": "🔙🛣️",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "Pop",
+            "1999",
+            "USA"
+          ],
+          "song": {
+            "title": "I Want It That Way",
+            "emojis": "🙏👉"
+          }
+        },
+        {
+          "artist": "Tokio Hotel",
+          "artistEmojis": "🏨🗼",
+          "difficulty": 5,
+          "hints": [
+            "DE",
+            "Pop / Rock",
+            "2005",
+            "Germany"
+          ],
+          "song": {
+            "title": "Durch den Monsun",
+            "emojis": "🌧️🏃"
+          }
+        },
+        {
+          "artist": "Maroon 5",
+          "artistEmojis": "🍷5️⃣",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "Pop",
+            "2011",
+            "USA"
+          ],
+          "song": {
+            "title": "Moves Like Jagger",
+            "emojis": "💃👅"
+          }
+        },
+        {
+          "artist": "One Direction",
+          "artistEmojis": "1️⃣➡️",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "Pop",
+            "2011",
+            "UK"
+          ],
+          "song": {
+            "title": "What Makes You Beautiful",
+            "emojis": "✨🫵"
+          }
+        },
+        {
+          "artist": "Bruno Mars",
+          "artistEmojis": "🪐🕺",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "Pop",
+            "2012",
+            "USA"
+          ],
+          "song": {
+            "title": "Locked Out of Heaven",
+            "emojis": "🔒☁️"
+          }
+        },
+        {
+          "artist": "Imagine Dragons",
+          "artistEmojis": "💭🐉",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "Alternative / Pop",
+            "2012",
+            "USA"
+          ],
+          "song": {
+            "title": "Radioactive",
+            "emojis": "☢️"
+          }
+        },
+        {
+          "artist": "Sam Smith",
+          "artistEmojis": "⛪🎤",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "Pop / Soul",
+            "2014",
+            "UK"
+          ],
+          "song": {
+            "title": "Stay with Me",
+            "emojis": "🛏️🫂"
+          }
+        },
+        {
+          "artist": "Shawn Mendes",
+          "artistEmojis": "🤳🎸",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "Pop",
+            "2015",
+            "Canada"
+          ],
+          "song": {
+            "title": "Stitches",
+            "emojis": "🪡"
+          }
+        },
+        {
+          "artist": "Justin Bieber",
+          "artistEmojis": "🦫🎤",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "Pop",
+            "2015",
+            "Canada"
+          ],
+          "song": {
+            "title": "Sorry",
+            "emojis": "🙇"
+          }
+        },
+        {
+          "artist": "Justin Timberlake",
+          "artistEmojis": "🪵🏞️",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "Pop",
+            "2016",
+            "USA"
+          ],
+          "song": {
+            "title": "Can’t Stop the Feeling!",
+            "emojis": "🚫🛑"
+          }
+        },
+        {
+          "artist": "Ed Sheeran",
+          "artistEmojis": "🎸🔁",
+          "difficulty": 2,
+          "hints": [
+            "EN",
+            "Pop",
+            "2017",
+            "UK"
+          ],
+          "song": {
+            "title": "Shape of You",
+            "emojis": "🔺🫵"
+          }
+        },
+        {
+          "artist": "Lewis Capaldi",
+          "artistEmojis": "🥲🏔️",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "Pop",
+            "2018",
+            "UK"
+          ],
+          "song": {
+            "title": "Someone You Loved",
+            "emojis": "👤💔"
+          }
+        },
+        {
+          "artist": "Post Malone",
+          "artistEmojis": "📮🧔",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "Hip Hop / Pop",
+            "2019",
+            "USA"
+          ],
+          "song": {
+            "title": "Circles",
+            "emojis": "⭕⭕"
+          }
+        },
+        {
+          "artist": "The Weeknd",
+          "artistEmojis": "🌃🥳",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "Pop / R&B",
+            "2019",
+            "Canada"
+          ],
+          "song": {
+            "title": "Blinding Lights",
+            "emojis": "🕶️💡"
+          }
+        },
+        {
+          "artist": "Glass Animals",
+          "artistEmojis": "🥛🦒",
+          "difficulty": 4,
+          "hints": [
+            "EN",
+            "Indie / Pop",
+            "2020",
+            "UK"
+          ],
+          "song": {
+            "title": "Heat Waves",
+            "emojis": "🌡️🌊"
+          }
+        },
+        {
+          "artist": "Harry Styles",
+          "artistEmojis": "🍉🎤",
+          "difficulty": 3,
+          "hints": [
+            "EN",
+            "Pop",
+            "2022",
+            "UK"
+          ],
+          "song": {
+            "title": "As It Was",
+            "emojis": "🕰️⏪"
+          }
+        }
+      ]
     }
   ]
 }
