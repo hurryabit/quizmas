@@ -7,12 +7,17 @@
   background: var(--background);
   color: var(--text);
   font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
-  cursor: none;
   /* No double-tap zoom or text selection when tapping buttons. */
   touch-action: manipulation;
   -webkit-user-select: none;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Set while the mouse is still, including over buttons with their own pointer. */
+.hide-pointer,
+.hide-pointer * {
+  cursor: none !important;
 }
 
 html,

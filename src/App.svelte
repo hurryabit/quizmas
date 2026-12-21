@@ -5,6 +5,7 @@
   import { deal, initialGame, isPaused, step, tapRow, type Input } from './game.ts'
   import {
     enterFullscreen,
+    hideIdlePointer,
     keepScreenAwake,
     listen,
     onFullscreenExit,
@@ -47,6 +48,7 @@
     }),
   )
   $effect(keepScreenAwake)
+  $effect(hideIdlePointer)
   // Leaving fullscreen mid-round, with Esc or otherwise, pauses the game.
   $effect(() => onFullscreenExit(() => game.screen === 'round' && apply('home')))
 </script>

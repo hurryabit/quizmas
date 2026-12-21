@@ -139,6 +139,34 @@ export function onFullscreenExit(onExit: () => void): () => void {
   return () => document.removeEventListener('fullscreenchange', changed)
 }
 
+/** How long the mouse pointer stays visible after it last moved. */
+const POINTER_TIMEOUT = 3000
+
+/**
+ * Hides the mouse pointer until the mouse moves, and again once it has been
+ * still for a while, so that it stays out of the way on a big screen.
+ * Returns a stop function.
+ */
+export function hideIdlePointer(): () => void {
+  const root = document.documentElement
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const hide = () => root.classList.add('hide-pointer')
+  function moved(event: PointerEvent) {
+    // Browsers also report moves when the page changes under a still pointer.
+    if (event.pointerType !== 'mouse' || (event.movementX === 0 && event.movementY === 0)) return
+    root.classList.remove('hide-pointer')
+    clearTimeout(timer)
+    timer = setTimeout(hide, POINTER_TIMEOUT)
+  }
+  hide()
+  addEventListener('pointermove', moved)
+  return () => {
+    removeEventListener('pointermove', moved)
+    clearTimeout(timer)
+    root.classList.remove('hide-pointer')
+  }
+}
+
 /** Controller input may not count as activity, so stop the display sleeping. */
 export function keepScreenAwake(): () => void {
   async function request() {
