@@ -2,7 +2,7 @@
   "$schema": "./songs.schema.json",
   "groups": [
     {
-      "name": "Christmas with Claude",
+      "name": "Santa Claude",
       "rounds": [
         {
           "artist": "Bing Crosby",
