@@ -133,8 +133,9 @@ function pick(game: Game, input: Input, deal: (picked: boolean[]) => Slot[]): Ga
       return focus((cursor + 1) % rows)
     case 'right':
       return cursor === start ? game : focus(start)
+    // Back from the start button to the list, or within the list to its top.
     case 'left':
-      return cursor === start ? focus(returnTo) : game
+      return focus(cursor === start ? returnTo : 0)
     case 'tick':
       if (cursor === 0) {
         const all = !picked.includes(false)

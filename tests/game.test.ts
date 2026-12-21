@@ -93,9 +93,17 @@ test('right jumps to the start button, and left goes back', () => {
   const jump: Input[] = ['other', 'down', 'down', 'right']
   assert.equal(play(...jump).cursor, 4)
   assert.equal(play(...jump, 'right', 'left').cursor, 2)
-  assert.equal(play(...jump, 'left', 'left').cursor, 2)
   assert.equal(play(...jump, 'confirm').screen, 'round')
   assert.equal(play('other', 'up', 'left').cursor, 0)
+})
+
+test('within the list, left jumps to the top', () => {
+  assert.equal(play('other', 'down', 'down', 'left').cursor, 0)
+  assert.equal(play('other', 'left').cursor, 0)
+  // Back from the start button first, then to the top.
+  assert.equal(play('other', 'down', 'down', 'right', 'left', 'left').cursor, 0)
+  // Right then still comes back to where the list was left.
+  assert.equal(play('other', 'down', 'down', 'left', 'right', 'left').cursor, 0)
 })
 
 test('a game needs at least one group', () => {
