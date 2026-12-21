@@ -118,6 +118,27 @@ export function listen(onPress: (press: Press) => void): () => void {
   }
 }
 
+/**
+ * Asks for fullscreen. Browsers only allow it right after a key press (not Esc)
+ * or a tap, so it does nothing after a controller press, or when the browser
+ * says no. Safari before the standard API has a prefixed version.
+ */
+export function enterFullscreen() {
+  const root = document.documentElement as HTMLElement & { webkitRequestFullscreen?: () => void }
+  if (document.fullscreenElement || navigator.userActivation?.isActive === false) return
+  if (root.requestFullscreen) root.requestFullscreen().catch(() => {})
+  else root.webkitRequestFullscreen?.()
+}
+
+/** Calls `onExit` when the page leaves fullscreen, e.g. after Esc. Returns a stop function. */
+export function onFullscreenExit(onExit: () => void): () => void {
+  function changed() {
+    if (!document.fullscreenElement) onExit()
+  }
+  document.addEventListener('fullscreenchange', changed)
+  return () => document.removeEventListener('fullscreenchange', changed)
+}
+
 /** Controller input may not count as activity, so stop the display sleeping. */
 export function keepScreenAwake(): () => void {
   async function request() {

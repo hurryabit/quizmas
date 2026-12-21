@@ -502,7 +502,7 @@ export const groups: Group[] = [
         artist: 'Gene Autry', country: 'USA', genre: 'Country', difficulty: 8,
         songs: [
           { title: 'Rudolph the Red-Nosed Reindeer', emojis: '🔴🦌', year: 1949 },
-          { title: 'Frosty the Snowman', emojis: '🥶⛄', year: 1950 },
+          { title: 'Everyday I Love You Less and Less', emojis: '🥶⛄', year: 1950 },
         ],
       },
       {

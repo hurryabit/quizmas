@@ -3,7 +3,13 @@
   import { LABELS, type Device } from './devices.ts'
   import { findProblems } from './emojis.ts'
   import { deal, HINT_COUNT, initialGame, isPaused, step, tapRow, type Input } from './game.ts'
-  import { keepScreenAwake, listen, prefersTouch } from './input.ts'
+  import {
+    enterFullscreen,
+    keepScreenAwake,
+    listen,
+    onFullscreenExit,
+    prefersTouch,
+  } from './input.ts'
   import Picker from './Picker.svelte'
   import RoundView from './RoundView.svelte'
   import TouchButtons from './TouchButtons.svelte'
@@ -26,7 +32,13 @@
   const problems = import.meta.env.DEV ? findProblems(groups) : []
 
   const dealPicked = (picked: boolean[]) => deal(difficulties, picked)
-  const apply = (input: Input) => (game = step(game, input, dealPicked))
+  /** Moves the game on, and goes fullscreen when play starts or resumes. */
+  function update(next: typeof game) {
+    const playing = next.screen === 'round' && game.screen !== 'round'
+    game = next
+    if (playing) enterFullscreen()
+  }
+  const apply = (input: Input) => update(step(game, input, dealPicked))
 
   $effect(() =>
     listen((press) => {
@@ -35,6 +47,8 @@
     }),
   )
   $effect(keepScreenAwake)
+  // Leaving fullscreen mid-round, with Esc or otherwise, pauses the game.
+  $effect(() => onFullscreenExit(() => game.screen === 'round' && apply('home')))
 </script>
 
 <div class="lights" aria-hidden="true">
@@ -102,7 +116,7 @@
       picked={game.picked}
       cursor={game.cursor}
       returnTo={game.returnTo}
-      ontap={(row) => (game = tapRow(game, row, dealPicked))}
+      ontap={(row) => update(tapRow(game, row, dealPicked))}
       onscroll={apply}
     />
     {#if touch}

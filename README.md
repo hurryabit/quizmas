@@ -30,6 +30,10 @@ detect it.
 | Previous / next round | D-pad ← / → | ← / → |
 | Start screen (new game or resume) | View (Select) | Esc |
 
+Starting or resuming a game with a key press or a tap switches to fullscreen
+(browsers don't allow that from a controller). Leaving fullscreen, e.g. with Esc,
+pauses the game.
+
 On a tablet, tap the screen to start: buttons appear at the bottom of each round,
 and groups are picked by tapping them. A key or controller press switches back.
 
