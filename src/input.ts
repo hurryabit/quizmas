@@ -73,7 +73,16 @@ export function readPads(
   return presses
 }
 
-/** Sends controller and keyboard presses to `onPress`. Returns a stop function. */
+/** Whether the device is mainly used by touch, like an iPad without a keyboard. */
+export function prefersTouch(): boolean {
+  return matchMedia('(pointer: coarse)').matches
+}
+
+/**
+ * Sends controller and keyboard presses to `onPress`. A touch on the screen only
+ * switches to touch mode: the on-screen buttons handle the taps themselves.
+ * Returns a stop function.
+ */
 export function listen(onPress: (press: Press) => void): () => void {
   const held = new Map<number, Set<number>>()
   let frame = 0
@@ -92,11 +101,20 @@ export function listen(onPress: (press: Press) => void): () => void {
     if (!event.repeat) onPress({ device: 'keyboard', input })
   }
 
+  function onPointerdown(event: PointerEvent) {
+    if (event.pointerType === 'touch' || event.pointerType === 'pen') {
+      onPress({ device: 'touch', input: null })
+    }
+  }
+
   frame = requestAnimationFrame(poll)
   window.addEventListener('keydown', onKeydown)
+  // Capture, so that the mode switches before the tapped button reacts.
+  window.addEventListener('pointerdown', onPointerdown, true)
   return () => {
     cancelAnimationFrame(frame)
     window.removeEventListener('keydown', onKeydown)
+    window.removeEventListener('pointerdown', onPointerdown, true)
   }
 }
 

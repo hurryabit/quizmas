@@ -8,6 +8,11 @@
   color: var(--text);
   font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
   cursor: none;
+  /* No double-tap zoom or text selection when tapping buttons. */
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,

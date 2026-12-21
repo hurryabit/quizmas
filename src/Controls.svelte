@@ -4,12 +4,14 @@
     /** Puts the actions below the keys, so that more fit next to each other. */
     stacked?: boolean
     large?: boolean
+    /** Hidden, but keeps its space. */
+    hidden?: boolean
   }
 
-  let { controls, stacked = false, large = false }: Props = $props()
+  let { controls, stacked = false, large = false, hidden = false }: Props = $props()
 </script>
 
-<dl class={['controls', { stacked, large }]}>
+<dl class={['controls', { stacked, large, hidden }]}>
   {#each controls as { key, action }}
     <div><dt>{key}</dt><dd>{action}</dd></div>
   {/each}
@@ -35,6 +37,10 @@
     display: flex;
     align-items: center;
     gap: 0.5em;
+  }
+
+  .hidden {
+    visibility: hidden;
   }
 
   .stacked {

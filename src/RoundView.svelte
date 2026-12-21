@@ -109,7 +109,7 @@
   h2,
   .label {
     margin: 0 0 1.5vh;
-    font-size: min(3.4vw, 6vh);
+    font-size: min(3.4vw, calc(6vh * var(--scale, 1)));
     color: var(--gold);
   }
 
@@ -120,7 +120,7 @@
     justify-content: center;
     gap: 1.5vw;
     font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
-    font-size: min(17vw, 31vh);
+    font-size: min(17vw, calc(31vh * var(--scale, 1)));
     line-height: 1.15;
   }
 
@@ -133,7 +133,7 @@
 
   /* Leaves room for the artist line. */
   .two .emojis {
-    font-size: min(17vw, 26vh);
+    font-size: min(17vw, calc(26vh * var(--scale, 1)));
   }
 
   p {
@@ -152,7 +152,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: min(4.8vw, 8.5vh);
+    font-size: min(4.8vw, calc(8.5vh * var(--scale, 1)));
     font-weight: 800;
     line-height: 1.1;
     text-wrap: balance;
@@ -160,12 +160,12 @@
 
   .answer.long {
     height: 3.3em;
-    font-size: min(3.2vw, 5.67vh);
+    font-size: min(3.2vw, calc(5.67vh * var(--scale, 1)));
   }
 
   .artist {
     text-align: center;
-    font-size: min(6vw, 10.5vh);
+    font-size: min(6vw, calc(10.5vh * var(--scale, 1)));
     font-weight: 800;
     line-height: 1.15;
     color: var(--gold);
@@ -176,7 +176,7 @@
     display: flex;
     justify-content: center;
     gap: 1.5vw;
-    font-size: min(2.7vw, 4.8vh);
+    font-size: min(2.7vw, calc(4.8vh * var(--scale, 1)));
     font-weight: 700;
     white-space: nowrap;
   }

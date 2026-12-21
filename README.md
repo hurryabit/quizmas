@@ -30,6 +30,9 @@ detect it.
 | Previous / next round | D-pad ← / → | ← / → |
 | Start screen (new game or resume) | View (Select) | Esc |
 
+On a tablet, tap the screen to start: buttons appear at the bottom of each round,
+and groups are picked by tapping them. A key or controller press switches back.
+
 ## License
 
 [MIT](LICENSE). Song titles and artist names belong to their respective owners.

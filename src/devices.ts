@@ -1,8 +1,10 @@
-export type Device = 'keyboard' | 'xbox' | 'playstation' | 'ps3' | 'nintendo'
+export type Device = 'keyboard' | 'touch' | 'xbox' | 'playstation' | 'ps3' | 'nintendo'
 
 /** What is printed on the keys and buttons. The arrows are the same everywhere. */
 export const LABELS: Record<Device, { confirm: string; back: string; home: string }> = {
   keyboard: { confirm: 'Enter', back: 'Backspace', home: 'Esc' },
+  // Touch mode shows buttons instead of these, but keeps them for completeness.
+  touch: { confirm: 'Next', back: 'Back', home: '⌂' },
   xbox: { confirm: 'A', back: 'B', home: 'Select' },
   playstation: { confirm: '✕', back: '○', home: 'Share' },
   ps3: { confirm: '✕', back: '○', home: 'Select' },

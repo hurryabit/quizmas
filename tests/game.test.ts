@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { identifyController } from '../src/devices.ts'
 import { findProblems, splitEmojis } from '../src/emojis.ts'
-import { DIFFICULTY_SPREAD, deal, initialGame, step, type Input } from '../src/game.ts'
+import { DIFFICULTY_SPREAD, deal, initialGame, step, tapRow, type Input } from '../src/game.ts'
 import { readPads } from '../src/input.ts'
 import { groups } from '../src/songs.ts'
 
@@ -74,6 +74,18 @@ test('the first row ticks or unticks all groups', () => {
   assert.deepEqual(play('other', 'confirm', 'confirm').picked, [true, true, true])
   const some: Input[] = ['other', 'down', 'confirm', 'up']
   assert.deepEqual(play(...some, 'confirm').picked, [true, true, true])
+})
+
+test('tapping a row ticks it, and tapping start starts the game', () => {
+  const picking = play('other')
+  const tap = (game: ReturnType<typeof play>, row: number) => tapRow(game, row, () => slots)
+  assert.deepEqual(tap(picking, 2).picked, [true, false, true])
+  assert.equal(tap(picking, 2).cursor, 2)
+  assert.deepEqual(tap(picking, 0).picked, [false, false, false])
+  assert.equal(tap(tap(picking, 0), 4).screen, 'pick')
+  const started = tap(tap(picking, 2), 4)
+  assert.equal(started.screen, 'round')
+  assert.deepEqual(started.picked, [true, false, true])
 })
 
 test('right jumps to the start button, and left goes back', () => {

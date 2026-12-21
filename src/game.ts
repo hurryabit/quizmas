@@ -134,6 +134,13 @@ function pick(game: Game, input: Input, deal: (picked: boolean[]) => Slot[]): Ga
   }
 }
 
+/** A tap on a row of the picker: ticks or unticks it, or starts the game. */
+export function tapRow(game: Game, row: number, deal: (picked: boolean[]) => Slot[]): Game {
+  const start = game.picked.length + 1
+  const returnTo = row === start ? game.returnTo : row
+  return pick({ ...game, cursor: row, returnTo }, 'confirm', deal)
+}
+
 export function step(game: Game, input: Input, deal: (picked: boolean[]) => Slot[]): Game {
   if (game.screen === 'start') {
     if (!isPaused(game) || input === 'confirm') return { ...game, screen: 'pick', cursor: 0 }

@@ -2,18 +2,20 @@
   import Controls from './Controls.svelte'
   import { LABELS, type Device } from './devices.ts'
   import { findProblems } from './emojis.ts'
-  import { deal, initialGame, isPaused, step } from './game.ts'
-  import { keepScreenAwake, listen } from './input.ts'
+  import { deal, HINT_COUNT, initialGame, isPaused, step, tapRow, type Input } from './game.ts'
+  import { keepScreenAwake, listen, prefersTouch } from './input.ts'
   import Picker from './Picker.svelte'
   import RoundView from './RoundView.svelte'
+  import TouchButtons from './TouchButtons.svelte'
   import { groups } from './songs.ts'
 
   const difficulties = groups.map((group) => group.rounds.map((round) => round.difficulty))
 
   let game = $state.raw(initialGame(groups.length))
   /** The device used last, which decides the labels on screen. */
-  let device = $state<Device>('keyboard')
+  let device = $state<Device>(prefersTouch() ? 'touch' : 'keyboard')
   const labels = $derived(LABELS[device])
+  const touch = $derived(device === 'touch')
   const slot = $derived(game.order[game.position])
   const shown = $derived(game.shown[game.position])
   /** One to three stars for difficulties 1–3, 4–6 and 7–9. */
@@ -23,10 +25,13 @@
 
   const problems = import.meta.env.DEV ? findProblems(groups) : []
 
+  const dealPicked = (picked: boolean[]) => deal(difficulties, picked)
+  const apply = (input: Input) => (game = step(game, input, dealPicked))
+
   $effect(() =>
     listen((press) => {
       device = press.device
-      if (press.input) game = step(game, press.input, (picked) => deal(difficulties, picked))
+      if (press.input) apply(press.input)
     }),
   )
   $effect(keepScreenAwake)
@@ -37,14 +42,24 @@
 </div>
 
 {#if game.screen === 'start'}
-  <main class="center">
+  <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+  <main class="center" onclick={() => isPaused(game) || apply('other')}>
     <h1>Quizmas</h1>
     {#if problems.length > 0}
       <ul class="problems">
         {#each problems as problem}<li>{problem}</li>{/each}
       </ul>
     {/if}
-    {#if isPaused(game)}
+    {#if isPaused(game) && touch}
+      <TouchButtons
+        large
+        onpress={apply}
+        buttons={[
+          { label: 'New game', input: 'confirm' },
+          { label: 'Resume', input: 'back', primary: true },
+        ]}
+      />
+    {:else if isPaused(game)}
       <Controls
         large
         controls={[
@@ -54,13 +69,16 @@
       />
     {:else}
       <div>
-        <p class="prompt">Press any {device === 'keyboard' ? 'key' : 'button'} to start</p>
+        <p class="prompt">
+          {touch ? 'Tap to start' : `Press any ${device === 'keyboard' ? 'key' : 'button'} to start`}
+        </p>
         <!-- Keeps its space, so nothing moves when a controller is detected. -->
-        <p class={['controller', { hidden: device !== 'keyboard' }]}>
+        <p class={['controller', { hidden: device !== 'keyboard' && !touch }]}>
           Using a controller? Press any button on it.
         </p>
       </div>
       <Controls
+        hidden={touch}
         stacked
         controls={[
           { key: labels.confirm, action: 'Reveal, then next' },
@@ -72,15 +90,25 @@
       />
     {/if}
     <!-- Out of the flow, so it doesn't push the rest of the screen around. -->
-    <a class="repo" href="https://github.com/hurryabit/quizmas" target="_blank" rel="noreferrer">
+    <a class="repo" onclick={(event) => event.stopPropagation()} href="https://github.com/hurryabit/quizmas" target="_blank" rel="noreferrer">
       github.com/hurryabit/quizmas
     </a>
   </main>
 {:else if game.screen === 'pick'}
   <main class="center pick">
     <h2>Pick your groups</h2>
-    <Picker {groups} picked={game.picked} cursor={game.cursor} returnTo={game.returnTo} />
-    <Controls
+    <Picker
+      {groups}
+      picked={game.picked}
+      cursor={game.cursor}
+      returnTo={game.returnTo}
+      ontap={(row) => (game = tapRow(game, row, dealPicked))}
+      onscroll={apply}
+    />
+    {#if touch}
+      <TouchButtons onpress={apply} buttons={[{ label: 'Back', input: 'back' }]} />
+    {:else}
+      <Controls
       controls={[
         { key: '↓ ↑', action: 'Move' },
         { key: labels.confirm, action: 'Tick or start' },
@@ -88,9 +116,10 @@
         { key: labels.back, action: 'Back' },
       ]}
     />
+    {/if}
   </main>
 {:else if game.screen === 'round'}
-  <main class="round">
+  <main class={['round', { touch }]}>
     {#key game.position}
       <RoundView
         group={groups[slot.group].name}
@@ -100,18 +129,47 @@
         answer={shown.answer}
       />
     {/key}
-    <p class="corner">
+    <footer>
+      {#if touch}
+        <TouchButtons
+          onpress={apply}
+          buttons={[
+            { label: '⌂', input: 'home' },
+            { label: '‹', input: 'left', disabled: game.position === 0 },
+            // Once revealed, the answer can be hidden again, as with Back on a keyboard.
+            shown.answer
+              ? { label: 'Hide', input: 'back' }
+              : { label: 'Hint −', input: 'up', disabled: shown.hints === 0 },
+            { label: 'Hint +', input: 'down', disabled: shown.answer || shown.hints >= HINT_COUNT },
+            { label: shown.answer ? 'Next' : 'Reveal', input: 'confirm', primary: true },
+            { label: '›', input: 'right' },
+          ]}
+        />
+      {/if}
+      <p class="corner">
       <!-- Keeps its space, so the counter never moves. -->
       <span class={['stars', { hidden: !shown.answer }]} aria-label="Difficulty {stars} of 3"
         >{'★'.repeat(stars)}{'○'.repeat(3 - stars)}</span
       >
       <span class="counter">{game.position + 1} / {game.order.length}</span>
-    </p>
+      </p>
+    </footer>
   </main>
 {:else}
   <main class="center">
     <h1>That’s all!</h1>
-    <p class="prompt">Press {labels.confirm} to play again</p>
+    {#if touch}
+      <TouchButtons
+        large
+        onpress={apply}
+        buttons={[
+          { label: 'Back', input: 'back' },
+          { label: 'Play again', input: 'confirm', primary: true },
+        ]}
+      />
+    {:else}
+      <p class="prompt">Press {labels.confirm} to play again</p>
+    {/if}
   </main>
 {/if}
 
@@ -191,14 +249,30 @@
     font-size: min(2.4vw, 4.4vh);
   }
 
-  /* Room for the corner below the hints. */
   .round {
-    padding-bottom: 6.5vh;
+    padding-bottom: 1.5vh;
+  }
+
+  /* Touch mode makes the round a little smaller to fit the buttons. */
+  .touch {
+    --scale: 0.82;
+  }
+
+  /* The buttons in the middle, if any, and the corner on the right. */
+  footer {
+    margin-top: 1.2vh;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+
+  footer > :global(.buttons) {
+    grid-column: 2;
   }
 
   .corner {
-    position: fixed;
-    inset: auto 2vw 1.5vh auto;
+    grid-column: 3;
+    justify-self: end;
     display: flex;
     gap: 0.8em;
     align-items: baseline;
