@@ -16,7 +16,8 @@ npm run test:e2e     # every screen and control, about 20 seconds
 npm run test:layout  # every round fits on TV and iPad screens, about 5 minutes
 ```
 
-They also work while `npm run dev` is running.
+They also work while `npm run dev` is running. GitHub runs everything but the
+layout sweep on every push.
 
 Edit the songs in [src/songs.json](src/songs.json). Its format is described in
 [src/songs.schema.json](src/songs.schema.json), which editors such as VS Code
