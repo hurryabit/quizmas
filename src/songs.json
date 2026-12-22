@@ -725,7 +725,7 @@
           ]
         },
         {
-          "artist": "Creedence Clearwater Revival (CCR)",
+          "artist": "Creedence Clearwater Revival",
           "difficulty": 6,
           "hints": [
             "EN",
@@ -3996,7 +3996,7 @@
           ],
           "song": {
             "title": "Skandal im Sperrbezirk",
-            "emojis": "🗞️🚧"
+            "emojis": "😱🚧"
           }
         },
         {
@@ -4106,7 +4106,7 @@
         },
         {
           "artist": "Geier Sturzflug",
-          "artistEmojis": "🦅⬇️",
+          "artistEmojis": "🦅📉",
           "difficulty": 6,
           "hints": [
             "DE",
@@ -4116,7 +4116,7 @@
           ],
           "song": {
             "title": "Bruttosozialprodukt",
-            "emojis": "💶⬆️"
+            "emojis": "💶📈"
           }
         },
         {
