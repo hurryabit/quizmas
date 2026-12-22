@@ -52,9 +52,11 @@
   $effect(() =>
     listen((press) => {
       device = press.device
-      // On a keyboard, Space ticks groups, so Enter can start from any row.
-      const start = press.device === 'keyboard' && game.screen === 'pick' && press.input === 'confirm'
-      if (press.input) apply(start ? 'start' : press.input)
+      // On a keyboard, Space ticks groups, so Enter goes to the start button from
+      // any row, and starts from there. Pressing Enter twice never starts by accident.
+      const enter = press.device === 'keyboard' && game.screen === 'pick' && press.input === 'confirm'
+      const onStart = game.cursor === groups.length + 1
+      if (press.input) apply(enter ? (onStart ? 'start' : 'right') : press.input)
     }),
   )
   $effect(keepScreenAwake)
