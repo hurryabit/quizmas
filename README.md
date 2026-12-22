@@ -9,6 +9,15 @@ npm test         # check the song list and game logic
 npm run build    # static site in dist/
 ```
 
+The browser tests run the built game in Google Chrome, which must be installed:
+
+```sh
+npm run test:e2e     # every screen and control, about 20 seconds
+npm run test:layout  # every round fits on TV and iPad screens, about 5 minutes
+```
+
+They also work while `npm run dev` is running.
+
 Edit the songs in [src/songs.json](src/songs.json). Its format is described in
 [src/songs.schema.json](src/songs.schema.json), which editors such as VS Code
 use to check the file as you type. Run `npm test` afterwards: it also checks

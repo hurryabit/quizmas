@@ -25,3 +25,7 @@ dist-ssr
 
 # Local Cloudflare Wrangler state
 .wrangler
+
+# Playwright
+test-results
+playwright-report
