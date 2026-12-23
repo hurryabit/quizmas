@@ -4487,6 +4487,306 @@
       ]
     },
     {
+      "name": "Schlager",
+      "rounds": [
+        {
+          "artist": "Udo Jürgens",
+          "difficulty": 1,
+          "hints": [
+            "DE",
+            "Schlager",
+            "1974 & 1976",
+            "Austria"
+          ],
+          "songs": [
+            {
+              "title": "Griechischer Wein",
+              "emojis": "🇬🇷🍷"
+            },
+            {
+              "title": "Aber bitte mit Sahne",
+              "emojis": "🙏🍰"
+            }
+          ]
+        },
+        {
+          "artist": "Costa Cordalis",
+          "artistEmojis": "🇬🇷👨‍🎤",
+          "difficulty": 4,
+          "hints": [
+            "DE",
+            "Schlager",
+            "1976",
+            "Greece / Germany"
+          ],
+          "song": {
+            "title": "Anita",
+            "emojis": "🇲🇽👩"
+          }
+        },
+        {
+          "artist": "Drafi Deutscher",
+          "artistEmojis": "🇩🇪👨",
+          "difficulty": 3,
+          "hints": [
+            "DE",
+            "Schlager",
+            "1965",
+            "Germany"
+          ],
+          "song": {
+            "title": "Marmor, Stein und Eisen bricht",
+            "emojis": "🪨⛓️‍💥"
+          }
+        },
+        {
+          "artist": "Jürgen Drews",
+          "artistEmojis": "👑🏝️",
+          "difficulty": 1,
+          "hints": [
+            "DE",
+            "Schlager",
+            "1976",
+            "Germany"
+          ],
+          "song": {
+            "title": "Ein Bett im Kornfeld",
+            "emojis": "🛏️🌾"
+          }
+        },
+        {
+          "artist": "Marianne Rosenberg",
+          "artistEmojis": "🌹⛰️",
+          "difficulty": 4,
+          "hints": [
+            "DE",
+            "Schlager",
+            "1975",
+            "Germany"
+          ],
+          "song": {
+            "title": "Er gehört zu mir",
+            "emojis": "👨🙋‍♀️"
+          }
+        },
+        {
+          "artist": "Roland Kaiser",
+          "difficulty": 3,
+          "hints": [
+            "DE",
+            "Schlager",
+            "1980 & 1977",
+            "Germany"
+          ],
+          "songs": [
+            {
+              "title": "Santa Maria",
+              "emojis": "😇👩"
+            },
+            {
+              "title": "Sieben Fässer Wein",
+              "emojis": "7️⃣🍷"
+            }
+          ]
+        },
+        {
+          "artist": "Wolfgang Petry",
+          "artistEmojis": "🐺🚶",
+          "difficulty": 3,
+          "hints": [
+            "DE",
+            "Schlager",
+            "1983",
+            "Germany"
+          ],
+          "song": {
+            "title": "Wahnsinn",
+            "emojis": "🤪🔥"
+          }
+        },
+        {
+          "artist": "Matthias Reim",
+          "difficulty": 2,
+          "hints": [
+            "DE",
+            "Schlager",
+            "1990",
+            "Germany"
+          ],
+          "songs": [
+            {
+              "title": "Verdammt, ich lieb’ dich",
+              "emojis": "🤬❤️"
+            },
+            {
+              "title": "Ich hab’ geträumt von dir",
+              "emojis": "💭🫵"
+            }
+          ]
+        },
+        {
+          "artist": "Nicole",
+          "artistEmojis": "👧🎸",
+          "difficulty": 2,
+          "hints": [
+            "DE",
+            "Schlager",
+            "1982",
+            "Germany"
+          ],
+          "song": {
+            "title": "Ein bißchen Frieden",
+            "emojis": "🤏🕊️"
+          }
+        },
+        {
+          "artist": "Vicky Leandros",
+          "difficulty": 4,
+          "hints": [
+            "DE",
+            "Schlager",
+            "1974 & 1976",
+            "Greece / Germany"
+          ],
+          "songs": [
+            {
+              "title": "Theo, wir fahr’n nach Lodz",
+              "emojis": "🚂🇵🇱"
+            },
+            {
+              "title": "Ich liebe das Leben",
+              "emojis": "❤️🌱"
+            }
+          ]
+        },
+        {
+          "artist": "Rex Gildo",
+          "artistEmojis": "🦖👨‍🎤",
+          "difficulty": 3,
+          "hints": [
+            "DE",
+            "Schlager",
+            "1972",
+            "Germany"
+          ],
+          "song": {
+            "title": "Fiesta Mexicana",
+            "emojis": "🎉🇲🇽"
+          }
+        },
+        {
+          "artist": "Dschinghis Khan",
+          "difficulty": 2,
+          "hints": [
+            "DE",
+            "Schlager / Disco",
+            "1979",
+            "Germany"
+          ],
+          "songs": [
+            {
+              "title": "Dschinghis Khan",
+              "emojis": "🇲🇳🏇"
+            },
+            {
+              "title": "Moskau",
+              "emojis": "🇷🇺🏙️"
+            }
+          ]
+        },
+        {
+          "artist": "Heino",
+          "artistEmojis": "😎👱‍♂️",
+          "difficulty": 2,
+          "hints": [
+            "DE",
+            "Schlager",
+            "1972",
+            "Germany"
+          ],
+          "song": {
+            "title": "Blau blüht der Enzian",
+            "emojis": "🔵🪻"
+          }
+        },
+        {
+          "artist": "Peter Alexander",
+          "difficulty": 5,
+          "hints": [
+            "DE",
+            "Schlager",
+            "1976 & 1967",
+            "Austria"
+          ],
+          "songs": [
+            {
+              "title": "Die kleine Kneipe",
+              "emojis": "🤏🍻"
+            },
+            {
+              "title": "Der letzte Walzer",
+              "emojis": "🔚💃"
+            }
+          ]
+        },
+        {
+          "artist": "Katja Ebstein",
+          "difficulty": 5,
+          "hints": [
+            "DE",
+            "Schlager",
+            "1970 & 1980",
+            "Germany"
+          ],
+          "songs": [
+            {
+              "title": "Wunder gibt es immer wieder",
+              "emojis": "✨🔁"
+            },
+            {
+              "title": "Theater",
+              "emojis": "🎭"
+            }
+          ]
+        },
+        {
+          "artist": "Jürgen Marcus",
+          "difficulty": 5,
+          "hints": [
+            "DE",
+            "Schlager",
+            "1972 & 1973",
+            "Germany"
+          ],
+          "songs": [
+            {
+              "title": "Eine neue Liebe ist wie ein neues Leben",
+              "emojis": "🆕❤️"
+            },
+            {
+              "title": "Ein Festival der Liebe",
+              "emojis": "🎪❤️"
+            }
+          ]
+        },
+        {
+          "artist": "Tony Marshall",
+          "artistEmojis": "🤠⭐",
+          "difficulty": 5,
+          "hints": [
+            "DE",
+            "Schlager",
+            "1971",
+            "Germany"
+          ],
+          "song": {
+            "title": "Schöne Maid",
+            "emojis": "😍👩"
+          }
+        }
+      ]
+    },
+    {
       "name": "Rap Attack",
       "rounds": [
         {
