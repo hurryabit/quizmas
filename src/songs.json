@@ -5382,267 +5382,6 @@
       ]
     },
     {
-      "name": "Schleimkeim",
-      "rounds": [
-        {
-          "artist": "Schleimkeim",
-          "artistEmojis": "🐌🦠",
-          "difficulty": 4,
-          "hints": [
-            "DE",
-            "Punk",
-            "1985",
-            "GDR"
-          ],
-          "song": {
-            "title": "Mit dem Knüppel in der Hand",
-            "emojis": "🏏🤚"
-          }
-        },
-        {
-          "artist": "Schleimkeim",
-          "artistEmojis": "🐌🦠",
-          "difficulty": 4,
-          "hints": [
-            "DE",
-            "Punk",
-            "1989",
-            "GDR"
-          ],
-          "song": {
-            "title": "Schläger bedrohen unser Leben",
-            "emojis": "🥊⚠️"
-          }
-        },
-        {
-          "artist": "Schleimkeim",
-          "artistEmojis": "🐌🦠",
-          "difficulty": 2,
-          "hints": [
-            "DE",
-            "Punk",
-            "1986",
-            "GDR"
-          ],
-          "song": {
-            "title": "Geldschein",
-            "emojis": "💶"
-          }
-        },
-        {
-          "artist": "Schleimkeim",
-          "artistEmojis": "🐌🦠",
-          "difficulty": 7,
-          "hints": [
-            "DE",
-            "Punk",
-            "1989",
-            "GDR"
-          ],
-          "song": {
-            "title": "Kriege machen Menschen",
-            "emojis": "🪖👥"
-          }
-        },
-        {
-          "artist": "Schleimkeim",
-          "artistEmojis": "🐌🦠",
-          "difficulty": 7,
-          "hints": [
-            "DE",
-            "Punk",
-            "1992",
-            "Germany"
-          ],
-          "song": {
-            "title": "In Gotha gibt’s nen Laden",
-            "emojis": "🍄‍🟫🐀"
-          }
-        },
-        {
-          "artist": "Schleimkeim",
-          "artistEmojis": "🐌🦠",
-          "difficulty": 4,
-          "hints": [
-            "DE",
-            "Punk",
-            "1989",
-            "GDR"
-          ],
-          "song": {
-            "title": "Ata, Fit, Spee",
-            "emojis": "🧴🧽"
-          }
-        },
-        {
-          "artist": "Schleimkeim",
-          "artistEmojis": "🐌🦠",
-          "difficulty": 2,
-          "hints": [
-            "DE",
-            "Punk",
-            "1986",
-            "GDR"
-          ],
-          "song": {
-            "title": "Satan",
-            "emojis": "😈"
-          }
-        },
-        {
-          "artist": "Schleimkeim",
-          "artistEmojis": "🐌🦠",
-          "difficulty": 4,
-          "hints": [
-            "DE",
-            "Punk",
-            "1989",
-            "GDR"
-          ],
-          "song": {
-            "title": "In der Kneipe zur trockenen Kehle",
-            "emojis": "🍻🏜️"
-          }
-        },
-        {
-          "artist": "Schleimkeim",
-          "artistEmojis": "🐌🦠",
-          "difficulty": 2,
-          "hints": [
-            "DE",
-            "Punk",
-            "1988",
-            "GDR"
-          ],
-          "song": {
-            "title": "Bundesrepublik",
-            "emojis": "🇩🇪🇩🇪"
-          }
-        },
-        {
-          "artist": "Schleimkeim",
-          "artistEmojis": "🐌🦠",
-          "difficulty": 7,
-          "hints": [
-            "DE",
-            "Punk",
-            "1986",
-            "GDR"
-          ],
-          "song": {
-            "title": "Mach’ dich doch selbst kaputt",
-            "emojis": "🫵💥"
-          }
-        },
-        {
-          "artist": "Schleimkeim",
-          "artistEmojis": "🐌🦠",
-          "difficulty": 4,
-          "hints": [
-            "DE",
-            "Punk",
-            "1982",
-            "GDR"
-          ],
-          "song": {
-            "title": "Spione im Café",
-            "emojis": "🕵️☕"
-          }
-        },
-        {
-          "artist": "Schleimkeim",
-          "artistEmojis": "🐌🦠",
-          "difficulty": 7,
-          "hints": [
-            "DE",
-            "Punk",
-            "1982",
-            "GDR"
-          ],
-          "song": {
-            "title": "Faustrecht",
-            "emojis": "👊⚖️"
-          }
-        },
-        {
-          "artist": "Schleimkeim",
-          "artistEmojis": "🐌🦠",
-          "difficulty": 7,
-          "hints": [
-            "DE",
-            "Punk",
-            "1985",
-            "GDR"
-          ],
-          "song": {
-            "title": "Abfallprodukte der Gesellschaft",
-            "emojis": "🚮👥"
-          }
-        },
-        {
-          "artist": "Schleimkeim",
-          "artistEmojis": "🐌🦠",
-          "difficulty": 4,
-          "hints": [
-            "DE",
-            "Punk",
-            "1987",
-            "GDR"
-          ],
-          "song": {
-            "title": "Werkzeug der Macht",
-            "emojis": "🔧👑"
-          }
-        },
-        {
-          "artist": "Schleimkeim",
-          "artistEmojis": "🐌🦠",
-          "difficulty": 7,
-          "hints": [
-            "DE",
-            "Punk",
-            "1986",
-            "GDR"
-          ],
-          "song": {
-            "title": "Prügelknaben",
-            "emojis": "🥊👦"
-          }
-        },
-        {
-          "artist": "Schleimkeim",
-          "artistEmojis": "🐌🦠",
-          "difficulty": 4,
-          "hints": [
-            "DE",
-            "Punk",
-            "1989",
-            "GDR"
-          ],
-          "song": {
-            "title": "Wohnzimmer Revolutionär",
-            "emojis": "🛋️✊"
-          }
-        },
-        {
-          "artist": "Schleimkeim",
-          "artistEmojis": "🐌🦠",
-          "difficulty": 7,
-          "hints": [
-            "DE",
-            "Punk",
-            "1990",
-            "GDR"
-          ],
-          "song": {
-            "title": "Keine Wut mehr im Wanst",
-            "emojis": "🤬🫃"
-          }
-        }
-      ],
-      "unlock": "sk"
-    },
-    {
       "name": "Ostrock",
       "rounds": [
         {
@@ -6258,6 +5997,267 @@
         }
       ],
       "unlock": "it"
+    },
+    {
+      "name": "Schleimkeim",
+      "rounds": [
+        {
+          "artist": "Schleimkeim",
+          "artistEmojis": "🐌🦠",
+          "difficulty": 4,
+          "hints": [
+            "DE",
+            "Punk",
+            "1985",
+            "GDR"
+          ],
+          "song": {
+            "title": "Mit dem Knüppel in der Hand",
+            "emojis": "🏏🤚"
+          }
+        },
+        {
+          "artist": "Schleimkeim",
+          "artistEmojis": "🐌🦠",
+          "difficulty": 4,
+          "hints": [
+            "DE",
+            "Punk",
+            "1989",
+            "GDR"
+          ],
+          "song": {
+            "title": "Schläger bedrohen unser Leben",
+            "emojis": "🥊⚠️"
+          }
+        },
+        {
+          "artist": "Schleimkeim",
+          "artistEmojis": "🐌🦠",
+          "difficulty": 2,
+          "hints": [
+            "DE",
+            "Punk",
+            "1986",
+            "GDR"
+          ],
+          "song": {
+            "title": "Geldschein",
+            "emojis": "💶"
+          }
+        },
+        {
+          "artist": "Schleimkeim",
+          "artistEmojis": "🐌🦠",
+          "difficulty": 7,
+          "hints": [
+            "DE",
+            "Punk",
+            "1989",
+            "GDR"
+          ],
+          "song": {
+            "title": "Kriege machen Menschen",
+            "emojis": "🪖👥"
+          }
+        },
+        {
+          "artist": "Schleimkeim",
+          "artistEmojis": "🐌🦠",
+          "difficulty": 7,
+          "hints": [
+            "DE",
+            "Punk",
+            "1992",
+            "Germany"
+          ],
+          "song": {
+            "title": "In Gotha gibt’s nen Laden",
+            "emojis": "🍄‍🟫🐀"
+          }
+        },
+        {
+          "artist": "Schleimkeim",
+          "artistEmojis": "🐌🦠",
+          "difficulty": 4,
+          "hints": [
+            "DE",
+            "Punk",
+            "1989",
+            "GDR"
+          ],
+          "song": {
+            "title": "Ata, Fit, Spee",
+            "emojis": "🧴🧽"
+          }
+        },
+        {
+          "artist": "Schleimkeim",
+          "artistEmojis": "🐌🦠",
+          "difficulty": 2,
+          "hints": [
+            "DE",
+            "Punk",
+            "1986",
+            "GDR"
+          ],
+          "song": {
+            "title": "Satan",
+            "emojis": "😈"
+          }
+        },
+        {
+          "artist": "Schleimkeim",
+          "artistEmojis": "🐌🦠",
+          "difficulty": 4,
+          "hints": [
+            "DE",
+            "Punk",
+            "1989",
+            "GDR"
+          ],
+          "song": {
+            "title": "In der Kneipe zur trockenen Kehle",
+            "emojis": "🍻🏜️"
+          }
+        },
+        {
+          "artist": "Schleimkeim",
+          "artistEmojis": "🐌🦠",
+          "difficulty": 2,
+          "hints": [
+            "DE",
+            "Punk",
+            "1988",
+            "GDR"
+          ],
+          "song": {
+            "title": "Bundesrepublik",
+            "emojis": "🇩🇪🇩🇪"
+          }
+        },
+        {
+          "artist": "Schleimkeim",
+          "artistEmojis": "🐌🦠",
+          "difficulty": 7,
+          "hints": [
+            "DE",
+            "Punk",
+            "1986",
+            "GDR"
+          ],
+          "song": {
+            "title": "Mach’ dich doch selbst kaputt",
+            "emojis": "🫵💥"
+          }
+        },
+        {
+          "artist": "Schleimkeim",
+          "artistEmojis": "🐌🦠",
+          "difficulty": 4,
+          "hints": [
+            "DE",
+            "Punk",
+            "1982",
+            "GDR"
+          ],
+          "song": {
+            "title": "Spione im Café",
+            "emojis": "🕵️☕"
+          }
+        },
+        {
+          "artist": "Schleimkeim",
+          "artistEmojis": "🐌🦠",
+          "difficulty": 7,
+          "hints": [
+            "DE",
+            "Punk",
+            "1982",
+            "GDR"
+          ],
+          "song": {
+            "title": "Faustrecht",
+            "emojis": "👊⚖️"
+          }
+        },
+        {
+          "artist": "Schleimkeim",
+          "artistEmojis": "🐌🦠",
+          "difficulty": 7,
+          "hints": [
+            "DE",
+            "Punk",
+            "1985",
+            "GDR"
+          ],
+          "song": {
+            "title": "Abfallprodukte der Gesellschaft",
+            "emojis": "🚮👥"
+          }
+        },
+        {
+          "artist": "Schleimkeim",
+          "artistEmojis": "🐌🦠",
+          "difficulty": 4,
+          "hints": [
+            "DE",
+            "Punk",
+            "1987",
+            "GDR"
+          ],
+          "song": {
+            "title": "Werkzeug der Macht",
+            "emojis": "🔧👑"
+          }
+        },
+        {
+          "artist": "Schleimkeim",
+          "artistEmojis": "🐌🦠",
+          "difficulty": 7,
+          "hints": [
+            "DE",
+            "Punk",
+            "1986",
+            "GDR"
+          ],
+          "song": {
+            "title": "Prügelknaben",
+            "emojis": "🥊👦"
+          }
+        },
+        {
+          "artist": "Schleimkeim",
+          "artistEmojis": "🐌🦠",
+          "difficulty": 4,
+          "hints": [
+            "DE",
+            "Punk",
+            "1989",
+            "GDR"
+          ],
+          "song": {
+            "title": "Wohnzimmer Revolutionär",
+            "emojis": "🛋️✊"
+          }
+        },
+        {
+          "artist": "Schleimkeim",
+          "artistEmojis": "🐌🦠",
+          "difficulty": 7,
+          "hints": [
+            "DE",
+            "Punk",
+            "1990",
+            "GDR"
+          ],
+          "song": {
+            "title": "Keine Wut mehr im Wanst",
+            "emojis": "🤬🫃"
+          }
+        }
+      ],
+      "unlock": "sk"
     },
     {
       "name": "Ostpunk",
