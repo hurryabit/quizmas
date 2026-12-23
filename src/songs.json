@@ -6202,22 +6202,42 @@
           ]
         },
         {
-          "artist": "Mahmood",
+          "artist": "Umberto Tozzi",
           "difficulty": 4,
           "hints": [
             "IT",
             "Pop",
-            "2019 & 2022",
+            "1977 & 1979",
             "Italy"
           ],
           "songs": [
             {
-              "title": "Soldi",
-              "emojis": "💸"
+              "title": "Ti amo",
+              "emojis": "🫵❤️"
             },
             {
-              "title": "Brividi",
-              "emojis": "🥶🫨"
+              "title": "Gloria",
+              "emojis": "👼🎶"
+            }
+          ]
+        },
+        {
+          "artist": "Gianna Nannini",
+          "difficulty": 4,
+          "hints": [
+            "IT",
+            "Rock",
+            "1979 & 1986",
+            "Italy"
+          ],
+          "songs": [
+            {
+              "title": "America",
+              "emojis": "🇺🇸"
+            },
+            {
+              "title": "Bello e impossibile",
+              "emojis": "😍🚫"
             }
           ]
         },
