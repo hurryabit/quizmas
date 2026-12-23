@@ -3,6 +3,8 @@ import { DEV } from '../../playwright.config.ts'
 import { groups, hiddenWords, roundCount, visibleGroups } from './helpers.ts'
 
 const hidden = groups.find((g) => g.unlock)
+/** The groups a word unlocks: one word may unlock several. */
+const unlockedBy = (word: string) => groups.filter((g) => g.unlock === word)
 
 /** Opens the picker and lists the group names in it. */
 async function groupNames(page: Page) {
@@ -14,6 +16,7 @@ async function groupNames(page: Page) {
 test('a hidden group only shows with ?unlock=, stays unlocked, and ?lock hides it', async ({ page }) => {
   test.skip(!hidden, 'the song list has no hidden group')
   const { name, unlock, rounds } = hidden!
+  const all = unlockedBy(unlock!)
   const allCount = () => page.locator('.window .row').first().locator('span').last().innerText()
 
   await page.goto('/')
@@ -21,8 +24,8 @@ test('a hidden group only shows with ?unlock=, stays unlocked, and ?lock hides i
   expect(Number(await allCount())).toBe(roundCount(visibleGroups))
 
   await page.goto(`/?unlock=${unlock}&from=elsewhere`)
-  expect(await groupNames(page)).toContain(name)
-  expect(Number(await allCount())).toBe(roundCount(visibleGroups) + rounds.length)
+  expect(await groupNames(page)).toEqual(expect.arrayContaining(all.map((g) => g.name)))
+  expect(Number(await allCount())).toBe(roundCount(visibleGroups) + roundCount(all))
   expect(await page.evaluate(() => location.search), 'the word leaves the address bar, the rest stays').toBe(
     '?from=elsewhere',
   )
@@ -40,23 +43,23 @@ test('a hidden group only shows with ?unlock=, stays unlocked, and ?lock hides i
   await expect(page.locator('.counter')).toHaveText(`1 / ${rounds.length}`)
 
   await page.goto('/?lock')
-  expect(await groupNames(page), 'hidden again').not.toContain(name)
+  const none = (names: string[]) => names.filter((n) => all.some((g) => g.name === n))
+  expect(none(await groupNames(page)), 'hidden again').toEqual([])
   await page.goto('/')
-  expect(await groupNames(page), 'and stays hidden').not.toContain(name)
+  expect(none(await groupNames(page)), 'and stays hidden').toEqual([])
 })
 
 test('several groups unlock at once, and ?lock&unlock= starts over with one', async ({ page }) => {
   test.skip(hiddenWords.length < 2, 'the song list has fewer than two hidden words')
   const [a, b] = hiddenWords
-  const nameOf = (word: string) => groups.find((g) => g.unlock === word)!.name
+  const namesOf = (word: string) => unlockedBy(word).map((g) => g.name)
   await page.goto(`/?unlock=${a}&unlock=${b}`)
   const names = await groupNames(page)
-  expect(names).toContain(nameOf(a))
-  expect(names).toContain(nameOf(b))
+  expect(names).toEqual(expect.arrayContaining([...namesOf(a), ...namesOf(b)]))
   await page.goto(`/?lock&unlock=${b}`)
   const after = await groupNames(page)
-  expect(after).not.toContain(nameOf(a))
-  expect(after).toContain(nameOf(b))
+  expect(after.filter((n) => namesOf(a).includes(n))).toEqual([])
+  expect(after).toEqual(expect.arrayContaining(namesOf(b)))
 })
 
 test('development shows every hidden group, marked with its word', async ({ page }) => {
