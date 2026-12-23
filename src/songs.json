@@ -5391,8 +5391,8 @@
           "hints": [
             "DE",
             "Punk",
-            "1992",
-            "Germany"
+            "1985",
+            "GDR"
           ],
           "song": {
             "title": "Mit dem Knüppel in der Hand",
@@ -5406,8 +5406,8 @@
           "hints": [
             "DE",
             "Punk",
-            "1992",
-            "Germany"
+            "1989",
+            "GDR"
           ],
           "song": {
             "title": "Schläger bedrohen unser Leben",
@@ -5421,8 +5421,8 @@
           "hints": [
             "DE",
             "Punk",
-            "1992",
-            "Germany"
+            "1986",
+            "GDR"
           ],
           "song": {
             "title": "Geldschein",
@@ -5436,8 +5436,8 @@
           "hints": [
             "DE",
             "Punk",
-            "1992",
-            "Germany"
+            "1989",
+            "GDR"
           ],
           "song": {
             "title": "Kriege machen Menschen",
@@ -5447,7 +5447,7 @@
         {
           "artist": "Schleimkeim",
           "artistEmojis": "🐌🦠",
-          "difficulty": 4,
+          "difficulty": 7,
           "hints": [
             "DE",
             "Punk",
@@ -5456,7 +5456,7 @@
           ],
           "song": {
             "title": "In Gotha gibt’s nen Laden",
-            "emojis": "🏪🍺"
+            "emojis": "🍄‍🟫🐀"
           }
         },
         {
@@ -5466,8 +5466,8 @@
           "hints": [
             "DE",
             "Punk",
-            "1992",
-            "Germany"
+            "1989",
+            "GDR"
           ],
           "song": {
             "title": "Ata, Fit, Spee",
@@ -5481,8 +5481,8 @@
           "hints": [
             "DE",
             "Punk",
-            "1992",
-            "Germany"
+            "1986",
+            "GDR"
           ],
           "song": {
             "title": "Satan",
@@ -5496,8 +5496,8 @@
           "hints": [
             "DE",
             "Punk",
-            "1992",
-            "Germany"
+            "1989",
+            "GDR"
           ],
           "song": {
             "title": "In der Kneipe zur trockenen Kehle",
@@ -5511,8 +5511,8 @@
           "hints": [
             "DE",
             "Punk",
-            "1992",
-            "Germany"
+            "1988",
+            "GDR"
           ],
           "song": {
             "title": "Bundesrepublik",
@@ -5526,8 +5526,8 @@
           "hints": [
             "DE",
             "Punk",
-            "1992",
-            "Germany"
+            "1986",
+            "GDR"
           ],
           "song": {
             "title": "Mach’ dich doch selbst kaputt",
@@ -5541,8 +5541,8 @@
           "hints": [
             "DE",
             "Punk",
-            "1992",
-            "Germany"
+            "1982",
+            "GDR"
           ],
           "song": {
             "title": "Spione im Café",
@@ -5556,8 +5556,8 @@
           "hints": [
             "DE",
             "Punk",
-            "1992",
-            "Germany"
+            "1982",
+            "GDR"
           ],
           "song": {
             "title": "Faustrecht",
@@ -5571,8 +5571,8 @@
           "hints": [
             "DE",
             "Punk",
-            "1992",
-            "Germany"
+            "1985",
+            "GDR"
           ],
           "song": {
             "title": "Abfallprodukte der Gesellschaft",
@@ -5586,8 +5586,8 @@
           "hints": [
             "DE",
             "Punk",
-            "1992",
-            "Germany"
+            "1987",
+            "GDR"
           ],
           "song": {
             "title": "Werkzeug der Macht",
@@ -5601,8 +5601,8 @@
           "hints": [
             "DE",
             "Punk",
-            "1992",
-            "Germany"
+            "1986",
+            "GDR"
           ],
           "song": {
             "title": "Prügelknaben",
@@ -5616,8 +5616,8 @@
           "hints": [
             "DE",
             "Punk",
-            "1992",
-            "Germany"
+            "1989",
+            "GDR"
           ],
           "song": {
             "title": "Wohnzimmer Revolutionär",
@@ -5631,8 +5631,8 @@
           "hints": [
             "DE",
             "Punk",
-            "1992",
-            "Germany"
+            "1990",
+            "GDR"
           ],
           "song": {
             "title": "Keine Wut mehr im Wanst",
@@ -6238,6 +6238,102 @@
         }
       ],
       "unlock": "it"
+    },
+    {
+      "name": "Ostpunk",
+      "rounds": [
+        {
+          "artist": "Otze",
+          "artistEmojis": "🦠🎤",
+          "difficulty": 9,
+          "hints": [
+            "DE",
+            "Punk",
+            "1995",
+            "Germany"
+          ],
+          "song": {
+            "title": "Party im Cannabisbeet",
+            "emojis": "🎉🌿"
+          }
+        },
+        {
+          "artist": "Hippelpisse",
+          "artistEmojis": "🐐💦",
+          "difficulty": 9,
+          "hints": [
+            "DE",
+            "Punk",
+            "1993",
+            "Germany"
+          ],
+          "song": {
+            "title": "Thüringer Wald",
+            "emojis": "🌭🌲"
+          }
+        },
+        {
+          "artist": "The Bla Bla Bla’s",
+          "artistEmojis": "💬💬",
+          "difficulty": 9,
+          "hints": [
+            "EN",
+            "Punk",
+            "2008",
+            "Germany"
+          ],
+          "song": {
+            "title": "Penguin on Speed",
+            "emojis": "🐧🏎️"
+          }
+        },
+        {
+          "artist": "L’Attentat",
+          "artistEmojis": "🇫🇷💣",
+          "difficulty": 9,
+          "hints": [
+            "DE",
+            "Punk",
+            "1987",
+            "GDR"
+          ],
+          "song": {
+            "title": "Friedensstaat",
+            "emojis": "🕊️🇩🇪"
+          }
+        },
+        {
+          "artist": "Planlos",
+          "artistEmojis": "🚫🗺️",
+          "difficulty": 9,
+          "hints": [
+            "DE",
+            "Punk",
+            "1982",
+            "GDR"
+          ],
+          "song": {
+            "title": "Überall wohin’s dich führt",
+            "emojis": "🪪📹"
+          }
+        },
+        {
+          "artist": "Möped",
+          "artistEmojis": "🛵",
+          "difficulty": 9,
+          "hints": [
+            "DE",
+            "Punk",
+            "2006",
+            "Germany"
+          ],
+          "song": {
+            "title": "TV-Addicted",
+            "emojis": "📺💉"
+          }
+        }
+      ],
+      "unlock": "sk"
     }
   ]
 }
