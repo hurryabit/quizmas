@@ -100,22 +100,29 @@ test('the end screen by tapping', async ({ page }) => {
   await expect(page.locator('h2')).toHaveText('Pick your groups')
 })
 
+/** Where the group list is scrolled to, and which arrows show. */
+const listState = (page: Page) =>
+  page.evaluate(() => {
+    const w = document.querySelector('.window')!
+    const step = w.scrollHeight / w.querySelectorAll('.row').length
+    const visible = (s: string) => getComputedStyle(document.querySelector(s)!).visibility === 'visible'
+    return {
+      top: w.scrollTop,
+      max: w.scrollHeight - w.clientHeight,
+      offRow: Math.abs(w.scrollTop / step - Math.round(w.scrollTop / step)),
+      firstVisible: Math.round(w.scrollTop / step),
+      up: visible('.above'),
+      down: visible('.below'),
+    }
+  })
+
+// Chrome's synthesized scroll gesture does nothing on Linux without a screen, as
+// on GitHub, so this one only runs on the Mac. The next test swipes with plain
+// touch events instead.
 test('the group list scrolls with a swipe and comes to rest on a whole row', async ({ page }) => {
+  test.skip(process.platform === 'linux', 'the synthesized scroll gesture does not scroll on Linux')
   await page.locator('h1').tap()
-  const state = () =>
-    page.evaluate(() => {
-      const w = document.querySelector('.window')!
-      const step = w.scrollHeight / w.querySelectorAll('.row').length
-      const visible = (s: string) => getComputedStyle(document.querySelector(s)!).visibility === 'visible'
-      return {
-        top: w.scrollTop,
-        max: w.scrollHeight - w.clientHeight,
-        offRow: Math.abs(w.scrollTop / step - Math.round(w.scrollTop / step)),
-        firstVisible: Math.round(w.scrollTop / step),
-        up: visible('.above'),
-        down: visible('.below'),
-      }
-    })
+  const state = () => listState(page)
   const rest = () => page.waitForTimeout(800)
   let s = await state()
   expect(s.max, 'the list is long enough to scroll').toBeGreaterThan(0)
@@ -169,4 +176,39 @@ test('the group list scrolls with a swipe and comes to rest on a whole row', asy
   await settle(page)
   await page.locator('.start').tap()
   await expect(counter(page)).toHaveCount(1)
+})
+
+test('a swipe made of single touch events scrolls the list onto a whole row', async ({ page }) => {
+  await page.locator('h1').tap()
+  const state = () => listState(page)
+  let s = await state()
+  expect(s.max, 'the list is long enough to scroll').toBeGreaterThan(0)
+
+  // A finger moving up by about two and a half rows, in small steps.
+  const box = (await page.locator('.window').boundingBox())!
+  const x = Math.round(box.x + box.width / 2)
+  const from = Math.round(box.y + box.height * 0.75)
+  const distance = Math.round((box.height / 7) * 2.5)
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y: from }] })
+  const steps = 10
+  for (let i = 1; i <= steps; i++) {
+    const y = Math.round(from - (distance * i) / steps)
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y }] })
+    await page.waitForTimeout(16)
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+
+  await expect.poll(async () => (await state()).top, 'the list scrolled').toBeGreaterThan(0)
+  await page.waitForTimeout(800) // until it comes to rest
+  s = await state()
+  expect(s.offRow, 'rests on a whole row').toBeLessThan(0.05)
+  expect([s.up, s.down]).toEqual([true, true])
+
+  // A tap afterwards ticks the row under the finger, without scrolling.
+  const row = page.locator('.window .row').nth(s.firstVisible).locator('.box')
+  const before = await row.innerText()
+  await row.tap()
+  expect(await row.innerText()).not.toBe(before)
+  expect((await state()).top).toBe(s.top)
 })
